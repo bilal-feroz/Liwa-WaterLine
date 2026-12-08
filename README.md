@@ -64,3 +64,15 @@ On a 1 m² footprint 1,000 L stands one metre tall, so the usual 50-minute run i
 The plan is built from seven dated ET0 values rather than one average day, then reviewed before it becomes a message. If the well-water salinity reading is missing or drainage has not been checked, a reduction is held and the worker keeps the usual run until someone checks. Too little water can leave salt around the roots.
 
 The model lives in `src/model/` as plain functions with unit tests. It has no knowledge of React or three.js.
+
+## What is real and what is not
+
+This is a hackathon prototype. Read the numbers with that in mind.
+
+- **The block is an illustration.** Block A's palms, spacing, flow and salinity readings are storyboard values from the brief, not measurements. The header and the Minutes screen say so until someone ticks that the values were measured on the pilot block.
+- **The rehearsal log is synthetic.** The Pump log screen starts empty. The ten example entries load only when asked for and every one carries a Synthetic tag, on screen and in the CSV.
+- **Runtime × flow is an estimate.** A run logged without a meter reading is marked as an estimate. Meter readings are preferred when they exist.
+- **Incomplete periods are not compared.** If any day in either period has no entry, the screen shows no difference at all rather than a flattering one. A day with no pumping must be logged as zero.
+- **The slab is not a saving.** It is the difference between two schedules. A short before/after comparison has limited causal power, and water reduction remains unverified.
+- **The Arabic and Urdu messages are drafts.** They need review by native speakers who know how pump operators in Liwa talk before anyone relies on them.
+- **Nothing is sent anywhere.** There is no server. The block record, pump log and feedback notes stay in the browser's local storage until the owner downloads them. The WhatsApp handoff opens WhatsApp with the text filled in. A person presses send.
