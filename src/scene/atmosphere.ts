@@ -43,7 +43,7 @@ export function sunVector(azimuthDeg: number, elevationDeg: number): Vec3 {
 
 /** Late afternoon over Liwa: a low sun behind the dunes and long shadows. */
 export const GOLDEN_HOUR: Atmosphere = {
-  sun: sunVector(-26, 15),
+  sun: sunVector(-26, 14),
   sky: {
     zenith: '#123c4a',
     mid: '#4f8f93',
@@ -56,7 +56,7 @@ export const GOLDEN_HOUR: Atmosphere = {
   haze: '#dba77c',
   hazeDensity: 0.0052,
   sunLight: { color: '#ffc27d', intensity: 3.6 },
-  skyLight: { sky: '#9cc3cc', ground: '#c47f47', intensity: 0.95 },
-  fillLight: { color: '#6fa3ad', intensity: 0.4 },
+  skyLight: { sky: '#a9cdd4', ground: '#c98850', intensity: 1.2 },
+  fillLight: { color: '#c9d6d2', intensity: 0.7 },
   exposure: 1.02,
 };
