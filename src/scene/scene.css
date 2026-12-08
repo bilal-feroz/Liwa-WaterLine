@@ -96,6 +96,106 @@
   background: var(--amber);
 }
 
+/* The one label that is also a control: it stands on the pump and starts it. */
+.scene-label--pump {
+  transform: translate(-50%, -100%);
+  padding-bottom: 22px;
+  text-shadow: none;
+}
+
+.scene-label--pump::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2px;
+  height: 20px;
+  margin-left: -1px;
+  background: linear-gradient(var(--mint), rgba(116, 229, 207, 0));
+}
+
+.scene-label--pump button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  pointer-events: auto;
+  box-shadow: 0 6px 22px rgba(11, 34, 38, 0.45);
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+
+.scene-label--pump button:hover {
+  transform: scale(1.06);
+  background: #8cecd9;
+}
+
+.scene-label--pump.is-hidden button {
+  pointer-events: none;
+}
+
+/* A ring that keeps widening, so the eye finds the one thing to press. */
+.scene-label--pump button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--mint);
+  animation: pump-call 2.2s ease-out infinite;
+}
+
+@keyframes pump-call {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35, 1.7);
+  }
+}
+
+.scene-label--pump i {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.scene-label--pump.is-on button {
+  background: var(--slab);
+}
+
+.scene-label--pump.is-on button:hover {
+  background: #f6bd97;
+}
+
+.scene-label--pump.is-on::after {
+  background: linear-gradient(var(--slab), rgba(240, 168, 120, 0));
+}
+
+.scene-label--pump.is-on button::before {
+  display: none;
+}
+
+.scene-label--pump.is-on i {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
 .scene-label--figure {
   transform: translateX(-50%);
   font-family: var(--font-mono);
