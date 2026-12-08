@@ -84,7 +84,7 @@ export function farmLayout({ palms, rowSpacingM, palmSpacingM, groundCover }: La
     crownRadius,
     tank,
     figure: [tank[0] - 1.45, 0, tank[2] + 0.15],
-    pump: [halfX - 1.6, 0, halfZ - 8],
+    pump: [halfX - 0.4, 0, halfZ - 10.5],
     island: {
       minX: -halfX - ISLAND_EDGE_M,
       maxX: halfX + ISLAND_EDGE_M,
