@@ -1,22 +1,34 @@
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import { columnHeightM, runLitres } from '../model/volume';
 import { tallyVotes, topGuesses } from '../remote/votes';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
+import { GOLDEN_HOUR } from './atmosphere';
 import { CameraRig } from './CameraRig';
+import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
 import { Irrigation } from './Irrigation';
 import { farmLayout } from './layout';
 import { Lights } from './Lights';
 import { Palms } from './Palms';
 import { ScaleFigure } from './ScaleFigure';
+import { Sky } from './Sky';
 import { Tank } from './Tank';
 import { Terrain } from './Terrain';
 
-const INK = '#0b2226';
 /** A hall of phones would otherwise fill the glass with lines. */
 const MAX_VOTE_LINES = 8;
+
+/** Moves the shared clock that every shader in the scene reads. */
+function SceneClock() {
+  useFrame((_, delta) => {
+    // A tab left in the background must not come back with one giant step.
+    sceneTime.value += Math.min(delta, 0.1);
+    sceneWind.value = prefersReducedMotion() ? 0.2 : 1;
+  });
+  return null;
+}
 
 /**
  * The 3D exhibit. Everything in it is drawn from the same block record that
@@ -40,6 +52,7 @@ export default function WaterlineScene() {
 
   const heightFor = (minutes: number) => columnHeightM(runLitres(minutes, block.flowLpm));
   const hold = review.decision === 'hold';
+  const atmosphere = GOLDEN_HOUR;
   // Guesses locked on the stage, plus the runtimes most phones agree on.
   const guessHeights = useMemo(() => {
     const minutes = new Set([...guesses, ...topGuesses(tallyVotes(votes), MAX_VOTE_LINES)]);
@@ -50,13 +63,17 @@ export default function WaterlineScene() {
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ fov: 36, near: 0.1, far: 600 }}
-      gl={{ antialias: true }}
+      camera={{ fov: 36, near: 0.1, far: 1600 }}
+      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      onCreated={({ gl }) => {
+        gl.toneMappingExposure = atmosphere.exposure;
+      }}
       aria-label="3D view of the date farm with the water tank"
       role="img"
     >
-      <color attach="background" args={[INK]} />
-      <Lights layout={layout} />
+      <SceneClock />
+      <Sky atmosphere={atmosphere} />
+      <Lights layout={layout} atmosphere={atmosphere} />
       <Terrain layout={layout} />
       <Palms layout={layout} />
       <Irrigation layout={layout} />
