@@ -1,3 +1,19 @@
+/* The view can be taken hold of and turned. On a phone a vertical swipe still scrolls the page. */
+.stage__scene canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage__scene canvas.is-grabbing {
+  cursor: grabbing;
+}
+
+@media (max-width: 900px) {
+  .stage__scene canvas {
+    touch-action: pan-y;
+  }
+}
+
 /* Labels anchored to points in the 3D scene. */
 .scene-labels {
   position: absolute;
