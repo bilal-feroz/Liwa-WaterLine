@@ -29,7 +29,7 @@ const pageScrolls = () => document.documentElement.scrollHeight > window.innerHe
 /**
  * Eases the camera between the exhibit's shots, and lets a hand turn, tilt
  * and zoom it about the shot's subject: drag, pinch, or the wheel. Picking a
- * shot puts it back.
+ * shot, or a double press, puts it back.
  */
 export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayout }) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
@@ -102,17 +102,22 @@ export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayo
       markExplored();
     };
 
+    // Lost in the dunes: a double press puts the shot back as it was framed.
+    const home = () => resetOrbit();
+
     canvas.addEventListener('pointerdown', down);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
     canvas.addEventListener('wheel', wheel, { passive: false });
+    canvas.addEventListener('dblclick', home);
     return () => {
       canvas.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
       canvas.removeEventListener('wheel', wheel);
+      canvas.removeEventListener('dblclick', home);
       canvas.classList.remove('is-grabbing');
     };
   }, [canvas]);
