@@ -1,0 +1,201 @@
+/* The pump run, read out under the scene while it plays. */
+.run-bar {
+  container-type: inline-size;
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px 12px 14px;
+  animation: run-bar-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes run-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.run-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 8px var(--space-4);
+}
+
+.run-bar__cell {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.run-bar__cell strong {
+  font-size: 1.04rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.run-bar__cell small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted-on-ink);
+}
+
+/* Wide enough for the largest count, so the cells do not shuffle as it climbs. */
+.run-bar__figure {
+  min-width: 4.6em;
+}
+
+.run-bar__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.run-bar__words {
+  display: grid;
+  gap: 1px;
+}
+
+/* The same lamp as the one on the pump's cabinet. */
+.run-bar__lamp {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c2412d;
+  box-shadow: 0 0 0 3px rgba(194, 65, 45, 0.22);
+}
+
+.is-priming .run-bar__lamp {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(244, 165, 111, 0.25);
+  animation: run-bar-blink 0.44s steps(2, jump-none) infinite;
+}
+
+.is-running .run-bar__lamp {
+  background: #59f0a8;
+  box-shadow:
+    0 0 0 3px rgba(89, 240, 168, 0.22),
+    0 0 12px rgba(89, 240, 168, 0.9);
+}
+
+@keyframes run-bar-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.run-bar__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.run-bar__actions .button {
+  min-height: 40px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.run-bar__stop {
+  background: var(--slab);
+  color: var(--ink);
+}
+
+.run-bar__stop:hover:not(:disabled) {
+  background: #f6bd97;
+}
+
+.run-bar__track {
+  position: relative;
+  height: 6px;
+}
+
+.run-bar__groove {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(247, 242, 231, 0.14);
+}
+
+.run-bar__fill,
+.run-bar__over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.run-bar__fill {
+  left: 0;
+  right: 0;
+  background: var(--mint);
+}
+
+/* Anything past the usual run is drawn in the colour of the slab. */
+.run-bar__over {
+  background: var(--slab);
+}
+
+/* Where this run stops. */
+.run-bar__end {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text-on-ink);
+  opacity: 0.55;
+}
+
+/* The same two marks as on the dial. */
+.run-bar__mark {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.run-bar__mark--usual {
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink-raised);
+}
+
+.run-bar__mark--plan {
+  background: var(--ink);
+  border: 2px solid var(--mint);
+}
+
+.run-bar__mark--plan.is-hold {
+  border-color: var(--amber);
+}
+
+/* Between the two side columns of a laptop the lamp speaks for the status. */
+@container (max-width: 640px) {
+  .run-bar__words {
+    display: none;
+  }
+}
+
+/* A phone: the figures on one line, the buttons under them. */
+@container (max-width: 430px) {
+  .run-bar__row {
+    flex-wrap: wrap;
+  }
+
+  .run-bar__actions {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+
+  .run-bar__actions .button {
+    flex: 1;
+  }
+}
