@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { DialPanel } from '../components/DialPanel';
 import { Readout } from '../components/Readout';
 import { Receipt } from '../components/Receipt';
@@ -58,7 +58,23 @@ function Prompt() {
   );
 }
 
+/**
+ * On a phone the controls sit below the scene. Revealing the plan from there
+ * brings the tank back into view so the room sees the water move.
+ */
+function useReturnToScene() {
+  const planRevealed = useAppState((state) => state.planRevealed);
+
+  useEffect(() => {
+    if (!planRevealed || window.scrollY === 0) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }, [planRevealed]);
+}
+
 export function WaterlineView() {
+  useReturnToScene();
+
   return (
     <main className="stage">
       <div className="stage__scene">
