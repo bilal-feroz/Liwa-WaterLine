@@ -212,6 +212,99 @@
   background: currentColor;
 }
 
+/* The note a palm carries while it is in focus. */
+.scene-label--palm {
+  display: grid;
+  gap: 6px;
+  min-width: 232px;
+  padding: 10px 12px 9px;
+  transform: translate(-50%, calc(-100% - 14px));
+  border: 1px solid var(--ink-line);
+  border-radius: 12px;
+  background: rgba(11, 34, 38, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(11, 34, 38, 0.5);
+  text-shadow: none;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+
+.scene-label--palm.is-hidden {
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.scene-label--palm::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--mint);
+}
+
+.scene-label--palm strong {
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: var(--mint);
+}
+
+.scene-label--palm em {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-on-ink);
+}
+
+.scene-label--palm dl {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+
+.scene-label--palm dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 0.84rem;
+}
+
+.scene-label--palm dt {
+  color: var(--muted-on-ink);
+}
+
+.scene-label--palm dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-label--palm .is-plan dd {
+  color: var(--mint);
+}
+
+.scene-label--palm .is-hold dd {
+  color: var(--amber);
+}
+
+.scene-label--palm .is-live dd {
+  color: var(--water-light);
+}
+
+.scene-label--palm small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-on-ink);
+}
+
 .scene-label--figure {
   transform: translateX(-50%);
   font-family: var(--font-mono);

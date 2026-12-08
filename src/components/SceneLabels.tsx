@@ -1,8 +1,9 @@
 import { useRef, type ReactNode } from 'react';
-import { formatLitres } from '../model/format';
-import { runLitres } from '../model/volume';
+import { formatLitres, formatNumber } from '../model/format';
+import { palmShareLitres, runLitres } from '../model/volume';
 import { registerLabel, type AnchorId } from '../scene/anchors';
 import { useAppState } from '../state/appState';
+import { useFocusedPalm } from '../state/palmFocus';
 import { togglePump } from '../state/pump';
 import { useFarmRecord, useWaterline } from '../state/record';
 import { isPumping } from '../state/runClock';
@@ -28,6 +29,64 @@ function Label({ id, className, hidden, children }: LabelProps) {
     >
       <div className={`scene-label ${className}${hidden ? ' is-hidden' : ''}`}>{children}</div>
     </div>
+  );
+}
+
+/**
+ * What the palm in focus is given: its equal share of the run on the dial, of
+ * the usual run, and of the plan once that is out. It is a share of what the
+ * valve delivers, and says so, because nothing here measures one palm.
+ */
+function PalmNote() {
+  const palm = useFocusedPalm();
+  const { block, review } = useFarmRecord();
+  const dialMinutes = useAppState((state) => state.dialMinutes);
+  const planRevealed = useAppState((state) => state.planRevealed);
+  const run = useRun();
+
+  const palms = Math.max(block.palms, 1);
+  const share = (minutes: number) => formatLitres(palmShareLitres(runLitres(minutes, block.flowLpm), palms));
+
+  const soFar = useRef<HTMLElement>(null);
+  useRunFrame((now) => {
+    if (soFar.current) soFar.current.textContent = share(now.minute);
+  });
+
+  return (
+    <Label id="palm" className="scene-label--palm" hidden={palm === null}>
+      {palm && (
+        <>
+          <strong>
+            Palm {palm.index + 1} <em>row {palm.row}, place {palm.place}</em>
+          </strong>
+          <dl>
+            <div>
+              <dt>On the dial, {dialMinutes} min</dt>
+              <dd>{share(dialMinutes)}</dd>
+            </div>
+            <div>
+              <dt>Usual run, {block.usualMinutes} min</dt>
+              <dd>{share(block.usualMinutes)}</dd>
+            </div>
+            {planRevealed && (
+              <div className={review.decision === 'hold' ? 'is-hold' : 'is-plan'}>
+                <dt>
+                  {review.decision === 'hold' ? 'On hold' : 'Farm plan'}, {review.minutes} min
+                </dt>
+                <dd>{share(review.minutes)}</dd>
+              </div>
+            )}
+            {run.phase !== 'idle' && (
+              <div className="is-live">
+                <dt>This run so far</dt>
+                <dd ref={soFar} />
+              </div>
+            )}
+          </dl>
+          <small>An equal share of one run across {formatNumber(block.palms)} palms</small>
+        </>
+      )}
+    </Label>
   );
 }
 
@@ -100,6 +159,8 @@ export function SceneLabels() {
           {pumping ? 'Stop the pump' : 'Start the pump'}
         </button>
       </Label>
+
+      <PalmNote />
     </div>
   );
 }
