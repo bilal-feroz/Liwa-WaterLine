@@ -2,6 +2,7 @@ import { LogEntryForm } from '../components/LogEntryForm';
 import { LogTable } from '../components/LogTable';
 import { PeriodComparison } from '../components/PeriodComparison';
 import { SavedNote } from '../components/SavedNote';
+import { TwoVoices } from '../components/TwoVoices';
 import { addDays } from '../model/dates';
 import { formatDate, formatDateRange } from '../model/format';
 import { useAppState } from '../state/appState';
@@ -67,6 +68,11 @@ export function LogView() {
           <h2 id="log-title">Logged pumping</h2>
           <LogTable />
           <SavedNote />
+        </section>
+
+        <section className="log-view__section" aria-labelledby="voices-title">
+          <h2 id="voices-title">Two voices</h2>
+          <TwoVoices />
         </section>
 
         <div className="log-view__protocol">
