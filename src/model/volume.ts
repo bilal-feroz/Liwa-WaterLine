@@ -18,6 +18,16 @@ export function columnHeightM(litres: number, footprintM2: number = TANK_FOOTPRI
   return litres / LITRES_PER_M3 / footprintM2;
 }
 
+/**
+ * One palm's equal share of a volume pumped through a valve that feeds
+ * `palms` of them. It is a share of the run, not a measure of what any one
+ * palm took up.
+ */
+export function palmShareLitres(litres: number, palms: number): number {
+  if (palms <= 0) throw new RangeError(`A block needs at least one palm, got ${palms}`);
+  return litres / palms;
+}
+
 export type WaterlineDirection = 'less' | 'more' | 'same';
 
 export interface Waterline {

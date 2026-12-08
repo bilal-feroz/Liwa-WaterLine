@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { columnHeightM, runLitres, waterline } from './volume';
+import { columnHeightM, palmShareLitres, runLitres, waterline } from './volume';
 
 describe('runLitres', () => {
   it('gives 2,400 L for the 40-minute plan at 60 L/min', () => {
@@ -18,6 +18,20 @@ describe('columnHeightM', () => {
 
   it('halves the height on a two square metre footprint', () => {
     expect(columnHeightM(600, 2)).toBeCloseTo(0.3, 10);
+  });
+});
+
+describe('palmShareLitres', () => {
+  it('shares the usual 3,000 L run as 150 L a palm across 20 palms', () => {
+    expect(palmShareLitres(3000, 20)).toBe(150);
+  });
+
+  it('shares the 2,400 L plan as 120 L a palm', () => {
+    expect(palmShareLitres(2400, 20)).toBe(120);
+  });
+
+  it('refuses a block with no palms', () => {
+    expect(() => palmShareLitres(3000, 0)).toThrow(RangeError);
   });
 });
 
