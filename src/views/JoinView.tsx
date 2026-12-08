@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { formatLitres, formatSigned } from '../model/format';
+import { formatLitres } from '../model/format';
 import { readJoinParams } from '../remote/joinUrl';
 import type { StageSnapshot } from '../remote/protocol';
 import { formatRoomCode, isRoomCode, normaliseRoomCode } from '../remote/roomCode';
@@ -58,7 +58,7 @@ function PlanResult({ stage, voted }: { stage: StageSnapshot; voted: number | nu
           You guessed {voted} min.{' '}
           {apart === 0
             ? 'That is the plan.'
-            : `${formatSigned(apart)} min against the plan, or ${formatLitres(Math.abs(apart) * stage.flowLpm)} ${apart < 0 ? 'less' : 'more'} per run.`}
+            : `That is ${Math.abs(apart)} min ${apart < 0 ? 'under' : 'over'} the plan, or ${formatLitres(Math.abs(apart) * stage.flowLpm)} ${apart < 0 ? 'less' : 'more'} per run.`}
         </p>
       )}
       <p className="join__note">
