@@ -11,8 +11,8 @@ export function Header({ view }: HeaderProps) {
 
   return (
     <header className="header">
-      <a className="header__brand" href={hrefFor('waterline')}>
-        Liwa Waterline
+      <a className="header__brand" href={hrefFor('waterline')} aria-label="Liwa Waterline">
+        Liwa<span className="header__brand-rest"> Waterline</span>
       </a>
 
       <nav className="header__nav" aria-label="Sections">

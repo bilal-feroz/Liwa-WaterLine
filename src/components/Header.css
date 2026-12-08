@@ -83,3 +83,23 @@
     font-size: 0.86rem;
   }
 }
+
+/* Phones: shorten the wordmark so all four sections fit without scrolling. */
+@media (max-width: 520px) {
+  .header {
+    gap: var(--space-2);
+    padding: 0 10px;
+  }
+
+  .header__brand-rest {
+    display: none;
+  }
+
+  .header__nav {
+    gap: 2px;
+  }
+
+  .header__link {
+    padding: 6px 8px;
+  }
+}
