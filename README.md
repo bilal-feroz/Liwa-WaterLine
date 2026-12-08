@@ -6,6 +6,8 @@ Liwa Waterline is a free weekly irrigation message for date farms in Liwa Oasis,
 
 Built for the Tatweer Hackathon, Track 1 (Environment), December 2026.
 
+**Live:** https://liwa-waterline.vercel.app
+
 ## The four screens
 
 | Screen | Address | What it does |
@@ -121,6 +123,20 @@ src/
 ```
 
 Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and Vitest. The room uses PeerJS for the phone link and `uqr` for the QR code.
+
+## Deploying
+
+The site is a static build with no environment variables. The live copy is on Vercel, which detects Vite on its own:
+
+```sh
+npx vercel --prod
+```
+
+Any static host works the same way: run `npm run build` and serve `dist/`.
+
+## Suggesting a change
+
+Open an issue at https://github.com/bilal-feroz/Liwa-WaterLine/issues and say which screen it is about. A screenshot helps.
 
 ## Sources
 
