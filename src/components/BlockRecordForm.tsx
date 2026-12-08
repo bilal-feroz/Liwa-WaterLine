@@ -1,6 +1,7 @@
 import type { CoverSource, Drainage, FlowSource } from '../model/block';
 import { formatDate } from '../model/format';
 import { COVER_SOURCE_LABEL, DRAINAGE_LABEL, FLOW_SOURCE_LABEL } from '../model/labels';
+import { LIMITS } from '../model/limits';
 import { resetRecord, setEt0, updateBlock } from '../state/actions';
 import { useAppState } from '../state/appState';
 import { NumberField } from './NumberField';
@@ -33,8 +34,7 @@ export function BlockRecordForm() {
           <NumberField
             label="Palms on this valve"
             value={block.palms}
-            min={1}
-            max={5000}
+            {...LIMITS.palms}
             integer
             onCommit={(palms) => palms !== null && updateBlock({ palms })}
           />
@@ -42,8 +42,7 @@ export function BlockRecordForm() {
             label="Row spacing"
             unit="m"
             value={block.rowSpacingM}
-            min={2}
-            max={15}
+            {...LIMITS.spacingM}
             step={0.5}
             onCommit={(rowSpacingM) => rowSpacingM !== null && updateBlock({ rowSpacingM })}
           />
@@ -51,8 +50,7 @@ export function BlockRecordForm() {
             label="Palm spacing"
             unit="m"
             value={block.palmSpacingM}
-            min={2}
-            max={15}
+            {...LIMITS.spacingM}
             step={0.5}
             onCommit={(palmSpacingM) => palmSpacingM !== null && updateBlock({ palmSpacingM })}
           />
@@ -60,8 +58,8 @@ export function BlockRecordForm() {
             label="Ground cover"
             unit="%"
             value={Math.round(block.groundCover * 1000) / 10}
-            min={15}
-            max={95}
+            min={Math.round(LIMITS.groundCover.min * 100)}
+            max={Math.round(LIMITS.groundCover.max * 100)}
             hint="Share of the block shaded by palm crowns."
             onCommit={(percent) => percent !== null && updateBlock({ groundCover: percent / 100 })}
           />
@@ -88,8 +86,7 @@ export function BlockRecordForm() {
             label="Flow through the valve"
             unit="L/min"
             value={block.flowLpm}
-            min={1}
-            max={2000}
+            {...LIMITS.flowLpm}
             onCommit={(flowLpm) => flowLpm !== null && updateBlock({ flowLpm })}
           />
           <label className="field">
@@ -117,16 +114,14 @@ export function BlockRecordForm() {
             label="Usual run"
             unit="min"
             value={block.usualMinutes}
-            min={1}
-            max={600}
+            {...LIMITS.usualMinutes}
             integer
             onCommit={(usualMinutes) => usualMinutes !== null && updateBlock({ usualMinutes })}
           />
           <NumberField
             label="Runs per day"
             value={block.runsPerDay}
-            min={1}
-            max={6}
+            {...LIMITS.runsPerDay}
             integer
             onCommit={(runsPerDay) => runsPerDay !== null && updateBlock({ runsPerDay })}
           />
@@ -140,8 +135,7 @@ export function BlockRecordForm() {
             label="Well water salinity, ECw"
             unit="dS/m"
             value={block.wellEcDsM}
-            min={0}
-            max={80}
+            {...LIMITS.wellEcDsM}
             step={0.1}
             optional
             hint="Leave empty if no reading exists. A cut is then held."
@@ -151,8 +145,7 @@ export function BlockRecordForm() {
             label="Soil salinity, ECe"
             unit="dS/m"
             value={block.soilEceDsM}
-            min={0}
-            max={150}
+            {...LIMITS.soilEceDsM}
             step={0.1}
             optional
             hint="A separate measurement from the well reading."
@@ -183,8 +176,7 @@ export function BlockRecordForm() {
               label={formatDate(day.date)}
               unit="mm"
               value={day.et0Mm}
-              min={0}
-              max={15}
+              {...LIMITS.et0Mm}
               step={0.1}
               onCommit={(et0Mm) => et0Mm !== null && setEt0(index, et0Mm)}
             />
