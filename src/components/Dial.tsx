@@ -14,6 +14,8 @@ interface DialProps {
   plan?: number | null;
   /** True when the plan mark means "hold", not a new runtime. */
   hold?: boolean;
+  /** Minute a run has reached, while there is one to show. The ticks behind it light up. */
+  progress?: number | null;
   onChange(value: number): void;
   onDragStart?(): void;
   onDragEnd?(): void;
@@ -31,6 +33,7 @@ export function Dial({
   usual,
   plan = null,
   hold = false,
+  progress = null,
   onChange,
   onDragStart,
   onDragEnd,
@@ -104,7 +107,9 @@ export function Dial({
     ticks.push(
       <line
         key={minute}
-        className={`dial__tick${major ? ' dial__tick--major' : ''}${minute <= value ? ' is-on' : ''}`}
+        className={`dial__tick${major ? ' dial__tick--major' : ''}${minute <= value ? ' is-on' : ''}${
+          progress !== null && minute <= progress ? ' is-run' : ''
+        }`}
         x1={outer.x}
         y1={outer.y}
         x2={inner.x}
@@ -126,6 +131,9 @@ export function Dial({
   const needleTip = polar(C, C, 62, angleForValue(value, min, max));
   const usualMark = polar(C, C, 114, angleForValue(usual, min, max));
   const planMark = plan === null ? null : polar(C, C, 114, angleForValue(plan, min, max));
+  // The run's own hand: a short bright stroke riding the tick ring.
+  const sweepAngle = progress === null ? null : angleForValue(Math.min(Math.max(progress, min), max), min, max);
+  const sweep = sweepAngle === null ? null : { from: polar(C, C, 84, sweepAngle), to: polar(C, C, 110, sweepAngle) };
 
   return (
     <div
@@ -155,6 +163,10 @@ export function Dial({
             cy={planMark.y}
             r="5"
           />
+        )}
+
+        {sweep && (
+          <line className="dial__sweep" x1={sweep.from.x} y1={sweep.from.y} x2={sweep.to.x} y2={sweep.to.y} />
         )}
 
         <line className="dial__needle" x1={C} y1={C} x2={needleTip.x} y2={needleTip.y} />

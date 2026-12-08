@@ -34,6 +34,18 @@
   stroke: var(--mint);
 }
 
+/* Minutes a run has already pumped. */
+.dial__tick.is-run {
+  stroke: var(--paper);
+}
+
+.dial__sweep {
+  stroke: var(--paper);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(247, 242, 231, 0.85));
+}
+
 .dial__numeral {
   fill: var(--muted-on-ink);
   font-family: var(--font-mono);
