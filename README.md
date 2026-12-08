@@ -16,3 +16,33 @@ Built for the Tatweer Hackathon, Track 1 (Environment), December 2026.
 | Pump log | `#/log` | The field evidence: what actually ran, two periods compared like with like, what the owner and operator said, and one file to hand to the judges. |
 
 Everything on screen is driven by one block record. There is no second copy of the numbers for the 3D scene.
+
+## Run it
+
+Needs Node 22.12 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the address Vite prints, usually `http://localhost:5173`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm test` | Run the unit tests once |
+| `npm run test:watch` | Run the tests on every change |
+| `npm run typecheck` | Check types without building |
+| `npm run build` | Type-check, then build to `dist/` |
+| `npm run preview` | Serve the built `dist/` folder |
+
+The build uses relative paths, so `dist/` can be opened from any static host or copied to the demo laptop and served without a network.
+
+### If the 3D view will not run
+
+The stage checks for WebGL 2 before loading the scene. Without it, or if the scene fails to load, the tank is drawn flat from the same record and the dial keeps working. Add `?view=flat` to the address to force the flat tank on a laptop that struggles with 3D:
+
+```
+http://localhost:5173/?view=flat#/waterline
+```
