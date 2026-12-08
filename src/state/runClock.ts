@@ -32,6 +32,11 @@ export const MINUTES_PER_SECOND = 4;
 
 export const IDLE: RunState = { phase: 'idle', target: 0, minute: 0, prime: 0 };
 
+/** True from the moment the pump is started until it stops. */
+export function isPumping(run: { phase: RunPhase }): boolean {
+  return run.phase === 'priming' || run.phase === 'running';
+}
+
 export function beginRun(target: number): RunState {
   if (!(target > 0)) return IDLE;
   return { phase: 'priming', target, minute: 0, prime: 0 };
@@ -84,7 +89,6 @@ let frame = 0;
 let lastTick = 0;
 
 const canAnimate = () => typeof requestAnimationFrame === 'function';
-const moving = (state: RunState) => state.phase === 'priming' || state.phase === 'running';
 
 function commit(next: RunState): void {
   current = next;
@@ -102,11 +106,11 @@ function loop(now: number): void {
   const seconds = Math.min((now - lastTick) / 1000, 0.1);
   lastTick = now;
   commit(advanceRun(current, seconds));
-  frame = moving(current) ? requestAnimationFrame(loop) : 0;
+  frame = isPumping(current) ? requestAnimationFrame(loop) : 0;
 }
 
 function drive(): void {
-  if (!canAnimate() || frame !== 0 || !moving(current)) return;
+  if (!canAnimate() || frame !== 0 || !isPumping(current)) return;
   lastTick = performance.now();
   frame = requestAnimationFrame(loop);
 }
