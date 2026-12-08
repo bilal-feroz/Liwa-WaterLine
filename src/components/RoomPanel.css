@@ -1,0 +1,175 @@
+.room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: rgba(18, 51, 58, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-on-ink);
+  white-space: nowrap;
+}
+
+.room-pill:hover {
+  border-color: var(--mint);
+}
+
+.room-pill__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted-on-ink);
+}
+
+.room-pill__dot.is-live {
+  background: var(--mint);
+}
+
+/* A column that scrolls when the stage is short; its rows never squash. */
+.room {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.room > * {
+  flex: none;
+}
+
+.room__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room__close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted-on-ink);
+}
+
+.room__close:hover {
+  background: var(--button-quiet-hover);
+  color: var(--text-on-ink);
+}
+
+.room__text {
+  font-size: 0.86rem;
+  color: var(--muted-on-ink);
+}
+
+.room__warn {
+  font-size: 0.82rem;
+  color: var(--amber);
+}
+
+.room__join {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.room__qr {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.room__qr:disabled {
+  cursor: default;
+}
+
+.room__qr svg {
+  width: 100%;
+  height: auto;
+}
+
+.room__facts {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.room__code {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.room__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.room__actions .button {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+}
+
+.room__end {
+  align-self: flex-start;
+  color: var(--muted-on-ink);
+}
+
+/* The code, large enough for the back row. */
+.room-code {
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0b2226;
+}
+
+.room-code::backdrop {
+  background: rgba(11, 34, 38, 0.86);
+}
+
+.room-code__sheet {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.room-code__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.room-code__qr {
+  width: min(62vh, 78vw);
+  height: auto;
+}
+
+.room-code__code {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.room-code .button {
+  background: #0b2226;
+  color: #f7f2e7;
+}
