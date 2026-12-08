@@ -88,3 +88,34 @@ The Pump log screen follows the brief's plan for one block, one owner and one op
 Alongside the log, two questions are asked and the answers recorded by role, never by name. Owner: "Would you approve this run?" Operator: "Which block, for how long?"
 
 The evidence file downloads all of it as JSON with the caveats written inside, so a figure cannot be lifted out without the conditions it was measured under.
+
+## Project layout
+
+```
+src/
+  model/        Irrigation maths, review rules, pump log, evidence file. Pure and tested.
+  data/         The brief's example block, week of ET0, periods, rehearsal log, sources.
+  i18n/         Message languages and Arabic plural forms.
+  state/        One small store, its actions, the route and the saved record.
+  scene/        The 3D farm: terrain, palms, tank, camera shots.
+  components/   Dial, readout, receipt, message preview, forms, tables.
+  views/        The four screens.
+  lib/          Speech, downloads, WebGL check.
+  styles/       Colour and type tokens, shared controls, page layout.
+```
+
+Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and Vitest.
+
+## Not built yet
+
+The brief lists two extras for when time permits: controlling the projector from a phone, and letting the room vote on a runtime. Neither is in this repository. The room's guesses can be locked in by hand on the stage, and the local slider under the dial always works.
+
+## Sources
+
+Numbered as in the concept brief and on the Minutes screen.
+
+1. Tatweer Hackathon, Edition 2. The environment challenge, official dates and two-person test.
+2. Al-Muaini et al. (2019), *Agricultural Water Management*. Commercial date farms in Abu Dhabi, canopy light interception and the 1.5 irrigation allowance.
+3. Al-Muaini et al. (2019), *Chronica Horticulturae* 59(4), p. 33. The relationship between fractional ground cover and the crop coefficient.
+4. Copernicus Sentinel-2 Products Specification, issue 15.1. Spatial resolution of the visible and near-infrared bands.
+5. FAO, *Date Palm Cultivation*, chapter VII. Irrigation scheduling and the distinction between well-water and soil salinity.
