@@ -27,16 +27,30 @@ export interface FarmLayout {
   tank: Vec3;
   figure: Vec3;
   pump: Vec3;
-  /** The cut block of earth the whole diorama sits on. Dunes rise at the back. */
-  island: { minX: number; maxX: number; minZ: number; maxZ: number };
+  /** Flat, worked ground: the block and the yard beside it. Dunes start past its edge. */
+  pad: Bounds;
+  /** The farmyard east of the block. */
+  yard: { house: Vec3; shelter: Vec3; pickup: Vec3; gate: Vec3 };
+  /** How far the modelled desert runs from the middle of the pad, metres. */
+  reach: number;
+}
+
+export interface Bounds {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
 }
 
 /** Enough to read as an orchard without drowning a phone. */
 export const MAX_DRAWN_PALMS = 160;
 
 const FARM_MARGIN_M = 7;
-const ISLAND_EDGE_M = 3;
-const DUNE_DEPTH_M = 42;
+const PAD_EDGE_M = 3;
+/** Room beside the block for the pump room, the shelter and the pickup. */
+const YARD_WIDTH_M = 24;
+const FRONT_APRON_M = 9;
+const DESERT_REACH_M = 430;
 
 type LayoutInput = Pick<Block, 'palms' | 'rowSpacingM' | 'palmSpacingM' | 'groundCover'>;
 
@@ -85,11 +99,18 @@ export function farmLayout({ palms, rowSpacingM, palmSpacingM, groundCover }: La
     tank,
     figure: [tank[0] - 1.45, 0, tank[2] + 0.15],
     pump: [halfX - 0.4, 0, halfZ - 10.5],
-    island: {
-      minX: -halfX - ISLAND_EDGE_M,
-      maxX: halfX + ISLAND_EDGE_M,
-      minZ: -halfZ - DUNE_DEPTH_M,
-      maxZ: halfZ + ISLAND_EDGE_M,
+    pad: {
+      minX: -halfX - PAD_EDGE_M,
+      maxX: halfX + YARD_WIDTH_M,
+      minZ: -halfZ - PAD_EDGE_M,
+      maxZ: halfZ + FRONT_APRON_M,
     },
+    yard: {
+      house: [halfX + 13, 0, halfZ - 26],
+      shelter: [halfX + 13, 0, halfZ - 15],
+      pickup: [halfX + 9, 0, halfZ - 3],
+      gate: [halfX + YARD_WIDTH_M, 0, halfZ - 8],
+    },
+    reach: DESERT_REACH_M,
   };
 }

@@ -28,14 +28,28 @@ describe('farmLayout', () => {
     }
   });
 
-  it('keeps the tank, figure and pump on the island', () => {
-    const { island } = layout;
-    for (const [x, , z] of [layout.tank, layout.figure, layout.pump]) {
-      expect(x).toBeGreaterThan(island.minX);
-      expect(x).toBeLessThan(island.maxX);
-      expect(z).toBeGreaterThan(island.minZ);
-      expect(z).toBeLessThan(island.maxZ);
+  it('keeps the tank, the pump and the whole yard on flat ground', () => {
+    const { pad, yard } = layout;
+    const standing = [layout.tank, layout.figure, layout.pump, yard.house, yard.shelter, yard.pickup];
+    for (const [x, , z] of standing) {
+      expect(x).toBeGreaterThan(pad.minX);
+      expect(x).toBeLessThan(pad.maxX);
+      expect(z).toBeGreaterThan(pad.minZ);
+      expect(z).toBeLessThan(pad.maxZ);
     }
+  });
+
+  it('keeps the yard clear of the palms', () => {
+    const { yard } = layout;
+    for (const [x, , z] of [yard.house, yard.shelter, yard.pickup]) {
+      for (const palm of layout.palms) {
+        expect(Math.hypot(palm.x - x, palm.z - z)).toBeGreaterThan(layout.crownRadius + 3);
+      }
+    }
+  });
+
+  it('models far more desert than farm', () => {
+    expect(layout.reach).toBeGreaterThan(Math.max(layout.halfX, layout.halfZ) * 5);
   });
 
   it('puts an incomplete row at the back', () => {
