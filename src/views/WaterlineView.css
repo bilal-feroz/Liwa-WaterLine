@@ -86,8 +86,9 @@
     position: relative;
     inset: auto;
     grid-row: 2;
-    height: 54dvh;
-    min-height: 340px;
+    /* Keeps the canvas close to landscape so the island fills it. */
+    height: min(54dvh, 80vw);
+    min-height: 280px;
   }
 
   .stage__scene::after {
