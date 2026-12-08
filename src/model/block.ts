@@ -2,6 +2,7 @@
  * One valve-controlled block, mapped with the owner at the farm gate.
  * Everything downstream (plan, message, tank, receipt, log) reads this record.
  */
+import type { Lang } from '../i18n/lang';
 
 /** How the block's flow was established. */
 export type FlowSource = 'meter' | 'timed-fill' | 'estimate';
@@ -14,6 +15,8 @@ export type Drainage = 'free' | 'slow' | 'unknown';
 export interface Block {
   id: string;
   name: string;
+  /** The block's name as the operator would read it, per message language. */
+  localName?: Partial<Record<Lang, string>>;
   /** Palms watered by this valve. */
   palms: number;
   rowSpacingM: number;

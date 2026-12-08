@@ -8,6 +8,7 @@ import type { Block } from '../model/block';
 export const BLOCK_A: Block = {
   id: 'block-a',
   name: 'Block A',
+  localName: { ar: 'القطاع أ', ur: 'بلاک اے' },
   palms: 20,
   rowSpacingM: 8,
   palmSpacingM: 8,
