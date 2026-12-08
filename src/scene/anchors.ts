@@ -5,7 +5,7 @@
  */
 const elements = new Map<string, HTMLElement>();
 
-export type AnchorId = 'slab' | 'water' | 'plan' | 'figure';
+export type AnchorId = 'slab' | 'water' | 'plan' | 'figure' | 'pump' | 'palm';
 
 export function registerLabel(id: AnchorId, element: HTMLElement | null): void {
   if (element) elements.set(id, element);

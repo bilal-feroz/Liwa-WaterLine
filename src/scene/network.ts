@@ -46,7 +46,8 @@ export const TANK_FEED = { x: 0.34, z: -0.74 } as const;
 
 const LATERAL_OFFSET_M = 1.05;
 const BUBBLER_OFFSET_M = 0.72;
-const DISCHARGE_M = 1.05;
+/** How far in front of the pump its discharge pipe goes into the ground. */
+export const DISCHARGE_M = 1.05;
 const LATERAL_OVERRUN_M = 1.1;
 
 export function pipeNetwork(layout: FarmLayout): Network {
