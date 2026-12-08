@@ -5,6 +5,7 @@ import { Receipt } from '../components/Receipt';
 import { RoomPanel } from '../components/RoomPanel';
 import { RunBar } from '../components/RunBar';
 import { SceneBoundary } from '../components/SceneBoundary';
+import { SceneHint } from '../components/SceneHint';
 import { SceneLabels } from '../components/SceneLabels';
 import { ShotBar } from '../components/ShotBar';
 import { TankDiagram } from '../components/TankDiagram';
@@ -117,6 +118,7 @@ export function WaterlineView() {
               <WaterlineScene />
             </Suspense>
             <SceneLabels />
+            <SceneHint />
           </SceneBoundary>
         )}
       </div>
