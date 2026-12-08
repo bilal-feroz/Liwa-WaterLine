@@ -1,6 +1,7 @@
 import { LogEntryForm } from '../components/LogEntryForm';
 import { LogTable } from '../components/LogTable';
 import { PeriodComparison } from '../components/PeriodComparison';
+import { SavedNote } from '../components/SavedNote';
 import { addDays } from '../model/dates';
 import { formatDate, formatDateRange } from '../model/format';
 import { useAppState } from '../state/appState';
@@ -65,6 +66,7 @@ export function LogView() {
         <section className="log-view__section" aria-labelledby="log-title">
           <h2 id="log-title">Logged pumping</h2>
           <LogTable />
+          <SavedNote />
         </section>
 
         <div className="log-view__protocol">
