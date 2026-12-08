@@ -4,6 +4,7 @@ import { columnHeightM, runLitres } from '../model/volume';
 import { tallyVotes, topGuesses } from '../remote/votes';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
+import { focusPalm } from '../state/palmFocus';
 import { togglePump } from '../state/pump';
 import { dialMax, useFarmRecord, useWaterline } from '../state/record';
 import { GOLDEN_HOUR } from './atmosphere';
@@ -13,6 +14,7 @@ import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
 import { Irrigation } from './Irrigation';
 import { farmLayout } from './layout';
 import { Lights } from './Lights';
+import { PalmFocus } from './PalmFocus';
 import { Palms } from './Palms';
 import { PumpStation } from './PumpStation';
 import { ScaleFigure } from './ScaleFigure';
@@ -74,6 +76,8 @@ export default function WaterlineScene() {
       onCreated={({ gl }) => {
         gl.toneMappingExposure = atmosphere.exposure;
       }}
+      // A tap on open ground lets go of the palm that was picked.
+      onPointerMissed={() => focusPalm(null)}
       aria-label="3D view of the date farm with the water tank"
       role="img"
     >
@@ -84,6 +88,7 @@ export default function WaterlineScene() {
       <Shrubs layout={layout} />
       <Farmstead layout={layout} />
       <Palms layout={layout} atmosphere={atmosphere} />
+      <PalmFocus layout={layout} />
       <Irrigation
         layout={layout}
         atmosphere={atmosphere}
