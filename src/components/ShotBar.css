@@ -1,0 +1,42 @@
+.shot-bar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: rgba(18, 51, 58, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.shot-bar__button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-on-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.shot-bar__button:hover {
+  color: var(--text-on-ink);
+}
+
+.shot-bar__button[aria-pressed='true'] {
+  background: var(--ink-control);
+  color: var(--text-on-ink);
+}
+
+.shot-bar__step {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--mint);
+}
