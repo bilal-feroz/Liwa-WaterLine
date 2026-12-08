@@ -1,0 +1,90 @@
+import { lazy, Suspense } from 'react';
+import { DialPanel } from '../components/DialPanel';
+import { Readout } from '../components/Readout';
+import { Receipt } from '../components/Receipt';
+import { SceneLabels } from '../components/SceneLabels';
+import { ShotBar } from '../components/ShotBar';
+import { formatLitres } from '../model/format';
+import { useAppState } from '../state/appState';
+import { useFarmRecord, useWaterline } from '../state/record';
+import './WaterlineView.css';
+
+// three.js is the heavy part of the build, so it loads after the controls.
+const WaterlineScene = lazy(() => import('../scene/WaterlineScene'));
+
+function Prompt() {
+  const { block, review } = useFarmRecord();
+  const w = useWaterline();
+  const planRevealed = useAppState((state) => state.planRevealed);
+  const scenario = useAppState((state) => state.scenario);
+
+  if (planRevealed && review.decision === 'hold') {
+    return (
+      <>
+        <p className="label stage__label--hold">Second scenario</p>
+        <h1>Well reading missing. Hold reduction.</h1>
+        <p className="stage__sub">
+          Check salinity and drainage before any cut. {block.name} keeps its usual{' '}
+          {review.minutes} minutes.
+        </p>
+      </>
+    );
+  }
+
+  if (planRevealed) {
+    return (
+      <>
+        <p className="label">Stage view / fixed 1 m² footprint</p>
+        <h1>The farm plan stops at {review.minutes} minutes.</h1>
+        <p className="stage__sub">
+          {w.slabLitres > 0
+            ? `Tap the slab: ${formatLitres(w.slabLitres)} between the usual run and the dial.`
+            : 'The dial matches the usual run, so there is no slab.'}
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <p className="label">
+        {scenario === 'measured' ? 'Stage view / fixed 1 m² footprint' : 'Second scenario / well reading missing'}
+      </p>
+      <h1>
+        {block.name} usually runs for {block.usualMinutes} minutes. Where would you stop it?
+      </h1>
+      <p className="stage__sub">Turn the dial, then let go.</p>
+    </>
+  );
+}
+
+export function WaterlineView() {
+  return (
+    <main className="stage">
+      <div className="stage__scene">
+        <Suspense fallback={<p className="stage__loading label">Loading the grove</p>}>
+          <WaterlineScene />
+        </Suspense>
+        <SceneLabels />
+      </div>
+
+      <div className="stage__prompt" aria-live="polite">
+        <Prompt />
+      </div>
+
+      <div className="stage__dial">
+        <DialPanel />
+      </div>
+
+      <div className="stage__shots">
+        <ShotBar />
+      </div>
+
+      <div className="stage__readout">
+        <Readout />
+      </div>
+
+      <Receipt />
+    </main>
+  );
+}
