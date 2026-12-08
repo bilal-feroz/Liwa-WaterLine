@@ -1,6 +1,7 @@
 import { Header } from './components/Header';
 import { useView, type View } from './state/route';
 import { MessageView } from './views/MessageView';
+import { MinutesView } from './views/MinutesView';
 import { WaterlineView } from './views/WaterlineView';
 
 function Placeholder({ view }: { view: View }) {
@@ -22,7 +23,8 @@ export function App() {
       <Header view={view} />
       {view === 'waterline' && <WaterlineView />}
       {view === 'message' && <MessageView />}
-      {(view === 'minutes' || view === 'log') && <Placeholder view={view} />}
+      {view === 'minutes' && <MinutesView />}
+      {view === 'log' && <Placeholder view={view} />}
     </>
   );
 }
