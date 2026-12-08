@@ -76,3 +76,15 @@ This is a hackathon prototype. Read the numbers with that in mind.
 - **The slab is not a saving.** It is the difference between two schedules. A short before/after comparison has limited causal power, and water reduction remains unverified.
 - **The Arabic and Urdu messages are drafts.** They need review by native speakers who know how pump operators in Liwa talk before anyone relies on them.
 - **Nothing is sent anywhere.** There is no server. The block record, pump log and feedback notes stay in the browser's local storage until the owner downloads them. The WhatsApp handoff opens WhatsApp with the text filled in. A person presses send.
+
+## Field protocol
+
+The Pump log screen follows the brief's plan for one block, one owner and one operator.
+
+1. **9–13 December, usual routine.** Log each start, stop, active valve, palm count and any missed run. Measure the block's flow under its usual valve settings.
+2. **14–18 December, reviewed plan.** The owner checks the proposed schedule. The operator explains it back, then runs, changes or declines it.
+3. **19 December, compare.** Report litres per palm per day for each complete period, with both totals, the signed difference and the date range.
+
+Alongside the log, two questions are asked and the answers recorded by role, never by name. Owner: "Would you approve this run?" Operator: "Which block, for how long?"
+
+The evidence file downloads all of it as JSON with the caveats written inside, so a figure cannot be lifted out without the conditions it was measured under.
