@@ -8,37 +8,47 @@ export interface Shot {
   fov: number;
 }
 
+/** Where a camera stands to look at a point from a compass direction. */
+function standOff(target: Vec3, azimuthDeg: number, distance: number, height: number): Vec3 {
+  const azimuth = (azimuthDeg * Math.PI) / 180;
+  // Azimuth 0 looks at the dunes behind the farm (-Z); the camera stands opposite.
+  return [target[0] - Math.sin(azimuth) * distance, height, target[2] + Math.cos(azimuth) * distance];
+}
+
 /**
- * The exhibit's three fixed camera moves:
- * dunes (arrive over Liwa), grove (drop to pump height), tank (the waterline).
+ * The exhibit's camera positions. Each is aimed so the low sun sits in the
+ * clear sky between the headline and the readout, never behind the text.
  */
 export function cameraShots(layout: FarmLayout): Record<CameraShot, Shot> {
-  const { halfX, halfZ, tank } = layout;
+  const { halfX, halfZ, tank, pump } = layout;
   const [tx, , tz] = tank;
+  const span = Math.max(halfX, halfZ);
+
+  const dunesTarget: Vec3 = [0, 3.2, -halfZ * 0.4];
+  const blockTarget: Vec3 = [halfX * 0.12, 1.5, 0];
+  const groveTarget: Vec3 = [-halfX * 0.62, 3.3, halfZ * 0.08];
+  const pumpTarget: Vec3 = [pump[0] - 0.8, 1.2, pump[2] - 0.6];
 
   return {
-    dunes: {
-      position: [halfX + 34, 30, halfZ + 44],
-      target: [-2, 2, -12],
-      fov: 36,
-    },
-    grove: {
-      position: [halfX - 9, 1.8, halfZ + 13],
-      target: [halfX - 15, 3.4, 0],
-      fov: 50,
-    },
-    tank: {
-      position: [tx - 1.9, 2.35, tz + 9.4],
-      target: [tx + 0.5, 1.85, tz],
-      fov: 36,
-    },
+    // Arriving low over the sand: the farm small against the dunes and the sky.
+    dunes: { position: standOff(dunesTarget, -34, span * 4.3, 13), target: dunesTarget, fov: 42 },
+    // Looking down on the whole block: every palm, pipe and basin.
+    block: { position: standOff(blockTarget, -38, span * 2.5, span * 1.75), target: blockTarget, fov: 38 },
+    // Standing in front of the grove, looking through the trunks at the sun.
+    grove: { position: standOff(groveTarget, -33, halfZ * 1.6, 1.8), target: groveTarget, fov: 50 },
+    // At the pump pad, with the first palms behind it.
+    pump: { position: standOff(pumpTarget, -62, 8.5, 2.6), target: pumpTarget, fov: 42 },
+    // Eye to eye with the waterline.
+    tank: { position: [tx - 1.9, 2.35, tz + 9.4], target: [tx + 0.5, 1.85, tz], fov: 36 },
   };
 }
 
 export const SHOT_LABELS: Record<CameraShot, string> = {
   dunes: 'Dunes',
+  block: 'Block',
   grove: 'Grove',
+  pump: 'Pump',
   tank: 'Tank',
 };
 
-export const SHOT_ORDER: readonly CameraShot[] = ['dunes', 'grove', 'tank'];
+export const SHOT_ORDER: readonly CameraShot[] = ['dunes', 'block', 'grove', 'pump', 'tank'];

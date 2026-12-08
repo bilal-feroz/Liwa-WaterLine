@@ -46,7 +46,7 @@ export type HostMessage =
   /** The stage has closed the room. */
   | { t: 'closed' };
 
-const SHOTS: readonly CameraShot[] = ['dunes', 'grove', 'tank'];
+const SHOTS: readonly CameraShot[] = ['dunes', 'block', 'grove', 'pump', 'tank'];
 const MAX_MINUTES = 1440;
 
 type Json = Record<string, unknown>;

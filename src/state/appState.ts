@@ -9,8 +9,11 @@ import type { DailyWeather } from '../model/weeklyPlan';
 import type { Votes } from '../remote/votes';
 import { createStore, useStore } from './createStore';
 
-/** The three fixed camera moves of the exhibit. */
-export type CameraShot = 'dunes' | 'grove' | 'tank';
+/**
+ * The exhibit's camera positions: arriving over the dunes, looking down on
+ * the block, standing in the grove, at the pump, and at the tank.
+ */
+export type CameraShot = 'dunes' | 'block' | 'grove' | 'pump' | 'tank';
 
 /**
  * 'measured' uses the block record as it is. 'well-reading-missing' is the
