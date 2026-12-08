@@ -41,6 +41,8 @@ export function stageSnapshot(state: AppState): StageSnapshot {
 interface Member {
   phoneId: string;
   role: Role;
+  /** The guess this phone was last told the stage holds for it. */
+  told: number | null;
 }
 
 export interface HostSessionOptions {
@@ -83,8 +85,19 @@ export function createHostSession({
     patchRoom({ phones: voters.size, presenters });
   };
 
+  /** Tell a phone when the guess held for it changes, or is cleared for a new round. */
+  const syncVote = (connection: string, member: Member) => {
+    const votes = appStore.get().room.votes;
+    const held = Object.hasOwn(votes, member.phoneId) ? votes[member.phoneId]! : null;
+    if (held === member.told) return;
+    member.told = held;
+    send(connection, { t: 'voted', minutes: held });
+  };
+
   const broadcast = () => {
     pending = false;
+    for (const [connection, member] of members) syncVote(connection, member);
+
     const stage = stageSnapshot(appStore.get());
     const encoded = JSON.stringify(stage);
     if (encoded === lastSent) return;
@@ -101,7 +114,8 @@ export function createHostSession({
 
   const welcome = (connection: string, hello: Extract<ClientMessage, { t: 'hello' }>) => {
     const role: Role = hello.key !== undefined && hello.key === controlKey ? 'presenter' : 'voter';
-    members.set(connection, { phoneId: hello.id, role });
+    const member: Member = { phoneId: hello.id, role, told: null };
+    members.set(connection, member);
 
     // The welcome goes first: a phone draws nothing until it knows its role.
     send(connection, { t: 'welcome', v: PROTOCOL_VERSION, role });
@@ -109,8 +123,7 @@ export function createHostSession({
     countPhones();
 
     // A phone that reloaded gets its earlier guess back.
-    const earlier = appStore.get().room.votes;
-    if (Object.hasOwn(earlier, hello.id)) send(connection, { t: 'voted', minutes: earlier[hello.id]! });
+    syncVote(connection, member);
   };
 
   const drive = (message: ClientMessage) => {
@@ -153,9 +166,7 @@ export function createHostSession({
       if (!member) return; // No hello yet.
 
       if (message.t === 'vote') {
-        if (castRoomVote(member.phoneId, message.minutes)) {
-          send(connection, { t: 'voted', minutes: appStore.get().room.votes[member.phoneId]! });
-        }
+        if (castRoomVote(member.phoneId, message.minutes)) syncVote(connection, member);
         return;
       }
 

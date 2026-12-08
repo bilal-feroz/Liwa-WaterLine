@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BLOCK_A } from '../data/blockA';
-import { patchRoom, setScenario } from '../state/actions';
+import { patchRoom, resetStage, setDial, setScenario } from '../state/actions';
 import { appStore, initialState } from '../state/appState';
 import { createHostSession, stageSnapshot } from './hostSession';
 import { PROTOCOL_VERSION, type HostMessage } from './protocol';
@@ -119,6 +119,26 @@ describe('voting', () => {
     session.receive('c1', { t: 'vote', minutes: 400 });
 
     expect(to('c1')).toContainEqual({ t: 'voted', minutes: 60 });
+  });
+
+  it('tells the phone when a new round clears its guess', () => {
+    const { session, hello, last, to } = room();
+    hello('c1', 'phone-1');
+    session.receive('c1', { t: 'vote', minutes: 35 });
+
+    resetStage();
+    expect(appStore.get().room.votes).toEqual({});
+    expect(to('c1')).toContainEqual({ t: 'voted', minutes: null });
+    expect(last('c1')).toMatchObject({ t: 'state', stage: { voteCount: 0 } });
+  });
+
+  it('confirms a guess once, not on every stage update', () => {
+    const { session, hello, to } = room();
+    hello('c1', 'phone-1');
+    session.receive('c1', { t: 'vote', minutes: 35 });
+    setDial(20);
+
+    expect(to('c1').filter((message) => message.t === 'voted')).toHaveLength(1);
   });
 
   it('ignores a vote before the phone has said hello', () => {
