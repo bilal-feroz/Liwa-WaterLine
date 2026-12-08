@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BLOCK_A } from '../data/blockA';
 import { farmLayout } from './layout';
-import { buildTerrainGeometry, groundHeight, smoothstep } from './terrain';
+import { buildTerrainGeometry, groundHeight, smoothstep } from './terrainGeometry';
 
 const layout = farmLayout(BLOCK_A);
 
