@@ -1,0 +1,134 @@
+/* The phone page. One column, thumb-sized controls, readable at arm's length. */
+.join {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-7);
+}
+
+.join__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--ink-line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.join__brand {
+  color: var(--mint);
+}
+
+.join__room {
+  color: var(--muted-on-ink);
+}
+
+.join__card {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.join__card h1 {
+  font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+}
+
+.join__label--hold {
+  color: var(--amber);
+}
+
+.join__sub {
+  font-size: 1.05rem;
+  color: var(--muted-on-ink);
+}
+
+.join__note {
+  font-size: 0.86rem;
+  color: var(--muted-on-ink);
+}
+
+.join__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.join__figure strong {
+  font-size: clamp(3rem, 16vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.join__figure span {
+  font-size: 1.05rem;
+  color: var(--mint);
+}
+
+.join__slider {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.join__slider input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.join__scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted-on-ink);
+}
+
+.join__shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.join__shots .button[aria-pressed='true'] {
+  background: var(--ink-control);
+  border-color: var(--mint);
+}
+
+.join__code {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.join__field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.join__field input {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink-line);
+  border-radius: 8px;
+  background: var(--ink-raised);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.join__field input::placeholder {
+  color: rgba(247, 242, 231, 0.3);
+}
