@@ -88,7 +88,9 @@ This is a hackathon prototype. Read the numbers with that in mind.
 - **Incomplete periods are not compared.** If any day in either period has no entry, the screen shows no difference at all rather than a flattering one. A day with no pumping must be logged as zero.
 - **The slab is not a saving.** It is the difference between two schedules. A short before/after comparison has limited causal power, and water reduction remains unverified.
 - **The Arabic and Urdu messages are drafts.** They need review by native speakers who know how pump operators in Liwa talk before anyone relies on them.
-- **Nothing is sent anywhere.** There is no server. The block record, pump log and feedback notes stay in the browser's local storage until the owner downloads them. The WhatsApp handoff opens WhatsApp with the text filled in. A person presses send.
+- **The farm record is sent nowhere.** There is no server of our own. The block record, pump log and feedback notes stay in the browser's local storage until the owner downloads them. The WhatsApp handoff opens WhatsApp with the text filled in. A person presses send.
+- **The room is the one thing that crosses the network.** While a room is open, phones and the stage exchange the dial position, the block's name and usual minutes, and each phone's guess. Nothing from the pump log or the feedback notes is included, and none of it is stored anywhere. The PeerJS broker sees the room code in order to connect the two sides, and its relay may carry the messages when a direct connection is not possible.
+- **Room guesses are not evidence.** They are a way to get an audience to commit before the reveal. They are not saved and never enter the pump log or the evidence file.
 
 ## Field protocol
 
