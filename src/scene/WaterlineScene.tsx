@@ -4,7 +4,7 @@ import { columnHeightM, runLitres } from '../model/volume';
 import { tallyVotes, topGuesses } from '../remote/votes';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
-import { useFarmRecord, useWaterline } from '../state/record';
+import { dialMax, useFarmRecord, useWaterline } from '../state/record';
 import { GOLDEN_HOUR } from './atmosphere';
 import { CameraRig } from './CameraRig';
 import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
@@ -76,7 +76,16 @@ export default function WaterlineScene() {
       <Lights layout={layout} atmosphere={atmosphere} />
       <Terrain layout={layout} />
       <Palms layout={layout} atmosphere={atmosphere} />
-      <Irrigation layout={layout} />
+      <Irrigation
+        layout={layout}
+        atmosphere={atmosphere}
+        flowLpm={block.flowLpm}
+        palms={block.palms}
+        usualMinutes={block.usualMinutes}
+        fullMinutes={dialMax(block.usualMinutes)}
+        planMinutes={planRevealed ? review.minutes : null}
+        hold={hold}
+      />
       <ScaleFigure position={layout.figure} />
       <Tank
         position={layout.tank}
