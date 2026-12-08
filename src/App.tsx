@@ -1,12 +1,15 @@
 import { Header } from './components/Header';
 import { useView, type View } from './state/route';
+import { MessageView } from './views/MessageView';
 import { WaterlineView } from './views/WaterlineView';
 
 function Placeholder({ view }: { view: View }) {
   return (
-    <main style={{ padding: 'var(--space-6)' }}>
-      <p className="label">{view}</p>
-      <h1>Coming next</h1>
+    <main className="page on-paper">
+      <div className="page__inner">
+        <p className="label">{view}</p>
+        <h1 className="page__title">Coming next</h1>
+      </div>
     </main>
   );
 }
@@ -17,7 +20,9 @@ export function App() {
   return (
     <>
       <Header view={view} />
-      {view === 'waterline' ? <WaterlineView /> : <Placeholder view={view} />}
+      {view === 'waterline' && <WaterlineView />}
+      {view === 'message' && <MessageView />}
+      {(view === 'minutes' || view === 'log') && <Placeholder view={view} />}
     </>
   );
 }
