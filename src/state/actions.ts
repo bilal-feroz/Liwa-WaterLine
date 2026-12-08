@@ -4,7 +4,15 @@ import type { Block } from '../model/block';
 import { todayIso } from '../model/dates';
 import type { PumpRun, RunStatus } from '../model/pumpLog';
 import type { VoiceNote, VoiceRole } from '../model/voices';
-import { appStore, initialState, type CameraShot, type Scenario } from './appState';
+import { castVote } from '../remote/votes';
+import {
+  appStore,
+  initialState,
+  ROOM_OFF,
+  type CameraShot,
+  type RoomState,
+  type Scenario,
+} from './appState';
 import { forgetSavedRecord } from './persist';
 import { dialMax } from './record';
 
@@ -74,6 +82,8 @@ export function resetStage(): void {
     scenario: 'measured',
     receiptOpen: false,
     shot: 'dunes',
+    // Asking again clears the phones' guesses too.
+    room: { ...state.room, votes: {}, votingOpen: true },
   }));
 }
 
@@ -106,9 +116,9 @@ export function resetRecord(): void {
   appStore.set({ block: fresh.block, weather: fresh.weather, dialMinutes: fresh.dialMinutes });
 }
 
-/** Back to the brief's example, with nothing left in this browser. */
+/** Back to the brief's example, with nothing left in this browser. The room stays open. */
 export function forgetEverything(): void {
-  appStore.set(initialState());
+  appStore.set((state) => ({ ...initialState(), room: state.room }));
   forgetSavedRecord();
 }
 
@@ -198,4 +208,34 @@ export function addVoiceNote(entry: NewVoiceNote): VoiceNote | null {
 
 export function removeVoiceNote(id: string): void {
   appStore.set((state) => ({ voices: state.voices.filter((note) => note.id !== id) }));
+}
+
+/* The room */
+
+export function patchRoom(patch: Partial<RoomState>): void {
+  appStore.set((state) => ({ room: { ...state.room, ...patch } }));
+}
+
+export function closeRoomState(): void {
+  appStore.set({ room: ROOM_OFF });
+}
+
+/** One phone's guess. Ignored once voting is closed or the plan is out. */
+export function castRoomVote(voterId: string, minutes: number): boolean {
+  let counted = false;
+  appStore.set((state) => {
+    if (!state.room.votingOpen || state.planRevealed) return {};
+    const votes = castVote(state.room.votes, voterId, minutes, dialMax(state.block.usualMinutes));
+    counted = Object.hasOwn(votes, voterId);
+    return votes === state.room.votes ? {} : { room: { ...state.room, votes } };
+  });
+  return counted;
+}
+
+export function setVotingOpen(votingOpen: boolean): void {
+  patchRoom({ votingOpen });
+}
+
+export function clearRoomVotes(): void {
+  patchRoom({ votes: {} });
 }
