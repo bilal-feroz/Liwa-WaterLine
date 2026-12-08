@@ -11,6 +11,7 @@ import {
   readPeriods,
   readRun,
   readRuns,
+  readVoices,
   readWeather,
   SAVE_VERSION,
   serialiseRecord,
@@ -131,6 +132,36 @@ describe('readPeriods', () => {
   });
 });
 
+describe('readVoices', () => {
+  const notes = [
+    { id: 'v1', role: 'owner', date: '2026-12-14', answer: 'Yes, for this week.', change: '' },
+    {
+      id: 'v2',
+      role: 'operator',
+      date: '2026-12-14',
+      answer: 'Block A, forty minutes.',
+      change: 'Put the minutes first.',
+    },
+  ];
+
+  it('reads feedback notes back unchanged', () => {
+    expect(readVoices(roundTrip(notes))).toEqual(notes);
+  });
+
+  it('drops a note from an unknown role', () => {
+    expect(readVoices(roundTrip([notes[0], { ...notes[1], role: 'judge' }]))).toEqual([notes[0]]);
+  });
+
+  it('drops a note with no answer', () => {
+    expect(readVoices(roundTrip([{ ...notes[0], answer: '  ' }]))).toEqual([]);
+  });
+
+  it('does not carry a name into the record', () => {
+    const [note] = readVoices(roundTrip([{ ...notes[0], name: 'someone' }])) ?? [];
+    expect(note).not.toHaveProperty('name');
+  });
+});
+
 describe('readLang', () => {
   it('accepts the three message languages only', () => {
     expect(readLang('ar')).toBe('ar');
@@ -151,12 +182,13 @@ describe('parseRecord', () => {
       lang: 'ur',
       runs: state.runs,
       periods: state.periods,
+      voices: state.voices,
     });
   });
 
   it('does not save the stage: dial, camera or reveal', () => {
     const saved = JSON.parse(serialiseRecord(state)) as Record<string, unknown>;
-    expect(Object.keys(saved).sort()).toEqual(['block', 'lang', 'periods', 'runs', 'version', 'weather']);
+    expect(Object.keys(saved).sort()).toEqual(['block', 'lang', 'periods', 'runs', 'version', 'voices', 'weather']);
   });
 
   it('returns nothing for an empty or unreadable save', () => {

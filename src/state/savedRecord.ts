@@ -3,17 +3,22 @@ import type { Block, CoverSource, Drainage, FlowSource } from '../model/block';
 import { parseIsoDate } from '../model/dates';
 import { inRange, isWholeNumber, LIMITS } from '../model/limits';
 import type { Period, PumpRun, RunStatus } from '../model/pumpLog';
+import { VOICE_ROLES, type VoiceNote } from '../model/voices';
 import type { DailyWeather } from '../model/weeklyPlan';
 import type { AppState } from './appState';
 
 /**
  * The part of the app state that describes the farm rather than the stage:
- * the block record, the week's ET0, the message language, the pump log and
- * the two comparison periods. This is what is kept between visits.
+ * the block record, the week's ET0, the message language, the pump log, the
+ * two comparison periods and the feedback notes. This is what is kept
+ * between visits.
  */
-export type SavedRecord = Pick<AppState, 'block' | 'weather' | 'lang' | 'runs' | 'periods'>;
+export type SavedRecord = Pick<
+  AppState,
+  'block' | 'weather' | 'lang' | 'runs' | 'periods' | 'voices'
+>;
 
-export const SAVED_KEYS = ['block', 'weather', 'lang', 'runs', 'periods'] as const;
+export const SAVED_KEYS = ['block', 'weather', 'lang', 'runs', 'periods', 'voices'] as const;
 
 export const SAVE_VERSION = 1;
 
@@ -26,6 +31,7 @@ const RUN_STATUSES: readonly RunStatus[] = ['logged', 'as-planned', 'changed', '
 const RUN_MINUTES = { min: 0, max: 1440 };
 const RUN_LITRES = { min: 0, max: 10_000_000 };
 const MAX_RUNS = 5000;
+const MAX_VOICES = 500;
 const DAYS_IN_PLAN = 7;
 
 type Json = Record<string, unknown>;
@@ -186,6 +192,27 @@ export function readPeriods(value: unknown): SavedRecord['periods'] | null {
   return baseline && trial ? { baseline, trial } : null;
 }
 
+export function readVoice(value: unknown): VoiceNote | null {
+  if (!isObject(value)) return null;
+  const { id, role, date, answer, change } = value;
+  if (!isName(id, 80) || !oneOf(role, VOICE_ROLES) || !isIsoDate(date)) return null;
+  if (!isName(answer, 1000) || !isText(change, 500)) return null;
+  return { id, role, date, answer, change };
+}
+
+export function readVoices(value: unknown): VoiceNote[] | null {
+  if (!Array.isArray(value)) return null;
+  const seen = new Set<string>();
+  const notes: VoiceNote[] = [];
+  for (const item of value.slice(0, MAX_VOICES)) {
+    const note = readVoice(item);
+    if (!note || seen.has(note.id)) continue;
+    seen.add(note.id);
+    notes.push(note);
+  }
+  return notes;
+}
+
 export function readLang(value: unknown): Lang | null {
   const codes = LANGS.map((lang) => lang.code);
   return oneOf(value, codes) ? value : null;
@@ -200,6 +227,7 @@ export function serialiseRecord(state: SavedRecord): string {
     lang: state.lang,
     runs: state.runs,
     periods: state.periods,
+    voices: state.voices,
   });
 }
 
@@ -229,5 +257,7 @@ export function parseRecord(raw: string | null | undefined): Partial<SavedRecord
   if (runs) record.runs = runs;
   const periods = readPeriods(data.periods);
   if (periods) record.periods = periods;
+  const voices = readVoices(data.voices);
+  if (voices) record.voices = voices;
   return record;
 }
