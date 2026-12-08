@@ -56,7 +56,7 @@ export const GOLDEN_HOUR: Atmosphere = {
   haze: '#dba77c',
   hazeDensity: 0.0052,
   sunLight: { color: '#ffc27d', intensity: 3.6 },
-  skyLight: { sky: '#a9cdd4', ground: '#c98850', intensity: 1.2 },
+  skyLight: { sky: '#b3bfe2', ground: '#c98850', intensity: 1.2 },
   fillLight: { color: '#c9d6d2', intensity: 0.7 },
   exposure: 1.02,
 };
