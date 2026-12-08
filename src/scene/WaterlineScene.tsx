@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useMemo } from 'react';
 import { columnHeightM, runLitres } from '../model/volume';
+import { tallyVotes, topGuesses } from '../remote/votes';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
@@ -14,6 +15,8 @@ import { Tank } from './Tank';
 import { Terrain } from './Terrain';
 
 const INK = '#0b2226';
+/** A hall of phones would otherwise fill the glass with lines. */
+const MAX_VOTE_LINES = 8;
 
 /**
  * The 3D exhibit. Everything in it is drawn from the same block record that
@@ -25,6 +28,7 @@ export default function WaterlineScene() {
   const dragging = useAppState((state) => state.dragging);
   const planRevealed = useAppState((state) => state.planRevealed);
   const guesses = useAppState((state) => state.guesses);
+  const votes = useAppState((state) => state.room.votes);
   const shot = useAppState((state) => state.shot);
 
   // Rebuilt only when a field that shapes the orchard changes.
@@ -36,10 +40,11 @@ export default function WaterlineScene() {
 
   const heightFor = (minutes: number) => columnHeightM(runLitres(minutes, block.flowLpm));
   const hold = review.decision === 'hold';
-  const guessHeights = useMemo(
-    () => guesses.map((minutes) => columnHeightM(runLitres(minutes, block.flowLpm))),
-    [guesses, block.flowLpm],
-  );
+  // Guesses locked on the stage, plus the runtimes most phones agree on.
+  const guessHeights = useMemo(() => {
+    const minutes = new Set([...guesses, ...topGuesses(tallyVotes(votes), MAX_VOTE_LINES)]);
+    return [...minutes].map((m) => columnHeightM(runLitres(m, block.flowLpm)));
+  }, [guesses, votes, block.flowLpm]);
 
   return (
     <Canvas
