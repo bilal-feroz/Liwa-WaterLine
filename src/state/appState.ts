@@ -4,6 +4,7 @@ import { TRIAL_WEEK_WEATHER } from '../data/weekWeather';
 import type { Lang } from '../i18n/lang';
 import type { Block } from '../model/block';
 import type { Period, PumpRun } from '../model/pumpLog';
+import type { VoiceNote } from '../model/voices';
 import type { DailyWeather } from '../model/weeklyPlan';
 import { createStore, useStore } from './createStore';
 
@@ -38,6 +39,8 @@ export interface AppState {
   runs: readonly PumpRun[];
   /** The two periods compared in the field evidence. */
   periods: { baseline: Period; trial: Period };
+  /** What the owner and the operator said about the message. */
+  voices: readonly VoiceNote[];
 }
 
 export function initialState(): AppState {
@@ -54,6 +57,7 @@ export function initialState(): AppState {
     lang: 'en',
     runs: [],
     periods: { baseline: BASELINE_PERIOD, trial: TRIAL_PERIOD },
+    voices: [],
   };
 }
 
