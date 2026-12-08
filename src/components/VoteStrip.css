@@ -1,0 +1,31 @@
+.vote-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vote-strip__axis {
+  stroke: var(--ink-line);
+  stroke-width: 1;
+}
+
+.vote-strip__bar {
+  fill: var(--text-on-ink);
+}
+
+.vote-strip__usual {
+  stroke: var(--muted-on-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.vote-strip__plan {
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+
+.vote-strip__tick {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  fill: var(--muted-on-ink);
+}
