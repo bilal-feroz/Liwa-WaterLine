@@ -98,7 +98,8 @@ export function farmLayout({ palms, rowSpacingM, palmSpacingM, groundCover }: La
     crownRadius,
     tank,
     figure: [tank[0] - 1.45, 0, tank[2] + 0.15],
-    pump: [halfX - 0.4, 0, halfZ - 10.5],
+    // Just outside the block, where the tank shot sees it beside the glass.
+    pump: [halfX + 1.6, 0, halfZ - 10.5],
     pad: {
       minX: -halfX - PAD_EDGE_M,
       maxX: halfX + YARD_WIDTH_M,

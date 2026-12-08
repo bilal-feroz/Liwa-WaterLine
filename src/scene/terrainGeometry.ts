@@ -65,10 +65,22 @@ export function gridAxis(centre: number, inner: number, reach: number, cell = 1.
   return [...half.map((v) => centre - v).reverse(), centre, ...half.map((v) => centre + v)];
 }
 
-const SOIL = new Color('#a67a50');
+/** Soil that is watered and turned: darker and browner than anything around it. */
+const SOIL = new Color('#8f6845');
+/** The yard, packed pale by feet and tyres. */
+const YARD = new Color('#cda672');
 const SAND = new Color('#dd8d49');
 const SAND_CREST = new Color('#f2ad66');
 const SAND_DEEP = new Color('#c66f37');
+
+/** 1 inside the planted block, easing to 0 across its edge. */
+export function blockCover(x: number, z: number, layout: FarmLayout): number {
+  const { halfX, halfZ } = layout;
+  return (
+    (1 - smoothstep(halfX - 1.5, halfX + 1.5, Math.abs(x))) *
+    (1 - smoothstep(halfZ - 1.5, halfZ + 1.5, Math.abs(z)))
+  );
+}
 
 /**
  * The desert as one height-mapped sheet, coloured from worked soil to dune
@@ -96,7 +108,7 @@ export function buildTerrainGeometry(layout: FarmLayout, cell = 1.25): BufferGeo
 
       const open = smoothstep(0, 9, padDistance(x, z, layout));
       const tone = fbm(x * 0.045 - 3.3, z * 0.045 + 8.8);
-      color.copy(SOIL).lerp(SAND, open);
+      color.copy(YARD).lerp(SOIL, blockCover(x, z, layout)).lerp(SAND, open);
       color.lerp(SAND_DEEP, open * smoothstep(0.42, 0.72, tone) * 0.55);
       color.lerp(SAND_CREST, open * smoothstep(5, 26, y) * 0.6);
       // Worked ground is never one flat colour.
