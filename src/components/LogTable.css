@@ -1,0 +1,38 @@
+.log-table {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.log-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.log-table__empty {
+  padding: var(--space-5);
+  border: 1px dashed rgba(20, 48, 47, 0.35);
+  border-radius: 14px;
+  color: var(--muted-on-paper);
+}
+
+.log-table__note {
+  min-width: 12rem;
+  color: var(--muted-on-paper);
+}
+
+.log-table__remove {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--paper-line);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted-on-paper);
+}
+
+.log-table__remove:hover {
+  background: rgba(20, 48, 47, 0.06);
+  color: var(--text-on-paper);
+}
