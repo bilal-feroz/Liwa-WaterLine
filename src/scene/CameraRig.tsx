@@ -22,14 +22,20 @@ const CLEARANCE_M = 0.6;
 const DRIFT_AFTER_S = 3;
 /** How far it drifts either way, radians: enough for the palms to slide past each other. */
 const DRIFT_RAD = 0.03;
+/** The first shot is flown into: from this many times farther back, and this much higher. */
+const ARRIVAL_BACK = 1.75;
+const ARRIVAL_LIFT_M = 16;
+/** The pace of that arrival, slower than a change of shot, and how long it holds. */
+const ARRIVAL_EASE = 1.05;
+const ARRIVAL_S = 4.5;
 
 /** True when the page itself scrolls, so the wheel belongs to the page. */
 const pageScrolls = () => document.documentElement.scrollHeight > window.innerHeight + 1;
 
 /**
- * Eases the camera between the exhibit's shots, and lets a hand turn, tilt
- * and zoom it about the shot's subject: drag, pinch, or the wheel. Picking a
- * shot, or a double press, puts it back.
+ * Flies the camera in to the first shot, eases it between the exhibit's shots,
+ * and lets a hand turn, tilt and zoom it about the shot's subject: drag, pinch,
+ * or the wheel. Picking a shot, or a double press, puts it back.
  */
 export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayout }) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
@@ -44,11 +50,15 @@ export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayo
   const base = useRef(new Vector3());
   const live = useRef({ yaw: 0, pitch: 0, zoom: 1 });
   const placed = useRef(false);
+  /** Seconds of the opening arrival still to play. */
+  const arriving = useRef(0);
 
   // A new shot starts as it was framed, by the short way round.
   useEffect(() => {
     resetOrbit();
     live.current.yaw = nearestTurn(live.current.yaw);
+    // Asking for a shot ends the arrival: the camera goes there at the usual pace.
+    arriving.current = 0;
   }, [shot]);
 
   useEffect(() => {
@@ -152,11 +162,19 @@ export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayo
       v.yaw = orbitGoal.yaw;
       v.pitch = orbitGoal.pitch;
       v.zoom = orbitGoal.zoom;
+      if (!placed.current && !still) {
+        // The exhibit opens in the air: the camera comes down out of the haze to its first shot.
+        base.current.sub(goal.current).multiplyScalar(ARRIVAL_BACK).add(goal.current);
+        base.current.y += ARRIVAL_LIFT_M;
+        arriving.current = ARRIVAL_S;
+      }
       placed.current = true;
     } else {
-      base.current.x = MathUtils.damp(base.current.x, desired.current.x, EASE, dt);
-      base.current.y = MathUtils.damp(base.current.y, desired.current.y, EASE, dt);
-      base.current.z = MathUtils.damp(base.current.z, desired.current.z, EASE, dt);
+      const pace = arriving.current > 0 ? ARRIVAL_EASE : EASE;
+      arriving.current = Math.max(0, arriving.current - dt);
+      base.current.x = MathUtils.damp(base.current.x, desired.current.x, pace, dt);
+      base.current.y = MathUtils.damp(base.current.y, desired.current.y, pace, dt);
+      base.current.z = MathUtils.damp(base.current.z, desired.current.z, pace, dt);
       target.current.x = MathUtils.damp(target.current.x, goal.current.x, EASE, dt);
       target.current.y = MathUtils.damp(target.current.y, goal.current.y, EASE, dt);
       target.current.z = MathUtils.damp(target.current.z, goal.current.z, EASE, dt);
