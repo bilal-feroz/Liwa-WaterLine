@@ -1,0 +1,66 @@
+.dial-panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: 100%;
+}
+
+.dial-panel .label {
+  justify-self: start;
+}
+
+.dial-panel__hint {
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted-on-ink);
+}
+
+.dial-panel__slider {
+  width: 100%;
+}
+
+.dial-panel__slider input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.dial-panel__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-4);
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted-on-ink);
+}
+
+.dial-panel__key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dial-panel__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dial-panel__dot--usual {
+  background: var(--paper);
+}
+
+.dial-panel__dot--plan {
+  border: 2px solid var(--mint);
+}
+
+.dial-panel__dot--plan.is-hold {
+  border-color: var(--amber);
+}
