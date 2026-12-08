@@ -3,6 +3,7 @@ import { formatLitres } from '../model/format';
 import { registerLabel, type AnchorId } from '../scene/anchors';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
+import { tankCaptions } from './tankCaptions';
 import '../scene/scene.css';
 
 interface LabelProps {
@@ -38,34 +39,27 @@ export function SceneLabels() {
   const planRevealed = useAppState((state) => state.planRevealed);
 
   const atTank = shot === 'tank';
-  const hold = review.decision === 'hold';
-  const paused = hold && planRevealed && w.direction === 'less';
-
-  const minutesApart = Math.abs(w.differenceMinutes);
-  const baseMinutes = Math.min(w.usualMinutes, w.chosenMinutes);
-  const slabCaption = paused
-    ? 'reduction on hold'
-    : w.direction === 'more'
-      ? `${minutesApart} extra ${minutesApart === 1 ? 'minute' : 'minutes'}`
-      : `${minutesApart}-minute difference`;
-  const waterCaption =
-    w.direction === 'more' ? `${baseMinutes}-minute usual run` : `${baseMinutes}-minute run`;
+  const captions = tankCaptions(w, review, planRevealed);
 
   return (
     <div className="scene-labels" aria-hidden="true">
       <Label id="slab" className="scene-label--slab" hidden={!atTank || w.slabLitres === 0}>
         <strong>{formatLitres(w.slabLitres)}</strong>
-        <span>{slabCaption}</span>
+        <span>{captions.slab}</span>
       </Label>
 
       <Label id="water" className="scene-label--water" hidden={!atTank || w.baseLitres === 0}>
         <strong>{formatLitres(w.baseLitres)}</strong>
-        <span>{waterCaption}</span>
+        <span>{captions.water}</span>
       </Label>
 
       {planRevealed && (
-        <Label id="plan" className={`scene-label--plan${hold ? ' is-hold' : ''}`} hidden={!atTank}>
-          {hold ? `Hold: keep ${review.minutes} min` : `Farm plan: ${review.minutes} min`}
+        <Label
+          id="plan"
+          className={`scene-label--plan${captions.hold ? ' is-hold' : ''}`}
+          hidden={!atTank}
+        >
+          {captions.plan}
         </Label>
       )}
 
