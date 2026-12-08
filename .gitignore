@@ -22,3 +22,6 @@ Thumbs.db
 
 # local tooling
 .claude/
+
+# deployment link
+.vercel/
