@@ -75,7 +75,7 @@ export default function WaterlineScene() {
       <Sky atmosphere={atmosphere} />
       <Lights layout={layout} atmosphere={atmosphere} />
       <Terrain layout={layout} />
-      <Palms layout={layout} />
+      <Palms layout={layout} atmosphere={atmosphere} />
       <Irrigation layout={layout} />
       <ScaleFigure position={layout.figure} />
       <Tank
