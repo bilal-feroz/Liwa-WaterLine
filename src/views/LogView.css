@@ -1,0 +1,84 @@
+.log-view__section {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--paper-line);
+}
+
+.log-view__protocol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--paper-line);
+}
+
+.timeline {
+  display: grid;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: 0 0 var(--space-5) var(--space-6);
+}
+
+/* Dot and connecting rule */
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--paper-line);
+}
+
+.timeline__when {
+  margin-bottom: 2px;
+}
+
+.log-view__receipt {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-view__receipt li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--ink-line);
+}
+
+.log-view__receipt li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.log-view__receipt p {
+  color: var(--muted-on-ink);
+}
+
+@media (max-width: 900px) {
+  .log-view__protocol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
