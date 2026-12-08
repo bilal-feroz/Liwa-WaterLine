@@ -3,6 +3,7 @@ import { DialPanel } from '../components/DialPanel';
 import { Readout } from '../components/Readout';
 import { Receipt } from '../components/Receipt';
 import { RoomPanel } from '../components/RoomPanel';
+import { RunBar } from '../components/RunBar';
 import { SceneBoundary } from '../components/SceneBoundary';
 import { SceneLabels } from '../components/SceneLabels';
 import { ShotBar } from '../components/ShotBar';
@@ -11,6 +12,8 @@ import { flatViewRequested, webglAvailable } from '../lib/webgl';
 import { formatLitres } from '../model/format';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
+import { subscribeRun } from '../state/runClock';
+import { useRun } from '../state/useRun';
 import './WaterlineView.css';
 
 // three.js is the heavy part of the build, so it loads after the controls.
@@ -57,23 +60,45 @@ function Prompt() {
       <h1>
         {block.name} usually runs for {block.usualMinutes} minutes. Where would you stop it?
       </h1>
-      <p className="stage__sub">Turn the dial, then let go.</p>
+      <p className="stage__sub">Turn the dial, or run the pump and stop it where you would.</p>
     </>
   );
 }
 
+function returnToScene() {
+  if (window.scrollY === 0) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+}
+
 /**
- * On a phone the controls sit below the scene. Revealing the plan from there
- * brings the tank back into view so the room sees the water move.
+ * On a phone the controls sit below the scene. Revealing the plan or starting
+ * the pump from there brings the scene back into view so the water is seen.
  */
 function useReturnToScene() {
   const planRevealed = useAppState((state) => state.planRevealed);
 
   useEffect(() => {
-    if (!planRevealed || window.scrollY === 0) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (planRevealed) returnToScene();
   }, [planRevealed]);
+
+  useEffect(
+    () =>
+      subscribeRun((run, previous) => {
+        if (run.phase === 'priming' && previous.phase !== 'priming') returnToScene();
+      }),
+    [],
+  );
+}
+
+/** Holds the run bar. Takes no room on the page until there is a run to read. */
+function RunSlot() {
+  const idle = useRun().phase === 'idle';
+  return (
+    <div className={`stage__run${idle ? ' is-empty' : ''}`}>
+      <RunBar />
+    </div>
+  );
 }
 
 export function WaterlineView() {
@@ -103,6 +128,8 @@ export function WaterlineView() {
       <div className="stage__dial">
         <DialPanel />
       </div>
+
+      <RunSlot />
 
       {!flat && (
         <div className="stage__shots">

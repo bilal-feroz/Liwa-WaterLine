@@ -63,6 +63,15 @@
   transform: translateX(-50%);
 }
 
+/* The run bar rides just above the shot bar, between the two side columns. */
+.stage__run {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-5) + 62px);
+  width: min(700px, calc(100% - 2 * (300px + var(--space-5) * 2)));
+  transform: translateX(-50%);
+}
+
 /* The right-hand column: the readout on top, the room pinned to the bottom. */
 .stage__side {
   position: absolute;
@@ -115,7 +124,7 @@
   .stage__scene {
     position: relative;
     inset: auto;
-    grid-row: 2;
+    order: 2;
     /* Keeps the canvas close to landscape so the island fills it. */
     height: min(54dvh, 80vw);
     min-height: 280px;
@@ -133,6 +142,7 @@
   .stage__prompt,
   .stage__dial,
   .stage__shots,
+  .stage__run,
   .stage__readout,
   .stage__room {
     position: static;
@@ -142,18 +152,28 @@
     padding-inline: var(--space-4);
   }
 
+  /* Rows are taken in this order, so a slot with nothing in it leaves no gap. */
   .stage__prompt {
-    grid-row: 1;
+    order: 1;
     padding-top: var(--space-4);
   }
 
+  .stage__run {
+    order: 3;
+  }
+
+  /* Out of the flow rather than hidden, so its status line can still be announced. */
+  .stage__run.is-empty {
+    position: absolute;
+  }
+
   .stage__shots {
-    grid-row: 3;
+    order: 4;
     justify-self: center;
   }
 
   .stage__dial {
-    grid-row: 4;
+    order: 5;
   }
 
   .stage__dial .dial-panel {
@@ -161,11 +181,11 @@
   }
 
   .stage__readout {
-    grid-row: 5;
+    order: 6;
   }
 
   .stage__room {
-    grid-row: 6;
+    order: 7;
     align-items: stretch;
   }
 }
