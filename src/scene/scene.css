@@ -1,0 +1,104 @@
+/* Labels anchored to points in the 3D scene. */
+.scene-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Moved every frame by the matching <Anchor>. Hidden until first placed. */
+.scene-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.scene-label {
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  color: var(--text-on-ink);
+  text-shadow: 0 1px 10px rgba(11, 34, 38, 0.9);
+  transition: opacity 0.35s;
+}
+
+.scene-label.is-hidden {
+  opacity: 0;
+}
+
+/* Volume labels sit to the right of the tank, joined by a short leader. */
+.scene-label--slab,
+.scene-label--water {
+  display: grid;
+  gap: 2px;
+  padding-left: 46px;
+  transform: translateY(-50%);
+}
+
+.scene-label--slab::before,
+.scene-label--water::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.scene-label--slab::after,
+.scene-label--water::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 3px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.scene-label strong {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-label span {
+  font-size: 0.86rem;
+  color: var(--text-on-ink);
+}
+
+.scene-label--slab {
+  color: var(--slab);
+}
+
+.scene-label--water {
+  color: var(--mint);
+}
+
+.scene-label--plan {
+  transform: translate(calc(-100% - 12px), -50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.scene-label--plan.is-hold {
+  background: var(--amber);
+}
+
+.scene-label--figure {
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted-on-ink);
+}
