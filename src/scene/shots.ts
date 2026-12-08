@@ -42,7 +42,7 @@ export function cameraShots(layout: FarmLayout): Record<CameraShot, Shot> {
     // At the pump pad, with the first palms behind it.
     pump: { position: standOff(pumpTarget, -62, 8.5, 2.6), target: pumpTarget, fov: 42 },
     // Eye to eye with the waterline.
-    tank: { position: [tx - 1.9, 2.35, tz + 9.4], target: [tx + 0.5, 1.85, tz], fov: 36 },
+    tank: { position: [tx - 1.9, 2.5, tz + 10.2], target: [tx + 0.5, 1.5, tz], fov: 36 },
   };
 }
 
