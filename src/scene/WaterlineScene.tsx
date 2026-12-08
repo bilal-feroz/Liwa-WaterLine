@@ -4,6 +4,7 @@ import { columnHeightM, runLitres } from '../model/volume';
 import { tallyVotes, topGuesses } from '../remote/votes';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
+import { togglePump } from '../state/pump';
 import { dialMax, useFarmRecord, useWaterline } from '../state/record';
 import { GOLDEN_HOUR } from './atmosphere';
 import { CameraRig } from './CameraRig';
@@ -93,7 +94,7 @@ export default function WaterlineScene() {
         planMinutes={planRevealed ? review.minutes : null}
         hold={hold}
       />
-      <PumpStation position={layout.pump} onToggle={() => {}} />
+      <PumpStation position={layout.pump} onToggle={togglePump} />
       <ScaleFigure position={layout.figure} />
       <Tank
         position={layout.tank}
