@@ -1,4 +1,15 @@
-import { BufferGeometry, Color, Euler, Float32BufferAttribute, Matrix4, Quaternion, Vector3 } from 'three';
+import {
+  BoxGeometry,
+  BufferGeometry,
+  Color,
+  CylinderGeometry,
+  Euler,
+  Float32BufferAttribute,
+  Matrix4,
+  Quaternion,
+  SphereGeometry,
+  Vector3,
+} from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Vec3 } from './layout';
 
@@ -52,3 +63,29 @@ export function assemble(parts: readonly Part[]): BufferGeometry {
   for (const shape of baked) shape.dispose();
   return merged;
 }
+
+/** A box of the given width, height and depth. */
+export function box(size: Vec3, color: string, position: Vec3, rotation?: Vec3): Part {
+  return { geometry: new BoxGeometry(...size), color, position, rotation };
+}
+
+/** An upright cylinder, or a cone when the two radii differ. Turn it with `rotation` to lay it down. */
+export function tube(
+  radius: number | [top: number, bottom: number],
+  height: number,
+  color: string,
+  position: Vec3,
+  rotation?: Vec3,
+  sides = 12,
+): Part {
+  const [top, bottom] = typeof radius === 'number' ? [radius, radius] : radius;
+  return { geometry: new CylinderGeometry(top, bottom, height, sides), color, position, rotation };
+}
+
+export function ball(radius: number, color: string, position: Vec3, scale?: Vec3): Part {
+  return { geometry: new SphereGeometry(radius, 12, 8), color, position, scale };
+}
+
+/** Quarter turns, for laying cylinders along an axis. */
+export const ALONG_X: Vec3 = [0, 0, Math.PI / 2];
+export const ALONG_Z: Vec3 = [Math.PI / 2, 0, 0];
