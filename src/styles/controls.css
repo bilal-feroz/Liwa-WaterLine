@@ -1,0 +1,108 @@
+/* Buttons and panels shared across the exhibit. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--ink-control);
+  color: var(--text-on-ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--ink-control-hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #8cecd9;
+}
+
+.button--quiet {
+  background: transparent;
+  border-color: var(--ink-line);
+  font-weight: 600;
+}
+
+.button--quiet:hover:not(:disabled) {
+  background: rgba(247, 242, 231, 0.08);
+}
+
+.button--block {
+  width: 100%;
+}
+
+.on-paper .button {
+  background: var(--text-on-paper);
+  color: var(--paper);
+}
+
+.on-paper .button:hover:not(:disabled) {
+  background: #1f4442;
+}
+
+.on-paper .button--quiet {
+  background: transparent;
+  color: var(--text-on-paper);
+  border-color: var(--paper-line);
+}
+
+.on-paper .button--quiet:hover:not(:disabled) {
+  background: rgba(20, 48, 47, 0.06);
+}
+
+/* Text link with the brief's trailing chevron */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--mint);
+}
+
+.more-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.on-paper .more-link {
+  color: var(--teal);
+}
+
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  background: rgba(18, 51, 58, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
