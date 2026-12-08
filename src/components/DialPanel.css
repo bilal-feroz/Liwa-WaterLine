@@ -29,6 +29,36 @@
   cursor: pointer;
 }
 
+.dial-panel__run {
+  margin-block: 2px 4px;
+}
+
+/* A play triangle, which becomes a stop square while the pump is going. */
+.dial-panel__run-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.dial-panel__run.is-stop {
+  background: var(--slab);
+  color: var(--ink);
+}
+
+.dial-panel__run.is-stop:hover {
+  background: #f6bd97;
+}
+
+.dial-panel__run.is-stop .dial-panel__run-icon {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
 .dial-panel__key {
   display: flex;
   flex-wrap: wrap;
