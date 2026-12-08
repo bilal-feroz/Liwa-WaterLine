@@ -6,8 +6,10 @@ import { eachDay } from './dates';
  *
  * One entry per run, or one "missed" entry for a day with no run. A day with
  * no entry at all is unknown, which is different from a day logged as no run.
+ *
+ * 'logged' is a run recorded before any plan existed (the baseline routine).
  */
-export type RunStatus = 'as-planned' | 'changed' | 'missed';
+export type RunStatus = 'logged' | 'as-planned' | 'changed' | 'missed';
 
 /** How a run's volume was established. Runtime × flow is an estimate. */
 export type VolumeSource = 'meter' | 'runtime-x-flow';
