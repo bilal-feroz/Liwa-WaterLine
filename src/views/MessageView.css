@@ -1,0 +1,135 @@
+.message-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.message-view__side {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.message-view__steps {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message-view__steps li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.message-view__langs {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.message-view__langs legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.message-view__draft {
+  font-size: 0.88rem;
+  color: var(--amber-on-paper);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--paper-line);
+  border-radius: 999px;
+  background: #fffdf8;
+}
+
+.segmented__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented__option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__option span {
+  display: block;
+  min-width: 84px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.segmented__option input:checked + span {
+  background: var(--text-on-paper);
+  color: var(--paper);
+}
+
+.segmented__option input:focus-visible + span {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.message-view__handoff {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.message-view__text {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--paper-line);
+  border-radius: 10px;
+  background: #fffdf8;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-view__text[dir='rtl'] {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.message-view__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.message-view__hint {
+  font-size: 0.88rem;
+}
+
+.message-view__phone {
+  display: grid;
+  gap: var(--space-4);
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-5));
+}
+
+@media (max-width: 900px) {
+  .message-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* The message itself comes first on a phone. */
+  .message-view__phone {
+    position: static;
+    order: -1;
+  }
+}
