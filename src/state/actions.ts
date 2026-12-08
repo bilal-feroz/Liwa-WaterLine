@@ -3,6 +3,7 @@ import type { Lang } from '../i18n/lang';
 import type { Block } from '../model/block';
 import { todayIso } from '../model/dates';
 import type { PumpRun, RunStatus } from '../model/pumpLog';
+import type { VoiceNote, VoiceRole } from '../model/voices';
 import { appStore, initialState, type CameraShot, type Scenario } from './appState';
 import { forgetSavedRecord } from './persist';
 import { dialMax } from './record';
@@ -122,10 +123,10 @@ export interface NewRun {
   note?: string;
 }
 
-function newId(): string {
+function newId(prefix = 'run'): string {
   return typeof crypto !== 'undefined' && 'randomUUID' in crypto
     ? crypto.randomUUID()
-    : `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    : `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 export function logRun(entry: NewRun): PumpRun {
@@ -168,4 +169,33 @@ export function setPeriodDates(id: 'baseline' | 'trial', dates: { start?: string
     if (!period.start || !period.end || period.end < period.start) return {};
     return { periods: { ...state.periods, [id]: period } };
   });
+}
+
+/* Two voices */
+
+export interface NewVoiceNote {
+  role: VoiceRole;
+  answer: string;
+  change?: string;
+  date?: string;
+}
+
+/** Record an answer. Returns null when there is nothing to record. */
+export function addVoiceNote(entry: NewVoiceNote): VoiceNote | null {
+  const answer = entry.answer.trim();
+  if (answer === '') return null;
+
+  const note: VoiceNote = {
+    id: newId('voice'),
+    role: entry.role,
+    date: entry.date ?? todayIso(),
+    answer,
+    change: entry.change?.trim() ?? '',
+  };
+  appStore.set((state) => ({ voices: [...state.voices, note] }));
+  return note;
+}
+
+export function removeVoiceNote(id: string): void {
+  appStore.set((state) => ({ voices: state.voices.filter((note) => note.id !== id) }));
 }
