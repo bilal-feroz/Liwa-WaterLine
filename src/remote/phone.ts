@@ -26,7 +26,7 @@ export interface PhoneEvents {
   onRole(role: Role): void;
   onStage(stage: StageSnapshot): void;
   /** The stage confirmed this phone's guess. */
-  onVoted(minutes: number): void;
+  onVoted(minutes: number | null): void;
 }
 
 export interface PhoneSession {

@@ -106,6 +106,8 @@ describe('readHostMessage', () => {
 
   it('reads the vote confirmation and the closing notice', () => {
     expect(readHostMessage({ t: 'voted', minutes: 35 })).toEqual({ t: 'voted', minutes: 35 });
+    expect(readHostMessage({ t: 'voted', minutes: null })).toEqual({ t: 'voted', minutes: null });
+    expect(readHostMessage({ t: 'voted', minutes: '35' })).toBeNull();
     expect(readHostMessage({ t: 'closed' })).toEqual({ t: 'closed' });
   });
 });

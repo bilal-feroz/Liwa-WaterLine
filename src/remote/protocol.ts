@@ -41,8 +41,8 @@ export interface StageSnapshot {
 export type HostMessage =
   | { t: 'welcome'; v: number; role: Role }
   | { t: 'state'; stage: StageSnapshot }
-  /** Confirms the guess the stage now holds for this phone. */
-  | { t: 'voted'; minutes: number }
+  /** The guess the stage now holds for this phone. Null once a new round clears it. */
+  | { t: 'voted'; minutes: number | null }
   /** The stage has closed the room. */
   | { t: 'closed' };
 
@@ -145,7 +145,9 @@ export function readHostMessage(value: unknown): HostMessage | null {
       return stage ? { t: 'state', stage } : null;
     }
     case 'voted':
-      return isMinutes(value.minutes) ? { t: 'voted', minutes: value.minutes } : null;
+      return value.minutes === null || isMinutes(value.minutes)
+        ? { t: 'voted', minutes: value.minutes }
+        : null;
     case 'closed':
       return { t: 'closed' };
     default:
