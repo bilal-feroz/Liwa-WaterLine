@@ -17,6 +17,19 @@ Built for the Tatweer Hackathon, Track 1 (Environment), December 2026.
 
 Everything on screen is driven by one block record. There is no second copy of the numbers for the 3D scene.
 
+## The room
+
+The stage can take guesses from the audience and be driven from the presenter's phone. Press **Invite the room** on the Waterline screen, then **Open the room**.
+
+- **Guessing.** The stage shows a QR code and a six-character code. A phone that scans it gets one slider and one button. Each phone holds one guess, which it can change until voting closes or the plan is revealed. No name and no account: a phone is a random id that lives for the tab.
+- **On the stage.** Guesses are charted along the dial with the middle guess, and the most common ones are drawn as lines on the tank. The plan's minutes are not sent to any phone until the reveal, and then each phone is told how far its own guess sat from the plan.
+- **Presenter phone.** **Pair my phone** swaps the QR code for a private one. The phone that scans it can turn the dial, move the camera, reveal the plan, close voting and ask the room again. Pair before the laptop goes on the projector, since anyone who scans that code gets the same controls.
+- **Without it.** The dial, the slider under it and locking in a guess on the stage work exactly as before. The room is an extra, not a dependency.
+
+How the phones reach the laptop: there is still no backend of our own. Phones and the stage talk browser to browser over WebRTC, and the free public PeerJS broker (`0.peerjs.com`) introduces them. A second window of the same browser connects with no network at all. If the broker cannot be reached the stage says so and only same-browser windows can join. Venue Wi-Fi that blocks peer-to-peer traffic can stop phones from connecting, so test in the room beforehand. A room holds up to 500 guesses and ends when the stage tab is closed or reloaded.
+
+The stage has to be opened from an address phones can reach, which means the deployed site rather than `localhost`. The panel warns when it is on an address phones cannot open.
+
 ## Run it
 
 Needs Node 22.12 or newer.
