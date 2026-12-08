@@ -94,6 +94,16 @@
   color: var(--muted-on-ink);
 }
 
+/* The run button while the pump is going: the colour of the slab, as on the stage. */
+.join__stop {
+  background: var(--slab);
+  color: var(--ink);
+}
+
+.join__stop:hover:not(:disabled) {
+  background: #f6bd97;
+}
+
 .join__shots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

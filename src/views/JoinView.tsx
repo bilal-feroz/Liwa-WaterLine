@@ -184,6 +184,15 @@ function Presenter({ phone, stage }: { phone: Phone; stage: StageSnapshot }) {
         </span>
       </label>
 
+      <button
+        type="button"
+        className={`button button--block${stage.pumping ? ' join__stop' : ''}`}
+        disabled={!stage.pumping && minutes === 0}
+        onClick={() => phone.send({ t: 'pump', on: !stage.pumping })}
+      >
+        {stage.pumping ? 'Stop the pump here' : `Run the pump for ${minutes} min`}
+      </button>
+
       <div className="join__shots" role="group" aria-label="Camera">
         {SHOT_ORDER.map((shot) => (
           <button
