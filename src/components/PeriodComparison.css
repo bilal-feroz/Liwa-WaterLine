@@ -1,0 +1,125 @@
+.comparison {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.comparison__periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.period {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--paper-line);
+  border-radius: 14px;
+  background: #fffdf8;
+}
+
+.period__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.period__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.period__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.period__figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.period__figure strong {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.period__figure span {
+  color: var(--muted-on-paper);
+}
+
+.period__rows {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--paper-line);
+}
+
+.period__rows > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.period__rows dt {
+  font-weight: 700;
+}
+
+.period__rows dd {
+  margin: 0;
+  color: var(--muted-on-paper);
+}
+
+.period__missing dt,
+.period__missing dd {
+  color: var(--amber-on-paper);
+}
+
+.period__empty {
+  color: var(--muted-on-paper);
+}
+
+.comparison__result {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--paper-tint);
+}
+
+.comparison__difference {
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--teal);
+}
+
+.comparison__pending {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.comparison__warning {
+  font-weight: 600;
+  color: var(--amber-on-paper);
+}
+
+.comparison__caveat {
+  max-width: 62rem;
+  font-size: 0.9rem;
+  color: var(--muted-on-paper);
+}
+
+@media (max-width: 720px) {
+  .comparison__periods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
