@@ -1,8 +1,9 @@
 import { BLOCK_A } from '../data/blockA';
+import { BASELINE_PERIOD, TRIAL_PERIOD } from '../data/periods';
 import { TRIAL_WEEK_WEATHER } from '../data/weekWeather';
 import type { Lang } from '../i18n/lang';
 import type { Block } from '../model/block';
-import type { PumpRun } from '../model/pumpLog';
+import type { Period, PumpRun } from '../model/pumpLog';
 import type { DailyWeather } from '../model/weeklyPlan';
 import { createStore, useStore } from './createStore';
 
@@ -35,6 +36,8 @@ export interface AppState {
   /** Language of the weekly message. */
   lang: Lang;
   runs: readonly PumpRun[];
+  /** The two periods compared in the field evidence. */
+  periods: { baseline: Period; trial: Period };
 }
 
 export function initialState(): AppState {
@@ -50,6 +53,7 @@ export function initialState(): AppState {
     receiptOpen: false,
     lang: 'en',
     runs: [],
+    periods: { baseline: BASELINE_PERIOD, trial: TRIAL_PERIOD },
   };
 }
 

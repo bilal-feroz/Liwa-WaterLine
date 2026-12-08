@@ -153,3 +153,12 @@ export function loadExampleLog(): void {
 export function removeExampleLog(): void {
   appStore.set((state) => ({ runs: state.runs.filter((run) => !run.synthetic) }));
 }
+
+/** Move one end of a comparison period. Ignored if it would end before it starts. */
+export function setPeriodDates(id: 'baseline' | 'trial', dates: { start?: string; end?: string }): void {
+  appStore.set((state) => {
+    const period = { ...state.periods[id], ...dates };
+    if (!period.start || !period.end || period.end < period.start) return {};
+    return { periods: { ...state.periods, [id]: period } };
+  });
+}
