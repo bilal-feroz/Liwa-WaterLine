@@ -1,9 +1,12 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { DialPanel } from '../components/DialPanel';
 import { Readout } from '../components/Readout';
 import { Receipt } from '../components/Receipt';
+import { SceneBoundary } from '../components/SceneBoundary';
 import { SceneLabels } from '../components/SceneLabels';
 import { ShotBar } from '../components/ShotBar';
+import { TankDiagram } from '../components/TankDiagram';
+import { flatViewRequested, webglAvailable } from '../lib/webgl';
 import { formatLitres } from '../model/format';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
@@ -74,14 +77,22 @@ function useReturnToScene() {
 
 export function WaterlineView() {
   useReturnToScene();
+  // Decided once: a device does not gain a graphics card mid-demo.
+  const [flat, setFlat] = useState(() => flatViewRequested() || !webglAvailable());
 
   return (
     <main className="stage">
       <div className="stage__scene">
-        <Suspense fallback={<p className="stage__loading label">Loading the grove</p>}>
-          <WaterlineScene />
-        </Suspense>
-        <SceneLabels />
+        {flat ? (
+          <TankDiagram />
+        ) : (
+          <SceneBoundary fallback={<TankDiagram />} onFail={() => setFlat(true)}>
+            <Suspense fallback={<p className="stage__loading label">Loading the grove</p>}>
+              <WaterlineScene />
+            </Suspense>
+            <SceneLabels />
+          </SceneBoundary>
+        )}
       </div>
 
       <div className="stage__prompt" aria-live="polite">
@@ -92,9 +103,11 @@ export function WaterlineView() {
         <DialPanel />
       </div>
 
-      <div className="stage__shots">
-        <ShotBar />
-      </div>
+      {!flat && (
+        <div className="stage__shots">
+          <ShotBar />
+        </div>
+      )}
 
       <div className="stage__readout">
         <Readout />
