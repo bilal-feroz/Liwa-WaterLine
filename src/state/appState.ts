@@ -6,6 +6,7 @@ import type { Block } from '../model/block';
 import type { Period, PumpRun } from '../model/pumpLog';
 import type { VoiceNote } from '../model/voices';
 import type { DailyWeather } from '../model/weeklyPlan';
+import type { Votes } from '../remote/votes';
 import { createStore, useStore } from './createStore';
 
 /** The three fixed camera moves of the exhibit. */
@@ -16,6 +17,39 @@ export type CameraShot = 'dunes' | 'grove' | 'tank';
  * second demo scenario: the same block with no well reading.
  */
 export type Scenario = 'measured' | 'well-reading-missing';
+
+/** How far the room reaches: other windows of this browser, or any phone. */
+export type RoomReach = 'this-browser' | 'internet';
+
+/**
+ * The room: the stage plus the phones pointed at it. Lives only as long as
+ * the stage window does and is never saved.
+ */
+export interface RoomState {
+  status: 'off' | 'opening' | 'open';
+  code: string | null;
+  /** Secret that lets one phone drive the stage. Never sent to voters. */
+  controlKey: string | null;
+  reach: RoomReach;
+  /** Why phones on other networks cannot join, when they cannot. */
+  notice: string | null;
+  phones: number;
+  presenters: number;
+  votingOpen: boolean;
+  votes: Votes;
+}
+
+export const ROOM_OFF: RoomState = {
+  status: 'off',
+  code: null,
+  controlKey: null,
+  reach: 'this-browser',
+  notice: null,
+  phones: 0,
+  presenters: 0,
+  votingOpen: true,
+  votes: {},
+};
 
 export interface AppState {
   /** The block record everything is driven from. */
@@ -41,6 +75,8 @@ export interface AppState {
   periods: { baseline: Period; trial: Period };
   /** What the owner and the operator said about the message. */
   voices: readonly VoiceNote[];
+
+  room: RoomState;
 }
 
 export function initialState(): AppState {
@@ -58,6 +94,7 @@ export function initialState(): AppState {
     runs: [],
     periods: { baseline: BASELINE_PERIOD, trial: TRIAL_PERIOD },
     voices: [],
+    room: ROOM_OFF,
   };
 }
 
