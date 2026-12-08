@@ -10,7 +10,9 @@ import {
   startDrag,
 } from '../state/actions';
 import { appStore, type AppState } from '../state/appState';
+import { runPump, stopPump } from '../state/pump';
 import { deriveRecord, dialMax } from '../state/record';
+import { isPumping, runSnapshot, subscribeRun } from '../state/runClock';
 import {
   PROTOCOL_VERSION,
   readClientMessage,
@@ -35,6 +37,7 @@ export function stageSnapshot(state: AppState): StageSnapshot {
     hold: state.planRevealed && review.decision === 'hold',
     votingOpen: state.room.votingOpen && !state.planRevealed,
     voteCount: Object.keys(state.room.votes).length,
+    pumping: isPumping(runSnapshot()),
   };
 }
 
@@ -106,10 +109,15 @@ export function createHostSession({
   };
 
   // A dragged dial changes many times a second: send the phones one update per beat.
-  const unsubscribe = appStore.subscribe(() => {
+  const schedule = () => {
     if (pending) return;
     pending = true;
     defer(broadcast);
+  };
+  const unsubscribeStage = appStore.subscribe(schedule);
+  // The run keeps its own clock. The phones only need to hear it start and stop.
+  const unsubscribeRun = subscribeRun((run, previous) => {
+    if (isPumping(run) !== isPumping(previous)) schedule();
   });
 
   const welcome = (connection: string, hello: Extract<ClientMessage, { t: 'hello' }>) => {
@@ -147,6 +155,10 @@ export function createHostSession({
       case 'voting':
         setVotingOpen(message.open);
         break;
+      case 'pump':
+        if (message.on) runPump();
+        else stopPump();
+        break;
       default:
         break;
     }
@@ -178,7 +190,8 @@ export function createHostSession({
     },
 
     close() {
-      unsubscribe();
+      unsubscribeStage();
+      unsubscribeRun();
       for (const connection of members.keys()) send(connection, { t: 'closed' });
       members.clear();
     },

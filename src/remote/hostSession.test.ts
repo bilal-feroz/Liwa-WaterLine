@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BLOCK_A } from '../data/blockA';
 import { patchRoom, resetStage, setDial, setScenario } from '../state/actions';
 import { appStore, initialState } from '../state/appState';
+import { cancelRun, MINUTES_PER_SECOND, PRIME_SECONDS, runSnapshot, tickRun } from '../state/runClock';
 import { createHostSession, stageSnapshot } from './hostSession';
 import { PROTOCOL_VERSION, type HostMessage } from './protocol';
 
@@ -22,6 +23,7 @@ function room() {
 }
 
 beforeEach(() => {
+  cancelRun();
   appStore.set(initialState());
   patchRoom({ status: 'open', code: 'K7QM2P', controlKey: KEY });
 });
@@ -199,6 +201,40 @@ describe('driving the stage', () => {
 
     expect(appStore.get()).toMatchObject({ dialMinutes: 50, shot: 'dunes', planRevealed: false });
     expect(appStore.get().room.votingOpen).toBe(true);
+  });
+
+  it('lets the presenter phone run the pump and stop it', () => {
+    const { session, hello, last } = room();
+    hello('c1', 'presenter', KEY);
+    session.receive('c1', { t: 'pump', on: true });
+
+    expect(runSnapshot()).toMatchObject({ phase: 'priming', target: 50 });
+    expect(last('c1')).toMatchObject({ t: 'state', stage: { pumping: true } });
+
+    tickRun(PRIME_SECONDS + 31.5 / MINUTES_PER_SECOND);
+    session.receive('c1', { t: 'pump', on: false });
+
+    expect(runSnapshot()).toMatchObject({ phase: 'done', minute: 31 });
+    expect(last('c1')).toMatchObject({ t: 'state', stage: { pumping: false, dialMinutes: 31 } });
+  });
+
+  it('tells the phones when a run ends on its own', () => {
+    const { session, hello, last } = room();
+    hello('c1', 'phone-1');
+    hello('c2', 'presenter', KEY);
+    session.receive('c2', { t: 'pump', on: true });
+    expect(last('c1')).toMatchObject({ t: 'state', stage: { pumping: true } });
+
+    tickRun(PRIME_SECONDS + 50 / MINUTES_PER_SECOND);
+    expect(last('c1')).toMatchObject({ t: 'state', stage: { pumping: false } });
+  });
+
+  it('does not let a voter start the pump', () => {
+    const { session, hello } = room();
+    hello('c1', 'phone-1');
+    session.receive('c1', { t: 'pump', on: true });
+
+    expect(runSnapshot().phase).toBe('idle');
   });
 
   it('reveals the reviewed plan, not whatever the phone asks for', () => {
