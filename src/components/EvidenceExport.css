@@ -1,0 +1,22 @@
+.evidence {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.evidence__caveats {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--paper-tint);
+}
+
+.evidence__caveats ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.evidence__download {
+  justify-self: start;
+}
