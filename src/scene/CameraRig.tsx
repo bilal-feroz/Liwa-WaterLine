@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three';
 import type { CameraShot } from '../state/appState';
+import { markExplored } from '../state/explored';
 import { prefersReducedMotion, sceneTime } from './clock';
 import { CLICK_SLOP_PX } from './cursor';
 import type { FarmLayout } from './layout';
@@ -78,9 +79,13 @@ export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayo
         if (pointer.travelled < CLICK_SLOP_PX) return;
         canvas.classList.add('is-grabbing');
         turnOrbit(dx, dy, canvas.clientHeight, sceneTime.value);
+        markExplored();
       } else if (pointers.size === 2) {
         const after = spread();
-        if (before > 0 && after > 0) zoomOrbit(before / after, sceneTime.value);
+        if (before > 0 && after > 0) {
+          zoomOrbit(before / after, sceneTime.value);
+          markExplored();
+        }
       }
     };
 
@@ -94,6 +99,7 @@ export function CameraRig({ shot, layout }: { shot: CameraShot; layout: FarmLayo
       if (pageScrolls() && !event.ctrlKey) return;
       event.preventDefault();
       zoomOrbit(Math.exp(event.deltaY * (event.ctrlKey ? 0.01 : 0.0012)), sceneTime.value);
+      markExplored();
     };
 
     canvas.addEventListener('pointerdown', down);
