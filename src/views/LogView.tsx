@@ -1,3 +1,4 @@
+import { EvidenceExport } from '../components/EvidenceExport';
 import { LogEntryForm } from '../components/LogEntryForm';
 import { LogTable } from '../components/LogTable';
 import { PeriodComparison } from '../components/PeriodComparison';
@@ -73,6 +74,11 @@ export function LogView() {
         <section className="log-view__section" aria-labelledby="voices-title">
           <h2 id="voices-title">Two voices</h2>
           <TwoVoices />
+        </section>
+
+        <section className="log-view__section" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence file</h2>
+          <EvidenceExport />
         </section>
 
         <div className="log-view__protocol">
