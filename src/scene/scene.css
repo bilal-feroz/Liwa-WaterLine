@@ -390,4 +390,11 @@
     padding: 6px 12px;
     font-size: 0.66rem;
   }
+
+  /* The farm is small on a phone, and the button must not stand in front of it. */
+  .scene-label--pump button {
+    min-height: 30px;
+    padding: 5px 11px 5px 9px;
+    font-size: 0.76rem;
+  }
 }
