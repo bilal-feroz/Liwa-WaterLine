@@ -1,8 +1,22 @@
-export function App() {
+import { Header } from './components/Header';
+import { useView, type View } from './state/route';
+
+function Placeholder({ view }: { view: View }) {
   return (
-    <main>
-      <h1>Liwa Waterline</h1>
-      <p>What do ten extra minutes at the pump look like?</p>
+    <main style={{ padding: 'var(--space-6)' }}>
+      <p className="label">{view}</p>
+      <h1>What do ten extra minutes at the pump look like?</h1>
     </main>
+  );
+}
+
+export function App() {
+  const view = useView();
+
+  return (
+    <>
+      <Header view={view} />
+      <Placeholder view={view} />
+    </>
   );
 }
