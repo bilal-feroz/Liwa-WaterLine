@@ -22,6 +22,8 @@ import { Terrain } from './Terrain';
 
 /** A hall of phones would otherwise fill the glass with lines. */
 const MAX_VOTE_LINES = 8;
+/** The spout hangs this far above the tallest column the dial can ask for, metres. */
+const SPOUT_CLEARANCE_M = 0.55;
 
 /** Moves the shared clock that every shader in the scene reads. */
 function SceneClock() {
@@ -96,6 +98,8 @@ export default function WaterlineScene() {
       <Tank
         position={layout.tank}
         waterline={waterline}
+        flowLpm={block.flowLpm}
+        spoutHeightM={heightFor(dialMax(block.usualMinutes)) + SPOUT_CLEARANCE_M}
         dragging={dragging}
         planHeightM={planRevealed ? heightFor(review.minutes) : null}
         hold={hold}
