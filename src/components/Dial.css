@@ -1,0 +1,76 @@
+.dial {
+  width: min(232px, 62vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dial__tick {
+  stroke: rgba(247, 242, 231, 0.22);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.dial__tick--major {
+  stroke-width: 3;
+}
+
+.dial__tick.is-on {
+  stroke: var(--mint);
+}
+
+.dial__numeral {
+  fill: var(--muted-on-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dial__needle {
+  stroke: var(--slab);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.dial__hub {
+  fill: var(--slab);
+}
+
+.dial__mark--usual {
+  fill: var(--paper);
+}
+
+.dial__mark--plan {
+  fill: var(--ink);
+  stroke: var(--mint);
+  stroke-width: 3;
+}
+
+.dial__mark--plan.is-hold {
+  stroke: var(--amber);
+}
+
+.dial__value {
+  fill: var(--text-on-ink);
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
