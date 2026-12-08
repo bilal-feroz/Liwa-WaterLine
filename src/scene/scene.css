@@ -311,3 +311,83 @@
   font-size: 0.72rem;
   color: var(--muted-on-ink);
 }
+
+/* One line that says the scene can be handled. It rides where the run bar goes. */
+.scene-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--space-5) + 62px);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--space-3));
+  margin: 0 auto;
+  padding: 7px 16px;
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  background: rgba(11, 34, 38, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.6s,
+    translate 0.6s;
+}
+
+.scene-hint.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.scene-hint__fine,
+.scene-hint__coarse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+}
+
+.scene-hint__coarse {
+  display: none;
+}
+
+.scene-hint span span {
+  white-space: nowrap;
+}
+
+/* A mint bead in front of each thing to try. */
+.scene-hint span span::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  vertical-align: middle;
+}
+
+@media (pointer: coarse) {
+  .scene-hint__fine {
+    display: none;
+  }
+
+  .scene-hint__coarse {
+    display: flex;
+  }
+}
+
+/* On a phone the scene is its own block, so the line sits on its bottom edge. */
+@media (max-width: 900px) {
+  .scene-hint {
+    bottom: var(--space-3);
+    padding: 6px 12px;
+    font-size: 0.66rem;
+  }
+}
