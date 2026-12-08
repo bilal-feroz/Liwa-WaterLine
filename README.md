@@ -112,18 +112,15 @@ src/
   data/         The brief's example block, week of ET0, periods, rehearsal log, sources.
   i18n/         Message languages and Arabic plural forms.
   state/        One small store, its actions, the route and the saved record.
+  remote/       The room: codes, votes, the phone-to-stage messages and both links.
   scene/        The 3D farm: terrain, palms, tank, camera shots.
-  components/   Dial, readout, receipt, message preview, forms, tables.
-  views/        The four screens.
+  components/   Dial, readout, receipt, room panel, message preview, forms, tables.
+  views/        The four screens and the phone page.
   lib/          Speech, downloads, WebGL check.
   styles/       Colour and type tokens, shared controls, page layout.
 ```
 
-Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and Vitest.
-
-## Not built yet
-
-The brief lists two extras for when time permits: controlling the projector from a phone, and letting the room vote on a runtime. Neither is in this repository. The room's guesses can be locked in by hand on the stage, and the local slider under the dial always works.
+Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and Vitest. The room uses PeerJS for the phone link and `uqr` for the QR code.
 
 ## Sources
 
