@@ -1,0 +1,168 @@
+.phone {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+
+.phone__label {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.phone__message {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.phone__message--ar {
+  font-family: var(--font-arabic);
+}
+
+.phone__message--ur {
+  font-family: var(--font-urdu);
+  line-height: 2;
+}
+
+.phone__heading {
+  font-size: 1.9rem;
+}
+
+.phone__message--ar .phone__heading,
+.phone__message--ur .phone__heading {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.phone__week {
+  margin-top: calc(var(--space-3) * -1);
+  font-size: 0.92rem;
+  color: var(--muted-on-ink);
+}
+
+.phone__card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border-radius: 14px;
+  background: var(--paper-tint);
+  color: var(--text-on-paper);
+}
+
+.phone__card.is-hold {
+  background: #f8e6d3;
+}
+
+.phone__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.phone__card.is-hold .phone__kicker {
+  color: var(--amber-on-paper);
+}
+
+.phone__message--ar .phone__kicker,
+.phone__message--ur .phone__kicker {
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.phone__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.phone__message--ur .phone__headline {
+  line-height: 1.7;
+}
+
+.phone__body {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.phone__message--ur .phone__body {
+  line-height: 2.1;
+}
+
+.phone__audio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink-control);
+  color: var(--text-on-ink);
+  font-weight: 700;
+}
+
+.phone__audio:hover:not(:disabled) {
+  background: var(--ink-control-hover);
+}
+
+.phone__audio:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.phone__wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.phone__wave i {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mint);
+}
+
+.phone__wave.is-playing i {
+  animation: phone-wave 0.9s ease-in-out infinite alternate;
+}
+
+.phone__wave.is-playing i:nth-child(odd) {
+  animation-delay: -0.45s;
+}
+
+@keyframes phone-wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+.phone__replies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.phone__note {
+  font-size: 0.84rem;
+  color: var(--muted-on-ink);
+}
+
+@media (max-width: 420px) {
+  .phone {
+    padding: var(--space-4);
+  }
+
+  .phone__replies {
+    grid-template-columns: 1fr;
+  }
+}
