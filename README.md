@@ -46,3 +46,21 @@ The stage checks for WebGL 2 before loading the scene. Without it, or if the sce
 ```
 http://localhost:5173/?view=flat#/waterline
 ```
+
+## Where the minutes come from
+
+The brief's example block, worked by hand. The Minutes screen shows the same steps with live values.
+
+| Step | Working | Result |
+| --- | --- | --- |
+| Crop coefficient from ground cover | 0.78 × 0.50 − 0.08 | 0.31 |
+| Demand per palm per day | 0.31 × 4 mm × (8 m × 8 m) | 79.36 L |
+| With the 1.5 study allowance | 79.36 × 1.5 | 119.04 L |
+| Runtime for the valve | 119.04 L × 20 palms ÷ 60 L/min | 39.68 → 40 min |
+| Against the usual run | (50 − 40) min × 60 L/min | 600 L |
+
+On a 1 m² footprint 1,000 L stands one metre tall, so the usual 50-minute run is a 3 m column and the 600 L difference is a 60 cm slab.
+
+The plan is built from seven dated ET0 values rather than one average day, then reviewed before it becomes a message. If the well-water salinity reading is missing or drainage has not been checked, a reduction is held and the worker keeps the usual run until someone checks. Too little water can leave salt around the roots.
+
+The model lives in `src/model/` as plain functions with unit tests. It has no knowledge of React or three.js.
