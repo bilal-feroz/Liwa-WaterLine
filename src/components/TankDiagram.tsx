@@ -3,22 +3,46 @@ import { columnHeightM, runLitres } from '../model/volume';
 import { setReceiptOpen } from '../state/actions';
 import { useAppState } from '../state/appState';
 import { useFarmRecord, useWaterline } from '../state/record';
+import { isPumping } from '../state/runClock';
+import { useRun } from '../state/useRun';
 import { tankCaptions } from './tankCaptions';
 import { DIAGRAM, tankDiagramLayout } from './tankDiagramMath';
 import './TankDiagram.css';
 
 /**
  * The tank drawn flat, for devices that cannot run the 3D scene. It reads the
- * same record as the scene, so the dial, the volume and the receipt still agree.
+ * same record as the scene, so the dial, the volume and the receipt still
+ * agree, and it fills by the minute while a run plays.
  */
 export function TankDiagram() {
   const { block, review } = useFarmRecord();
   const w = useWaterline();
   const planRevealed = useAppState((state) => state.planRevealed);
+  const run = useRun();
+  const pumping = isPumping(run);
 
-  const planHeightM = planRevealed ? columnHeightM(runLitres(review.minutes, block.flowLpm)) : null;
-  const { tank, water, slab, planY, figure, marks } = tankDiagramLayout({ waterline: w, planHeightM });
+  const heightFor = (minutes: number) => columnHeightM(runLitres(minutes, block.flowLpm));
+  const planHeightM = planRevealed ? heightFor(review.minutes) : null;
+  // While a run plays the tank shows what has been pumped so far, not the comparison.
+  const pumpedLitres = runLitres(run.minute, block.flowLpm);
+  const pumpedM = heightFor(run.minute);
+  const { tank, water, slab, planY, figure, marks } = tankDiagramLayout(
+    pumping
+      ? {
+          waterline: {
+            usualHeightM: w.usualHeightM,
+            baseHeightM: Math.min(pumpedM, w.usualHeightM),
+            slabHeightM: Math.max(0, pumpedM - w.usualHeightM),
+          },
+          planHeightM,
+          lifted: false,
+          reserveHeightM: heightFor(run.target),
+        }
+      : { waterline: w, planHeightM },
+  );
   const captions = tankCaptions(w, review, planRevealed);
+  const waterLitres = pumping ? pumpedLitres : w.baseLitres;
+  const waterCaption = pumping ? 'pumped so far' : captions.water;
 
   const labelX = tank.x + tank.width + 46;
   const leaderX = tank.x + tank.width + 8;
@@ -26,8 +50,8 @@ export function TankDiagram() {
 
   const summary = [
     `Tank on a 1 square metre footprint.`,
-    water ? `${formatLitres(w.baseLitres)}, ${captions.water}.` : '',
-    slab ? `${formatLitres(w.slabLitres)}, ${captions.slab}.` : '',
+    water ? `${formatLitres(waterLitres)}, ${waterCaption}.` : '',
+    slab && !pumping ? `${formatLitres(w.slabLitres)}, ${captions.slab}.` : '',
     captions.plan ? `${captions.plan}.` : '',
   ]
     .filter(Boolean)
@@ -65,7 +89,7 @@ export function TankDiagram() {
             className="tank-diagram__slab"
             {...slab}
             rx="2"
-            onClick={() => setReceiptOpen(true)}
+            onClick={pumping ? undefined : () => setReceiptOpen(true)}
           />
         )}
 
@@ -85,7 +109,7 @@ export function TankDiagram() {
           </g>
         )}
 
-        {slab && (
+        {slab && !pumping && (
           <g className="tank-diagram__label tank-diagram__label--slab">
             <line x1={leaderX} x2={labelX - 8} y1={slab.y + slab.height / 2} y2={slab.y + slab.height / 2} />
             <text x={labelX} y={slab.y + slab.height / 2 - 2}>
@@ -101,9 +125,9 @@ export function TankDiagram() {
           <g className="tank-diagram__label tank-diagram__label--water">
             <line x1={leaderX} x2={labelX - 8} y1={water.y + water.height / 2} y2={water.y + water.height / 2} />
             <text x={labelX} y={water.y + water.height / 2 - 2}>
-              <tspan className="tank-diagram__litres">{formatLitres(w.baseLitres)}</tspan>
+              <tspan className="tank-diagram__litres">{formatLitres(waterLitres)}</tspan>
               <tspan className="tank-diagram__caption" x={labelX} dy="18">
-                {captions.water}
+                {waterCaption}
               </tspan>
             </text>
           </g>

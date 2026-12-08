@@ -67,6 +67,30 @@ describe('tankDiagramLayout', () => {
     expect(layoutFor(40).planY).toBeNull();
   });
 
+  it('keeps its size when the dial leaves the usual run', () => {
+    expect(layoutFor(49).scale).toBeCloseTo(layoutFor(50).scale);
+  });
+
+  it('rests water past the usual run on the column while a run plays', () => {
+    const { water, slab } = tankDiagramLayout({
+      waterline: { usualHeightM: 3, baseHeightM: 3, slabHeightM: 0.3 },
+      planHeightM: null,
+      lifted: false,
+    });
+    expect(slab!.y + slab!.height).toBeCloseTo(water!.y);
+  });
+
+  it('keeps its scale while a run fills toward a taller column', () => {
+    const filling = (pumpedM: number) =>
+      tankDiagramLayout({
+        waterline: { usualHeightM: 3, baseHeightM: Math.min(pumpedM, 3), slabHeightM: Math.max(0, pumpedM - 3) },
+        planHeightM: null,
+        lifted: false,
+        reserveHeightM: 3.6,
+      }).scale;
+    expect(filling(0.5)).toBeCloseTo(filling(3.6));
+  });
+
   it('marks each whole 1,000 L below the top of the tank', () => {
     expect(layoutFor(40).marks).toHaveLength(2); // 1,000 L and 2,000 L in a 3,000 L tank
   });

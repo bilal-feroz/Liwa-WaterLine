@@ -45,16 +45,33 @@ export interface TankDiagramInput {
   waterline: Pick<Waterline, 'usualHeightM' | 'baseHeightM' | 'slabHeightM'>;
   /** Height of the revealed plan, metres. Null before the reveal. */
   planHeightM: number | null;
+  /** False while a run plays: water past the usual run sits on the column instead of lifting. */
+  lifted?: boolean;
+  /** A height to leave room for, metres, so the drawing keeps its scale while a run fills it. */
+  reserveHeightM?: number;
 }
 
-export function tankDiagramLayout({ waterline, planHeightM }: TankDiagramInput): TankDiagramLayout {
+export function tankDiagramLayout({
+  waterline,
+  planHeightM,
+  lifted = true,
+  reserveHeightM = 0,
+}: TankDiagramInput): TankDiagramLayout {
   const { usualHeightM, baseHeightM, slabHeightM } = waterline;
   const hasSlab = slabHeightM > 0;
-  const gap = hasSlab ? DIAGRAM.slabGap : 0;
+  const gap = hasSlab && lifted ? DIAGRAM.slabGap : 0;
 
   // Everything that has to fit between the ground and the top of the drawing.
-  const tallestM = Math.max(usualHeightM, baseHeightM + slabHeightM, planHeightM ?? 0, FIGURE_HEIGHT_M);
-  const room = DIAGRAM.ground - DIAGRAM.top - gap;
+  const tallestM = Math.max(
+    usualHeightM,
+    baseHeightM + slabHeightM,
+    planHeightM ?? 0,
+    FIGURE_HEIGHT_M,
+    reserveHeightM,
+  );
+  // Room for the lift is kept whether or not there is a slab, so the drawing
+  // does not change size the moment the dial leaves the usual run.
+  const room = DIAGRAM.ground - DIAGRAM.top - DIAGRAM.slabGap;
   const scale = Math.min(DIAGRAM.maxScale, room / tallestM);
 
   const width = scale; // one metre wide
