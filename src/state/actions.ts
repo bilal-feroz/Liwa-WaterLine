@@ -14,13 +14,16 @@ import {
   type Scenario,
 } from './appState';
 import { forgetSavedRecord } from './persist';
+import { releaseCamera } from './pump';
 import { dialMax } from './record';
+import { cancelRun } from './runClock';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-/* The dial */
+/* The dial. Moving it ends any run in progress: the water no longer matches. */
 
 export function setDial(minutes: number): void {
+  cancelRun();
   appStore.set((state) => ({
     dialMinutes: clamp(Math.round(minutes), 0, dialMax(state.block.usualMinutes)),
     // Touching the dial brings the tank into view.
@@ -29,6 +32,7 @@ export function setDial(minutes: number): void {
 }
 
 export function startDrag(): void {
+  cancelRun();
   appStore.set({ dragging: true, shot: 'tank' });
 }
 
@@ -56,12 +60,14 @@ export function setPlanRevealed(planRevealed: boolean): void {
 
 /** Reveal the plan and bring the dial to it, so the slab shows the advice. */
 export function revealPlan(minutes: number): void {
+  cancelRun();
   appStore.set({ planRevealed: true, dialMinutes: minutes, dragging: false, shot: 'tank' });
 }
 
 /* Stage */
 
 export function setShot(shot: CameraShot): void {
+  releaseCamera();
   appStore.set({ shot });
 }
 
@@ -74,6 +80,7 @@ export function setReceiptOpen(receiptOpen: boolean): void {
 }
 
 export function resetStage(): void {
+  cancelRun();
   appStore.set((state) => ({
     dialMinutes: state.block.usualMinutes,
     dragging: false,
@@ -96,6 +103,7 @@ export function setLang(lang: Lang): void {
 /* The block record */
 
 export function updateBlock(patch: Partial<Block>): void {
+  cancelRun();
   appStore.set((state) => {
     const block = { ...state.block, ...patch };
     return {
@@ -112,12 +120,14 @@ export function setEt0(index: number, et0Mm: number): void {
 }
 
 export function resetRecord(): void {
+  cancelRun();
   const fresh = initialState();
   appStore.set({ block: fresh.block, weather: fresh.weather, dialMinutes: fresh.dialMinutes });
 }
 
 /** Back to the brief's example, with nothing left in this browser. The room stays open. */
 export function forgetEverything(): void {
+  cancelRun();
   appStore.set((state) => ({ ...initialState(), room: state.room }));
   forgetSavedRecord();
 }
