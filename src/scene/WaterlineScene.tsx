@@ -7,12 +7,15 @@ import { useAppState } from '../state/appState';
 import { dialMax, useFarmRecord, useWaterline } from '../state/record';
 import { GOLDEN_HOUR } from './atmosphere';
 import { CameraRig } from './CameraRig';
+import { Farmstead } from './Farmstead';
 import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
 import { Irrigation } from './Irrigation';
 import { farmLayout } from './layout';
 import { Lights } from './Lights';
 import { Palms } from './Palms';
+import { PumpStation } from './PumpStation';
 import { ScaleFigure } from './ScaleFigure';
+import { Shrubs } from './Shrubs';
 import { Sky } from './Sky';
 import { Tank } from './Tank';
 import { Terrain } from './Terrain';
@@ -75,6 +78,8 @@ export default function WaterlineScene() {
       <Sky atmosphere={atmosphere} />
       <Lights layout={layout} atmosphere={atmosphere} />
       <Terrain layout={layout} />
+      <Shrubs layout={layout} />
+      <Farmstead layout={layout} />
       <Palms layout={layout} atmosphere={atmosphere} />
       <Irrigation
         layout={layout}
@@ -86,6 +91,7 @@ export default function WaterlineScene() {
         planMinutes={planRevealed ? review.minutes : null}
         hold={hold}
       />
+      <PumpStation position={layout.pump} onToggle={() => {}} />
       <ScaleFigure position={layout.figure} />
       <Tank
         position={layout.tank}

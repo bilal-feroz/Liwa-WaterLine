@@ -20,20 +20,23 @@ function standOff(target: Vec3, azimuthDeg: number, distance: number, height: nu
  * clear sky between the headline and the readout, never behind the text.
  */
 export function cameraShots(layout: FarmLayout): Record<CameraShot, Shot> {
-  const { halfX, halfZ, tank, pump } = layout;
+  const { halfX, halfZ, tank, pump, pad } = layout;
   const [tx, , tz] = tank;
   const span = Math.max(halfX, halfZ);
+  const padX = (pad.minX + pad.maxX) / 2;
+  const padZ = (pad.minZ + pad.maxZ) / 2;
+  const padRadius = Math.hypot(pad.maxX - pad.minX, pad.maxZ - pad.minZ) / 2;
 
-  const dunesTarget: Vec3 = [0, 3.2, -halfZ * 0.4];
-  const blockTarget: Vec3 = [halfX * 0.12, 1.5, 0];
+  const dunesTarget: Vec3 = [padX * 0.45, 3.2, -halfZ * 0.4];
+  const blockTarget: Vec3 = [padX - 3, 1.5, padZ];
   const groveTarget: Vec3 = [-halfX * 0.62, 3.3, halfZ * 0.08];
   const pumpTarget: Vec3 = [pump[0] - 0.8, 1.2, pump[2] - 0.6];
 
   return {
     // Arriving low over the sand: the farm small against the dunes and the sky.
     dunes: { position: standOff(dunesTarget, -34, span * 4.3, 13), target: dunesTarget, fov: 42 },
-    // Looking down on the whole block: every palm, pipe and basin.
-    block: { position: standOff(blockTarget, -38, span * 2.5, span * 1.75), target: blockTarget, fov: 38 },
+    // Looking down on the block and its yard: every palm, pipe and basin.
+    block: { position: standOff(blockTarget, -38, padRadius * 1.6, padRadius * 1.08), target: blockTarget, fov: 38 },
     // Standing in front of the grove, looking through the trunks at the sun.
     grove: { position: standOff(groveTarget, -33, halfZ * 1.6, 1.8), target: groveTarget, fov: 50 },
     // At the pump pad, with the first palms behind it.
