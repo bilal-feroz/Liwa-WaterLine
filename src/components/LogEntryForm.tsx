@@ -78,7 +78,9 @@ export function LogEntryForm() {
       </label>
 
       <label className="field">
-        Meter reading for the run <span className="field__hint">(litres, optional)</span>
+        <span>
+          Meter reading for the run <span className="field__hint">(litres, optional)</span>
+        </span>
         <input
           type="number"
           inputMode="decimal"
