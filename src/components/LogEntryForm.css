@@ -1,0 +1,42 @@
+.log-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.log-form__note {
+  grid-column: span 3;
+}
+
+.log-form__submit {
+  align-self: end;
+  /* Lines up with the input in the note field beside it. */
+  margin-top: 27px;
+}
+
+@media (max-width: 900px) {
+  .log-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .log-form__note {
+    grid-column: span 2;
+  }
+
+  .log-form__submit {
+    grid-column: span 2;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .log-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log-form__note,
+  .log-form__submit {
+    grid-column: auto;
+  }
+}
