@@ -54,12 +54,8 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-
-.on-paper :focus-visible {
-  outline-color: var(--teal);
 }
 
 /* Small mono label used across the brief: "STAGE VIEW / FIXED 1 m² FOOTPRINT" */
@@ -69,11 +65,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mint);
-}
-
-.on-paper .label {
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .tabular {

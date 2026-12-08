@@ -49,4 +49,35 @@
   --radius-lg: 22px;
   --header-height: 56px;
   --page-width: 1180px;
+
+  /* Colours that depend on the surface. The nearest .on-ink or .on-paper
+     ancestor decides, so a dark card on a paper page still gets dark-surface
+     buttons and labels. */
+  --accent: var(--mint);
+  --focus: var(--mint);
+  --button-bg: var(--ink-control);
+  --button-bg-hover: var(--ink-control-hover);
+  --button-fg: var(--text-on-ink);
+  --button-line: var(--ink-line);
+  --button-quiet-hover: rgba(247, 242, 231, 0.08);
+}
+
+.on-ink {
+  --accent: var(--mint);
+  --focus: var(--mint);
+  --button-bg: var(--ink-control);
+  --button-bg-hover: var(--ink-control-hover);
+  --button-fg: var(--text-on-ink);
+  --button-line: var(--ink-line);
+  --button-quiet-hover: rgba(247, 242, 231, 0.08);
+}
+
+.on-paper {
+  --accent: var(--teal);
+  --focus: var(--teal);
+  --button-bg: var(--text-on-paper);
+  --button-bg-hover: #1f4442;
+  --button-fg: var(--paper);
+  --button-line: var(--paper-line);
+  --button-quiet-hover: rgba(20, 48, 47, 0.06);
 }
