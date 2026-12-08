@@ -19,7 +19,9 @@ export type ClientMessage =
   | { t: 'shot'; shot: CameraShot }
   | { t: 'reveal' }
   | { t: 'again' }
-  | { t: 'voting'; open: boolean };
+  | { t: 'voting'; open: boolean }
+  /** Start the pump for what is on the dial, or stop it where it is. */
+  | { t: 'pump'; on: boolean };
 
 /** What a phone needs to draw its page. */
 export interface StageSnapshot {
@@ -36,6 +38,8 @@ export interface StageSnapshot {
   hold: boolean;
   votingOpen: boolean;
   voteCount: number;
+  /** True while a run is playing on the stage. */
+  pumping: boolean;
 }
 
 export type HostMessage =
@@ -88,6 +92,8 @@ export function readClientMessage(value: unknown): ClientMessage | null {
       return { t: 'again' };
     case 'voting':
       return typeof value.open === 'boolean' ? { t: 'voting', open: value.open } : null;
+    case 'pump':
+      return typeof value.on === 'boolean' ? { t: 'pump', on: value.on } : null;
     default:
       return null;
   }
@@ -113,7 +119,9 @@ function readSnapshot(value: unknown): StageSnapshot | null {
     typeof v.votingOpen === 'boolean' &&
     typeof v.voteCount === 'number' &&
     Number.isInteger(v.voteCount) &&
-    v.voteCount >= 0;
+    v.voteCount >= 0 &&
+    // A stage that says nothing about its pump is one that is not running it.
+    (v.pumping === undefined || typeof v.pumping === 'boolean');
   if (!ok) return null;
 
   return {
@@ -128,6 +136,7 @@ function readSnapshot(value: unknown): StageSnapshot | null {
     hold: v.hold as boolean,
     votingOpen: v.votingOpen as boolean,
     voteCount: v.voteCount as number,
+    pumping: v.pumping === true,
   };
 }
 

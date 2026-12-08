@@ -18,6 +18,7 @@ const stage: StageSnapshot = {
   hold: false,
   votingOpen: true,
   voteCount: 0,
+  pumping: false,
 };
 
 describe('readClientMessage', () => {
@@ -75,6 +76,13 @@ describe('readClientMessage', () => {
     expect(readClientMessage({ t: 'again' })).toEqual({ t: 'again' });
     expect(readClientMessage({ t: 'voting', open: false })).toEqual({ t: 'voting', open: false });
   });
+
+  it('reads the pump being started and stopped', () => {
+    expect(readClientMessage({ t: 'pump', on: true })).toEqual({ t: 'pump', on: true });
+    expect(readClientMessage({ t: 'pump', on: false })).toEqual({ t: 'pump', on: false });
+    expect(readClientMessage({ t: 'pump' })).toBeNull();
+    expect(readClientMessage({ t: 'pump', on: 'yes' })).toBeNull();
+  });
 });
 
 describe('readHostMessage', () => {
@@ -94,6 +102,17 @@ describe('readHostMessage', () => {
   it('reads a snapshot after the reveal', () => {
     const revealed = { ...stage, planRevealed: true, planMinutes: 40 };
     expect(readHostMessage({ t: 'state', stage: revealed })).toEqual({ t: 'state', stage: revealed });
+  });
+
+  it('reads a stage with its pump running', () => {
+    const running = { ...stage, pumping: true };
+    expect(readHostMessage({ t: 'state', stage: running })).toEqual({ t: 'state', stage: running });
+  });
+
+  it('takes a stage that says nothing about its pump as not running it', () => {
+    const { pumping: _dropped, ...older } = stage;
+    expect(readHostMessage({ t: 'state', stage: older })).toEqual({ t: 'state', stage });
+    expect(readHostMessage({ t: 'state', stage: { ...stage, pumping: 'yes' } })).toBeNull();
   });
 
   it('rejects a snapshot with a field missing or out of range', () => {
