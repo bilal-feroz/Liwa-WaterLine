@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "description": "A weekly irrigation message for Liwa date farms, with a 3D exhibit that shows the water behind the advice.",
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
