@@ -4,6 +4,7 @@ import type { Block } from '../model/block';
 import { todayIso } from '../model/dates';
 import type { PumpRun, RunStatus } from '../model/pumpLog';
 import { appStore, initialState, type CameraShot, type Scenario } from './appState';
+import { forgetSavedRecord } from './persist';
 import { dialMax } from './record';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -102,6 +103,12 @@ export function setEt0(index: number, et0Mm: number): void {
 export function resetRecord(): void {
   const fresh = initialState();
   appStore.set({ block: fresh.block, weather: fresh.weather, dialMinutes: fresh.dialMinutes });
+}
+
+/** Back to the brief's example, with nothing left in this browser. */
+export function forgetEverything(): void {
+  appStore.set(initialState());
+  forgetSavedRecord();
 }
 
 /* The pump log */
