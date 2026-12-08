@@ -22,6 +22,7 @@ import { runState } from '../state/runClock';
 import { Anchor } from './Anchor';
 import { ALONG_Z, assemble, ball, box, tube } from './assemble';
 import { sceneTime } from './clock';
+import { CLICK_SLOP_PX, useHoverCursor } from './cursor';
 import type { Vec3 } from './layout';
 import { TANK_FEED } from './network';
 
@@ -373,15 +374,13 @@ export function Tank({
     if (waterLabel.current) waterLabel.current.position.y = v.base * 0.45;
   });
 
+  const hover = useHoverCursor();
   const inspect = (event: ThreeEvent<MouseEvent>) => {
+    // Letting go over the slab after turning the view is not a press.
+    if (event.delta > CLICK_SLOP_PX) return;
     event.stopPropagation();
     onInspect();
   };
-
-  const setCursor = (cursor: string) => () => {
-    document.body.style.cursor = cursor;
-  };
-  useEffect(() => setCursor(''), []);
 
   // Volume marks every 1,000 L up to the usual run.
   const marks = Array.from({ length: Math.max(0, Math.ceil(w.usualHeightM) - 1) }, (_, i) => i + 1);
@@ -428,8 +427,7 @@ export function Tank({
       <group
         ref={slab}
         onClick={inspect}
-        onPointerOver={setCursor('pointer')}
-        onPointerOut={setCursor('')}
+        {...hover}
       >
         <mesh geometry={geometry.slab} scale={[INSET, 1, INSET]} castShadow>
           <meshBasicMaterial ref={slabMaterial} vertexColors transparent opacity={0} toneMapped={false} />

@@ -5,6 +5,7 @@ import { runState } from '../state/runClock';
 import { Anchor } from './Anchor';
 import { assemble } from './assemble';
 import { sceneTime } from './clock';
+import { CLICK_SLOP_PX, useHoverCursor } from './cursor';
 import type { Vec3 } from './layout';
 import {
   COUPLING_AT,
@@ -95,14 +96,13 @@ export function PumpStation({ position, onToggle }: { position: Vec3; onToggle()
     }
   });
 
+  const hover = useHoverCursor();
   const toggle = (event: ThreeEvent<MouseEvent>) => {
+    // Letting go over the pump after turning the view is not a press.
+    if (event.delta > CLICK_SLOP_PX) return;
     event.stopPropagation();
     onToggle();
   };
-  const setCursor = (cursor: string) => () => {
-    document.body.style.cursor = cursor;
-  };
-  useEffect(() => setCursor(''), []);
 
   return (
     <group position={position}>
@@ -124,8 +124,7 @@ export function PumpStation({ position, onToggle }: { position: Vec3; onToggle()
         position={[0.15, STATION_HEIGHT_M / 2, 0.05]}
         visible={false}
         onClick={toggle}
-        onPointerOver={setCursor('pointer')}
-        onPointerOut={setCursor('')}
+        {...hover}
       >
         <boxGeometry args={[3.2, STATION_HEIGHT_M, 2.8]} />
       </mesh>
