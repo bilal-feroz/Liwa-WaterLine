@@ -1,0 +1,52 @@
+/* Art direction from the concept brief: deep teal stage, cream paper,
+   mint for the plan, peach for the suspended slab. */
+:root {
+  /* Stage (dark) */
+  --ink: #0b2226;
+  --ink-raised: #12333a;
+  --ink-control: #214a4b;
+  --ink-control-hover: #2a5b5b;
+  --ink-line: rgba(247, 242, 231, 0.16);
+  --text-on-ink: #f7f2e7;
+  --muted-on-ink: #a9c0bd;
+
+  /* Paper (light) */
+  --paper: #f7f2e7;
+  --paper-tint: #e3ede3;
+  --paper-line: rgba(20, 48, 47, 0.2);
+  --text-on-paper: #14302f;
+  --muted-on-paper: #4c6663;
+
+  /* Meaning */
+  --mint: #74e5cf; /* the plan, on dark */
+  --teal: #0c766c; /* the plan, on paper */
+  --water: #2a9d92;
+  --water-light: #6bdccb;
+  --slab: #f0a878; /* the difference between two schedules */
+  --slab-deep: #c07a58;
+  --amber: #f4a56f; /* hold, check first */
+  --amber-on-paper: #a2511c;
+  --figure: #c9c5a8;
+
+  /* Type */
+  --font-serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Segoe UI', Tahoma, sans-serif;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius: 10px;
+  --radius-lg: 22px;
+  --header-height: 56px;
+  --page-width: 1180px;
+}
