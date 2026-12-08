@@ -126,7 +126,9 @@ Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and V
 
 ## Deploying
 
-The site is a static build with no environment variables. The live copy is on Vercel, which detects Vite on its own:
+The site is a static build with no environment variables. The live copy is on Vercel, which detects Vite on its own. The repository is connected to the Vercel project, so every push to `main` rebuilds and replaces the live site, usually within a minute.
+
+To deploy by hand from a linked checkout:
 
 ```sh
 npx vercel --prod
