@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { DialPanel } from '../components/DialPanel';
 import { Readout } from '../components/Readout';
 import { Receipt } from '../components/Receipt';
+import { RoomPanel } from '../components/RoomPanel';
 import { SceneBoundary } from '../components/SceneBoundary';
 import { SceneLabels } from '../components/SceneLabels';
 import { ShotBar } from '../components/ShotBar';
@@ -109,8 +110,14 @@ export function WaterlineView() {
         </div>
       )}
 
-      <div className="stage__readout">
-        <Readout />
+      <div className="stage__side">
+        <div className="stage__readout">
+          <Readout />
+        </div>
+
+        <div className="stage__room">
+          <RoomPanel />
+        </div>
       </div>
 
       <Receipt />

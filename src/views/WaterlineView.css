@@ -63,11 +63,41 @@
   transform: translateX(-50%);
 }
 
-.stage__readout {
+/* The right-hand column: the readout on top, the room pinned to the bottom. */
+.stage__side {
   position: absolute;
   top: var(--space-5);
   right: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
   width: 300px;
+  /* The gap between the two panels still belongs to the scene. */
+  pointer-events: none;
+}
+
+.stage__side > * {
+  pointer-events: auto;
+}
+
+.stage__readout {
+  flex: none;
+}
+
+/* Takes what the readout leaves, and scrolls inside rather than covering it. */
+.stage__room {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+.stage__room .room {
+  width: 100%;
+  min-height: 0;
 }
 
 /* Phones and narrow windows: scene on top, controls stacked beneath. */
@@ -95,10 +125,16 @@
     display: none;
   }
 
+  /* The column dissolves, so its two panels take their own rows. */
+  .stage__side {
+    display: contents;
+  }
+
   .stage__prompt,
   .stage__dial,
   .stage__shots,
-  .stage__readout {
+  .stage__readout,
+  .stage__room {
     position: static;
     width: auto;
     max-width: none;
@@ -126,5 +162,10 @@
 
   .stage__readout {
     grid-row: 5;
+  }
+
+  .stage__room {
+    grid-row: 6;
+    align-items: stretch;
   }
 }
