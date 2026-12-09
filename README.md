@@ -132,14 +132,16 @@ src/
   model/        Irrigation maths, review rules, pump log, evidence file. Pure and tested.
   data/         The brief's example block, week of ET0, periods, rehearsal log, sources.
   i18n/         Message languages and Arabic plural forms.
-  state/        One small store, its actions, the route and the saved record.
+  state/        One small store, its actions, the route, the saved record and the pump run's clock.
   remote/       The room: codes, votes, the phone-to-stage messages and both links.
-  scene/        The 3D farm: terrain, palms, tank, camera shots.
-  components/   Dial, readout, receipt, room panel, message preview, forms, tables.
+  scene/        The 3D farm: dunes, palms, pipes and basins, pump, tank, birds, dust, camera.
+  components/   Dial, readout, run strip, receipt, room panel, message preview, forms, tables.
   views/        The four screens and the phone page.
-  lib/          Speech, downloads, WebGL check.
+  lib/          Speech, downloads, easing, WebGL check.
   styles/       Colour and type tokens, shared controls, page layout.
 ```
+
+The scene's geometry, camera and flight maths are plain functions with tests as well. The components only draw them.
 
 Built with React, TypeScript, Vite, three.js through `@react-three/fiber`, and Vitest. The room uses PeerJS for the phone link and `uqr` for the QR code.
 
