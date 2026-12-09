@@ -41,7 +41,8 @@
   font-size: 1.1rem;
 }
 
-.readout__row span {
+/* The second line only: a number inside the first is drawn in a span of its own. */
+.readout__row dd > span {
   font-size: 0.84rem;
   color: var(--muted-on-ink);
 }
