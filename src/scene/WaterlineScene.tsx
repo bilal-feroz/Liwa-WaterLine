@@ -8,6 +8,7 @@ import { focusPalm } from '../state/palmFocus';
 import { togglePump } from '../state/pump';
 import { dialMax, useFarmRecord, useWaterline } from '../state/record';
 import { GOLDEN_HOUR } from './atmosphere';
+import { Birds } from './Birds';
 import { CameraRig } from './CameraRig';
 import { Farmstead } from './Farmstead';
 import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
@@ -89,6 +90,7 @@ export default function WaterlineScene() {
       <Farmstead layout={layout} />
       <Palms layout={layout} atmosphere={atmosphere} />
       <PalmFocus layout={layout} />
+      <Birds layout={layout} />
       <Irrigation
         layout={layout}
         atmosphere={atmosphere}
