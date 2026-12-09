@@ -63,6 +63,14 @@
   transform: translateX(-50%);
 }
 
+/* Short of this the bar would touch the panels, so it centres in the gap they leave:
+   the dial on the left is narrower than the column on the right. */
+@media (max-width: 1179px) {
+  .stage__shots {
+    left: calc(50% - 18px);
+  }
+}
+
 /* The run bar rides just above the shot bar, between the two side columns. */
 .stage__run {
   position: absolute;
@@ -151,7 +159,7 @@
 }
 
 /* Phones and narrow windows: scene on top, controls stacked beneath. */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -211,6 +219,8 @@
   .stage__shots {
     order: 4;
     justify-self: center;
+    box-sizing: border-box;
+    max-width: 100%;
   }
 
   .stage__dial {
