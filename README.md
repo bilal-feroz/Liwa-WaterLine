@@ -66,11 +66,17 @@ The build uses relative paths, so `dist/` can be opened from any static host or 
 
 ### If the 3D view will not run
 
-The stage checks for WebGL 2 before loading the scene. Without it, or if the scene fails to load, the tank is drawn flat from the same record and the dial keeps working. Add `?view=flat` to the address to force the flat tank on a laptop that struggles with 3D:
+The stage checks for WebGL 2 before loading the scene. Without it, or if the scene fails to load, the tank is drawn flat from the same record, and the dial and the pump run keep working. Add `?view=flat` to the address to force the flat tank on a laptop that struggles with 3D:
 
 ```
 http://localhost:5173/?view=flat#/waterline
 ```
+
+### Less motion, smaller screens
+
+With the system's reduce-motion setting on, the camera cuts between shots instead of flying, and the opening descent, the idle sway, the birds and the dust are left out. Numbers change without counting. A pump run still plays, because the water is the content.
+
+Below 980 px wide the stage stacks: the headline, the scene, the run strip and the camera bar, then the dial, the readout and the room panel. Starting the pump or revealing the plan from further down the page scrolls back up to the scene.
 
 ## Where the minutes come from
 
