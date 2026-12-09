@@ -18,11 +18,17 @@
   transition:
     background-color 0.15s,
     border-color 0.15s,
-    opacity 0.15s;
+    opacity 0.15s,
+    scale 0.12s;
 }
 
 .button:hover:not(:disabled) {
   background: var(--button-bg-hover);
+}
+
+/* A button gives a little under the finger, so a press is felt before its result is seen. */
+.button:active:not(:disabled) {
+  scale: 0.975;
 }
 
 .button:disabled {
