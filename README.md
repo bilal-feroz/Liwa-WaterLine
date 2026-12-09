@@ -26,6 +26,8 @@ The Waterline screen is there to be handled, and none of this needs the room or 
 - **Run the pump.** The button under the dial runs the pump for the minutes on the dial. The pipes fill, water comes up in each palm's basin and the tank climbs. A strip under the scene counts the minute on the timer, the litres pumped and each palm's equal share of them. **Stop here** ends the run on the last whole minute and turns the dial back to it, so "where would you stop it?" can be answered by watching the water instead of reading a number. The pump also starts from its label in the scene, or by pressing the pump itself.
 - **Five places to stand.** Dunes, Block, Grove, Pump and Tank, on the bar under the scene. During a run the camera goes over the block and then to the tank on its own, until a shot is picked by hand.
 - **Look around.** Drag to turn the view, and scroll or pinch to zoom. Double-click the scene, or press the same shot again, to put the camera back where it was framed. A hint says so once and goes when the view is first moved.
+- **Ask a palm.** Point at a palm, or tap it on a touch screen, and a note gives its share of the run on the dial, of the usual run and of a run in progress. The plan's share joins them only after the reveal.
+- **Press the slab.** Once the dial is off the usual run, the slab opens the calculation behind the two runtimes.
 
 ## The room
 
