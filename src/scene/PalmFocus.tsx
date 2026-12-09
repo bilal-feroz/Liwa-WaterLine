@@ -21,6 +21,8 @@ import { palmSpec, trunkPoint } from './palmGeometry';
 
 /** How far above the crown the note is pinned, metres. */
 const NOTE_LIFT_M = 1.5;
+/** The stem that joins the note to its palm, pixels. Matches the note's style. */
+const NOTE_STEM_PX = 14;
 /** The ring rides the crest of the basin's bank, where nothing hides it. */
 const RING_Y = BANK_HEIGHT_M + 0.05;
 
@@ -142,7 +144,7 @@ export function PalmFocus({ layout }: { layout: FarmLayout }) {
             position={[palm.x, RING_Y, palm.z]}
             renderOrder={5}
           />
-          <Anchor id="palm" position={[crown[0], crown[1] + NOTE_LIFT_M, crown[2]]} />
+          <Anchor id="palm" position={[crown[0], crown[1] + NOTE_LIFT_M, crown[2]]} fitAbove={NOTE_STEM_PX} />
         </>
       )}
     </group>
