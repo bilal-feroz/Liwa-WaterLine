@@ -12,6 +12,7 @@ import { Birds } from './Birds';
 import { CameraRig } from './CameraRig';
 import { Farmstead } from './Farmstead';
 import { prefersReducedMotion, sceneTime, sceneWind } from './clock';
+import { Dust } from './Dust';
 import { Irrigation } from './Irrigation';
 import { farmLayout } from './layout';
 import { Lights } from './Lights';
@@ -91,6 +92,7 @@ export default function WaterlineScene() {
       <Palms layout={layout} atmosphere={atmosphere} />
       <PalmFocus layout={layout} />
       <Birds layout={layout} />
+      <Dust atmosphere={atmosphere} />
       <Irrigation
         layout={layout}
         atmosphere={atmosphere}
