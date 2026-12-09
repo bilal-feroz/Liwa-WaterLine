@@ -104,10 +104,19 @@
   background: #f6bd97;
 }
 
+/* Five shots: three across the first row, and two sharing the second. */
 .join__shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-2);
+}
+
+.join__shots > * {
+  grid-column: span 2;
+}
+
+.join__shots > :nth-child(n + 4) {
+  grid-column: span 3;
 }
 
 .join__shots .button[aria-pressed='true'] {
