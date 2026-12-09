@@ -95,6 +95,9 @@ The model lives in `src/model/` as plain functions with unit tests. It has no kn
 This is a hackathon prototype. Read the numbers with that in mind.
 
 - **The block is an illustration.** Block A's palms, spacing, flow and salinity readings are storyboard values from the brief, not measurements. The header and the Minutes screen say so until someone ticks that the values were measured on the pilot block.
+- **The scene is the record, dressed.** The orchard has the block's palm count, up to 160 drawn, at its spacing, with crowns sized to its ground cover, and the water follows its flow and minutes. The dunes, the farmyard, the birds and the dust are scenery.
+- **A pump run on the stage is a time-lapse.** It plays four pump minutes a second and counts litres as runtime × flow. No pump is switched and nothing is written to the pump log.
+- **A palm's share is arithmetic.** The note on a palm is one run divided equally across the palms on the valve. It is not a measurement of what any one palm receives.
 - **The rehearsal log is synthetic.** The Pump log screen starts empty. The ten example entries load only when asked for and every one carries a Synthetic tag, on screen and in the CSV.
 - **Runtime × flow is an estimate.** A run logged without a meter reading is marked as an estimate. Meter readings are preferred when they exist.
 - **Incomplete periods are not compared.** If any day in either period has no entry, the screen shows no difference at all rather than a flattering one. A day with no pumping must be logged as zero.
