@@ -40,3 +40,33 @@
   font-size: 0.7rem;
   color: var(--mint);
 }
+
+/* Between the dial and the readout there is only room for the names. */
+@media (max-width: 1179px) {
+  .shot-bar__step {
+    display: none;
+  }
+
+  .shot-bar__button {
+    padding: 8px 12px;
+  }
+}
+
+/* On a phone the five names share the width, and the bar scrolls if even that is too much. */
+@media (max-width: 520px) {
+  .shot-bar {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shot-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shot-bar__button {
+    flex: none;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+}
