@@ -109,6 +109,47 @@
   min-height: 0;
 }
 
+/* The controls come in over the scene one after another, while the camera is still arriving. */
+@keyframes stage-arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.stage__prompt,
+.stage__side,
+.stage__dial,
+.stage__shots {
+  animation: stage-arrive 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.stage__prompt {
+  animation-delay: 0.15s;
+}
+
+.stage__side {
+  animation-delay: 0.35s;
+}
+
+.stage__dial {
+  animation-delay: 0.5s;
+}
+
+.stage__shots {
+  animation-delay: 0.65s;
+}
+
+/* Nothing waits out of sight for someone who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .stage__prompt,
+  .stage__side,
+  .stage__dial,
+  .stage__shots {
+    animation: none;
+  }
+}
+
 /* Phones and narrow windows: scene on top, controls stacked beneath. */
 @media (max-width: 900px) {
   .stage {
