@@ -8,7 +8,7 @@
   cursor: grabbing;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .stage__scene canvas {
     touch-action: pan-y;
   }
@@ -319,7 +319,8 @@
   right: 0;
   bottom: calc(var(--space-5) + 62px);
   width: fit-content;
-  max-width: calc(100% - 2 * var(--space-3));
+  /* The same gap between the side columns that the run bar keeps to. */
+  max-width: calc(100% - 2 * (300px + var(--space-5) * 2));
   margin: 0 auto;
   padding: 7px 16px;
   border: 1px solid var(--ink-line);
@@ -384,9 +385,10 @@
 }
 
 /* On a phone the scene is its own block, so the line sits on its bottom edge. */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .scene-hint {
     bottom: var(--space-3);
+    max-width: calc(100% - 2 * var(--space-3));
     padding: 6px 12px;
     font-size: 0.66rem;
   }

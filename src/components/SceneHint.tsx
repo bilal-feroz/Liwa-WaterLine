@@ -30,7 +30,7 @@ export function SceneHint() {
         <span>Point at a palm</span>
       </span>
       <span className="scene-hint__coarse">
-        <span>Swipe to look around</span>
+        <span>Swipe to turn</span>
         <span>Pinch to zoom</span>
         <span>Tap a palm</span>
       </span>
