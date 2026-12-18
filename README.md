@@ -15,7 +15,13 @@ Built for the Tatweer Hackathon, Track 1 (Environment), December 2026.
 | Waterline | `#/waterline` | The stage. A small date farm with a glass tank on a 1 m² footprint. Turn the pump dial, or run the pump and stop it, and the tank shows the volume of that run next to a 1.70 m person. Reveal the farm plan and the difference lifts out as a slab. |
 | Message | `#/message` | The weekly message the operator receives: block, days, minutes per run and litres per palm. English, Arabic and Urdu, with a spoken version and a manual WhatsApp handoff. |
 | Minutes | `#/minutes` | How the minutes are worked out, line by line, with the block record open for editing. Change a value and the plan, the tank and the message all follow. |
-| Pump log | `#/log` | The field evidence: what actually ran, two periods compared like with like, what the owner and operator said, and one file to hand to the judges. |
+| Pump log | `#/log` | The field evidence: what actually ran, day by day and as two periods compared like with like, what the owner and operator said, and one file to hand to the judges. |
+
+The weekly message links to one more page, made for the operator's phone:
+
+| Page | Address | What it does |
+| --- | --- | --- |
+| Run page | `#/run` | Speaks first, with little text. Plays the message in English, Arabic or Urdu and shows the minutes in large type. Start when the water opens; the phone says when to close it, then asks whether the water reached every palm. The answer goes into the pump log, and a "no" holds any cut. |
 
 Everything on screen is driven by one block record. There is no second copy of the numbers for the 3D scene.
 
@@ -28,6 +34,10 @@ The Waterline screen is there to be handled, and none of this needs the room or 
 - **Look around.** Drag to turn the view, and scroll or pinch to zoom. Double-click the scene, or press the same shot again, to put the camera back where it was framed. A hint says so once and goes when the view is first moved.
 - **Ask a palm.** Point at a palm, or tap it on a touch screen, and a note gives its share of the run on the dial, of the usual run and of a run in progress. The plan's share joins them only after the reveal.
 - **Press the slab.** Once the dial is off the usual run, the slab opens the calculation behind the two runtimes.
+
+## What testers told us
+
+Two people outside the team tried Liwa Waterline for Milestone 3. An electrical engineer asked for graphs, so the Minutes and Pump log screens now have them. An imam in Al Ain Oasis told us the operator there had to open the water, walk off to check every tree and come back to close it, and that he wants the app to speak in his own language with little text. That became the run page. What each one said, what we changed and what we did not are in [docs/USER_TESTS.md](docs/USER_TESTS.md).
 
 ## The room
 
@@ -109,6 +119,7 @@ This is a hackathon prototype. Read the numbers with that in mind.
 - **Incomplete periods are not compared.** If any day in either period has no entry, the screen shows no difference at all rather than a flattering one. A day with no pumping must be logged as zero.
 - **The slab is not a saving.** It is the difference between two schedules. A short before/after comparison has limited causal power, and water reduction remains unverified.
 - **The Arabic and Urdu messages are drafts.** They need review by native speakers who know how pump operators in Liwa talk before anyone relies on them.
+- **The run page keeps its log on its own phone.** There is no server, so a run logged on the operator's phone stays in that phone's browser. The owner sees it only on the same device or in an evidence file sent from it. The alarm needs the page left open, and the spoken message needs the phone to have a voice for that language.
 - **The farm record is sent nowhere.** There is no server of our own. The block record, pump log and feedback notes stay in the browser's local storage until the owner downloads them. The WhatsApp handoff opens WhatsApp with the text filled in. A person presses send.
 - **The room is the one thing that crosses the network.** While a room is open, phones and the stage exchange the dial position, the block's name and usual minutes, and each phone's guess. Nothing from the pump log or the feedback notes is included, and none of it is stored anywhere. The PeerJS broker sees the room code in order to connect the two sides, and its relay may carry the messages when a direct connection is not possible.
 - **Room guesses are not evidence.** They are a way to get an audience to commit before the reveal. They are not saved and never enter the pump log or the evidence file.
@@ -131,13 +142,13 @@ The evidence file downloads all of it as JSON with the caveats written inside, s
 src/
   model/        Irrigation maths, review rules, pump log, evidence file. Pure and tested.
   data/         The brief's example block, week of ET0, periods, rehearsal log, sources.
-  i18n/         Message languages and Arabic plural forms.
+  i18n/         Message languages, the run page's words and Arabic plural forms.
   state/        One small store, its actions, the route, the saved record and the pump run's clock.
   remote/       The room: codes, votes, the phone-to-stage messages and both links.
   scene/        The 3D farm: dunes, palms, pipes and basins, pump, tank, birds, dust, camera.
   components/   Dial, readout, run strip, receipt, room panel, message preview, forms, tables.
-  views/        The four screens and the phone page.
-  lib/          Speech, downloads, easing, WebGL check.
+  views/        The four screens and the two phone pages: joining the room, and the run page.
+  lib/          Speech, the close-the-water alarm, downloads, easing, WebGL check.
   styles/       Colour and type tokens, shared controls, page layout.
 ```
 
