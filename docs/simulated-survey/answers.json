@@ -1,0 +1,946 @@
+[
+ {
+  "id": "L01",
+  "segment": "operator_other",
+  "screens_used": [
+   "run"
+  ],
+  "task": "partly",
+  "task_note": "Cannot read the message; pressed Start and watched the countdown, but could not reply 1 or 2 or follow the question.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 1,
+  "q4_effort": 2,
+  "q5_recommend": 2,
+  "would_try": "maybe",
+  "worry": "I cannot read the words, only numbers. I might press the wrong button.",
+  "request": "Pashto version, or pictures and Pashto voice.",
+  "quote": "I see the clock and big button, but the words I do not know."
+ },
+ {
+  "id": "L02",
+  "segment": "manager",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Followed the steps from ET0 to 40 min and could explain them.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "ET0 is typed by hand and the 1.5 allowance is from one study. Log stays on one phone.",
+  "request": "Automatic weather ET0 and a shared log I can export for the owner.",
+  "quote": "The workings are clear, but I need real farm data before I cut anything."
+ },
+ {
+  "id": "L03",
+  "segment": "owner",
+  "screens_used": [
+   "message"
+  ],
+  "task": "partly",
+  "task_note": "Got the Arabic message page open but struggled with the WhatsApp step and could not check results.",
+  "q1_understand": 3,
+  "q2_trust": 2,
+  "q3_language": 3,
+  "q4_effort": 3,
+  "q5_recommend": 2,
+  "would_try": "maybe",
+  "worry": "Cutting from 50 to 40 minutes may hurt my palms. The old routine has worked.",
+  "request": "Someone to set it up for me, and Arabic that is checked.",
+  "quote": "My father watered this way for years. Show me it is safe first."
+ },
+ {
+  "id": "L04",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Sent the Arabic message to the worker, read the replies 1 or 2; noticed the Arabic is marked draft.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Worker may not read it, and the draft Arabic might have mistakes.",
+  "request": "Send directly to a WhatsApp group and show the worker replies in one place.",
+  "quote": "Easy for me to send, but I must ask if the worker really ran it."
+ },
+ {
+  "id": "L05",
+  "segment": "operator_ur",
+  "screens_used": [
+   "run"
+  ],
+  "task": "partly",
+  "task_note": "Read the Urdu text slowly, pressed Start and Closed; unsure about Stop now and the dry question.",
+  "q1_understand": 3,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "yes",
+  "worry": "Phone may fall asleep or I may close the page and lose the count.",
+  "request": "Bigger Urdu text and a clear voice that works on my phone.",
+  "quote": "Press start, wait for the beep, press closed. Okay, but the Urdu words feel strange."
+ },
+ {
+  "id": "L06",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Sent the message, understood the log and saw owner view does not get operator log automatically.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Log is saved only in the browser, so it can be lost. Arabic is still draft.",
+  "request": "Sync the operator run log to my phone so I do not rely on 1 or 2 replies.",
+  "quote": "Good that it is just a link, but why does the log not reach me?"
+ },
+ {
+  "id": "L07",
+  "segment": "owner_elder",
+  "screens_used": [
+   "message"
+  ],
+  "task": "failed",
+  "task_note": "Could not use the phone page; would ask a son or the worker to do it.",
+  "q1_understand": 1,
+  "q2_trust": 2,
+  "q3_language": 2,
+  "q4_effort": 1,
+  "q5_recommend": 1,
+  "would_try": "no",
+  "worry": "I do not use the phone for this. I know my palms and my water.",
+  "request": "A person who explains it to me, or a call instead of a page.",
+  "quote": "I know when the palms are thirsty. I do not need a phone to tell me."
+ },
+ {
+  "id": "L08",
+  "segment": "operator_other",
+  "screens_used": [
+   "run"
+  ],
+  "task": "failed",
+  "task_note": "Could not read the message and the owner's link opened a page in languages he does not read.",
+  "q1_understand": 1,
+  "q2_trust": 1,
+  "q3_language": 1,
+  "q4_effort": 1,
+  "q5_recommend": 1,
+  "would_try": "no",
+  "worry": "I do not understand it and the owner cannot explain; I may waste water.",
+  "request": "Pashto voice or pictures.",
+  "quote": "I cannot read this. Tell me by voice what to do."
+ },
+ {
+  "id": "L09",
+  "segment": "operator_other",
+  "screens_used": [
+   "run"
+  ],
+  "task": "failed",
+  "task_note": "No Bengali; could read only the digits and the clock, could not follow the questions.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 1,
+  "q4_effort": 2,
+  "q5_recommend": 1,
+  "would_try": "no",
+  "worry": "Wrong button on the dry question and no one to ask.",
+  "request": "Bengali text and voice.",
+  "quote": "There is no Bengali, so I only guess what the buttons mean."
+ },
+ {
+  "id": "L10",
+  "segment": "student",
+  "screens_used": [
+   "minutes",
+   "3d",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Explained the 40 minutes step by step from the page.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 5,
+  "would_try": "yes",
+  "worry": "One study and typed ET0, so accuracy for other farms is unclear.",
+  "request": "Show uncertainty ranges and let me change ET0 and see the change.",
+  "quote": "The formula is transparent, which is what I like. I would check the Kc against other studies."
+ },
+ {
+  "id": "L11",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Sent the Arabic message; checked the operator's reply and the log.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "If minutes drop too far the trees suffer. The Arabic is a draft.",
+  "request": "Arabic version that is checked, and a clear note on risk.",
+  "quote": "It is simple to send, but who is responsible if the dates are worse?"
+ },
+ {
+  "id": "L12",
+  "segment": "operator_ur",
+  "screens_used": [
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Followed the Urdu text and buttons; Listen did not help if the phone had no Urdu voice.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 4,
+  "q5_recommend": 3,
+  "would_try": "yes",
+  "worry": "I may miss the beep if the phone is in my pocket.",
+  "request": "A recorded Urdu voice note instead of phone speech.",
+  "quote": "Simple, one big button. I would rather hear Urdu, like the owner's voice notes."
+ },
+ {
+  "id": "L13",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes",
+   "log"
+  ],
+  "task": "partly",
+  "task_note": "Sent the plan and liked the litres saved, but could not see the operator's run on his own phone.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Savings are only if every run goes as planned; I cannot see whether it did.",
+  "request": "Operator run to show on my phone, and diesel hours saved.",
+  "quote": "If the pump runs fewer hours I save diesel, but I must know the operator really did it."
+ },
+ {
+  "id": "L14",
+  "segment": "operator_ur",
+  "screens_used": [
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Opened link, read Urdu, started, closed, answered the dry question.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Phone may die or the screen lock stop the countdown.",
+  "request": "Keep running when the screen sleeps.",
+  "quote": "Clear. Start, wait, close, yes or no. Better than guessing time."
+ },
+ {
+  "id": "L15",
+  "segment": "oasis",
+  "screens_used": [
+   "minutes"
+  ],
+  "task": "failed",
+  "task_note": "The minutes page is in English only; could not read the steps and the page is for a pump farm, not a falaj.",
+  "q1_understand": 1,
+  "q2_trust": 2,
+  "q3_language": 1,
+  "q4_effort": 1,
+  "q5_recommend": 1,
+  "would_try": "no",
+  "worry": "It is for pumps, not our falaj, and I cannot read the page.",
+  "request": "Urdu explanation and something fitted to falaj water.",
+  "quote": "This is for pump farms. Our falaj water is opened by the operator, not by minutes."
+ },
+ {
+  "id": "L16",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes"
+  ],
+  "task": "partly",
+  "task_note": "Sent the message but did not follow the salinity inputs; low phone skill.",
+  "q1_understand": 3,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 2,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "The well gets saltier and cutting water may leave salt in the soil.",
+  "request": "Plain Arabic warning about salt, with the drainage and flush check.",
+  "quote": "If the water is salty, less water scares me. It says it holds if the reading is missing, good."
+ },
+ {
+  "id": "L17",
+  "segment": "student",
+  "screens_used": [
+   "minutes",
+   "3d"
+  ],
+  "task": "done",
+  "task_note": "Explained the calculation and the study source.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Allowance of 1.5 and ET0 typed in by hand; Arabic text is only draft.",
+  "request": "Let me export the numbers and compare with a groundwater model.",
+  "quote": "It cites the Abu Dhabi study and shows every step, which makes it easy to explain."
+ },
+ {
+  "id": "L18",
+  "segment": "oasis",
+  "screens_used": [
+   "minutes"
+  ],
+  "task": "partly",
+  "task_note": "Opened the minutes page; high phone skill but only Urdu reading, so followed the numbers not the text.",
+  "q1_understand": 2,
+  "q2_trust": 3,
+  "q3_language": 2,
+  "q4_effort": 3,
+  "q5_recommend": 2,
+  "would_try": "no",
+  "worry": "Not made for falaj and the explanation page is not in Urdu.",
+  "request": "Urdu for the explanation page and a falaj version.",
+  "quote": "I can use the phone, but the explanation is English and our water is falaj."
+ },
+ {
+  "id": "L19",
+  "segment": "owner_elder",
+  "screens_used": [
+   "message",
+   "log"
+  ],
+  "task": "partly",
+  "task_note": "Managed the message with help of the phone, did not trust the numbers.",
+  "q1_understand": 3,
+  "q2_trust": 2,
+  "q3_language": 3,
+  "q4_effort": 3,
+  "q5_recommend": 2,
+  "would_try": "maybe",
+  "worry": "Forty years of habit say 50 minutes is right.",
+  "request": "Bigger Arabic text and a person to show me once.",
+  "quote": "Fifty minutes has been enough for forty years. Show me one week first."
+ },
+ {
+  "id": "L20",
+  "segment": "owner",
+  "screens_used": [
+   "message"
+  ],
+  "task": "failed",
+  "task_note": "Could not get from the message page into WhatsApp with the right contact.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 3,
+  "q4_effort": 2,
+  "q5_recommend": 2,
+  "would_try": "no",
+  "worry": "I might send the wrong thing to the wrong person.",
+  "request": "Have my son or a helper do it, or an easier flow.",
+  "quote": "Too many steps on the phone for me. I would ask my son."
+ },
+ {
+  "id": "L21",
+  "segment": "extension",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Explained the calculation and saw that the saving is not verified yet.",
+  "q1_understand": 5,
+  "q2_trust": 2,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "No field evidence; reduction is unverified and the Arabic is draft.",
+  "request": "Published pilot results with the pump log and a soil check.",
+  "quote": "Clear method, but I cannot recommend it to farmers before there is evidence from a real pilot."
+ },
+ {
+  "id": "L22",
+  "segment": "operator_ur",
+  "screens_used": [
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Read the Urdu run page, started, closed and answered.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Reply 1 or 2 in WhatsApp is easy to forget.",
+  "request": "Let the app send the reply for me.",
+  "quote": "Fine, I read the Urdu. I just press the buttons."
+ },
+ {
+  "id": "L23",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "run",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Sent it, tested the run page, found it simple.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 5,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The log is on one phone only, so data can be lost.",
+  "request": "Share the log between phones and add a WhatsApp group send.",
+  "quote": "I can set this up in five minutes. The operator side is the hard part."
+ },
+ {
+  "id": "L24",
+  "segment": "student",
+  "screens_used": [
+   "minutes",
+   "3d",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Explained 40 min from ET0 and the 3D dial.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 5,
+  "q5_recommend": 5,
+  "would_try": "yes",
+  "worry": "Only an example block; no real validation yet.",
+  "request": "Show data from a real farm and a weather feed for ET0.",
+  "quote": "The 3D dial is a good way to show where to stop the pump."
+ },
+ {
+  "id": "L25",
+  "segment": "extension",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "partly",
+  "task_note": "Understood the steps, but found the evidence thin and could not verify the inputs.",
+  "q1_understand": 4,
+  "q2_trust": 2,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "Study from one location and example values; no pH or temperature data.",
+  "request": "Pilot results and clear limits on where the method applies.",
+  "quote": "I need evidence from real farms, not example values, before I tell anyone to use it."
+ },
+ {
+  "id": "L26",
+  "segment": "operator_other",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "partly",
+  "task_note": "Read the numbers and big Start button, but the text is English only; did not understand the dry-palm question and just pressed Yes.",
+  "q1_understand": 3,
+  "q2_trust": 3,
+  "q3_language": 2,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "I read only some English, so I may press the wrong button and the owner gets wrong news.",
+  "request": "Add Malayalam, or pictures on the buttons.",
+  "quote": "I can see 40 and the Start button. The other words I guess, and I do not want to guess about water."
+ },
+ {
+  "id": "L27",
+  "segment": "manager",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Followed the step-by-step maths and can explain 40 minutes; sees ET0 is typed in by hand.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 5,
+  "q4_effort": 3,
+  "q5_recommend": 4,
+  "would_try": "maybe",
+  "worry": "ET0 is typed in and the 1.5 allowance is a study number, not my soil. My probes say more.",
+  "request": "Let me enter my probe readings next to the plan, and pull ET0 automatically.",
+  "quote": "The maths is clear, but my probes tell me the real soil. I want both on one page."
+ },
+ {
+  "id": "L28",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes"
+  ],
+  "task": "partly",
+  "task_note": "Sent the Arabic message but it is marked draft; could not see the result on his phone without the operator's reply.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "My well is getting salty. It says it holds the usual time if salinity is missing, but I worry it still cuts.",
+  "request": "Show the salinity check clearly on the message, in Arabic.",
+  "quote": "If the water is salty, do not cut. I need to see that it checked."
+ },
+ {
+  "id": "L29",
+  "segment": "operator_other",
+  "screens_used": [
+   "message"
+  ],
+  "task": "failed",
+  "task_note": "Could not read the English message beyond the numbers; did not find the run link or did not know what to press.",
+  "q1_understand": 1,
+  "q2_trust": 2,
+  "q3_language": 1,
+  "q4_effort": 1,
+  "q5_recommend": 2,
+  "would_try": "no",
+  "worry": "I cannot read this. I will press wrong things and be blamed for the water.",
+  "request": "Malayalam voice or words, or a plain voice note from the owner.",
+  "quote": "I know my work. This is English words on a phone. Tell me in my language."
+ },
+ {
+  "id": "L30",
+  "segment": "extension",
+  "screens_used": [
+   "minutes",
+   "log",
+   "3d"
+  ],
+  "task": "done",
+  "task_note": "Read the calculation and the cited study; liked the 3D dial for showing farmers.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 5,
+  "would_try": "yes",
+  "worry": "The numbers are example values and the pilot is unverified. Farmers may treat 40 minutes as certain.",
+  "request": "Mark clearly what is measured and what is assumed, and add a printable summary.",
+  "quote": "Good for a visit. Clear steps, a real study cited. I would still want the pilot data first."
+ },
+ {
+  "id": "L31",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "run",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Picked Arabic, opened WhatsApp, sent it, then had to ask the operator for the reply; log is on the operator's phone only.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The app does not send it itself and I do not see the run unless the worker replies.",
+  "request": "Send the result back to the owner's phone automatically.",
+  "quote": "It is easy to send. But I still chase the worker on WhatsApp for the answer."
+ },
+ {
+  "id": "L32",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "log"
+  ],
+  "task": "partly",
+  "task_note": "Sent the plan easily, but checking what happened depends on two workers replying 1 or 2; the log sits on their phone.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "I am in Abu Dhabi. I cannot see if the pump really ran or stopped on time.",
+  "request": "Show me the run time from the operator's phone.",
+  "quote": "I am far away. A reply of 1 is not proof the pump ran 40 minutes."
+ },
+ {
+  "id": "L33",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Sent the message and checked the reply; the plan reads clearly. Unsure about the draft Arabic.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The Arabic is a draft so I may send wrong wording to the workers.",
+  "request": "Have the Arabic checked and finalised.",
+  "quote": "Simple enough to do from the weekend. I just want the Arabic to sound right."
+ },
+ {
+  "id": "L34",
+  "segment": "family",
+  "screens_used": [
+   "message",
+   "run",
+   "log",
+   "minutes"
+  ],
+  "task": "done",
+  "task_note": "Sent the message, opened the run page to test, exported the CSV from the log.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Everything is saved only in one browser, so I could lose the log if I change phone.",
+  "request": "Add a way to back up or share the log.",
+  "quote": "I like it, it is fast. But if my phone clears the browser the log is gone."
+ },
+ {
+  "id": "L35",
+  "segment": "oasis",
+  "screens_used": [
+   "run"
+  ],
+  "task": "failed",
+  "task_note": "Not a pump farm; low phone skill; Urdu page has a draft translation and likely no voice. No pump to time at a falaj.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 3,
+  "q4_effort": 1,
+  "q5_recommend": 1,
+  "would_try": "no",
+  "worry": "This is for pumps. Our water comes by the falaj on a schedule, not a pump.",
+  "request": "Something for falaj turns, in Urdu.",
+  "quote": "It is not for us. Our water comes by turns, nobody pumps it."
+ },
+ {
+  "id": "L36",
+  "segment": "operator_ur",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Read the Urdu message, pressed Start, closed at the beep, answered the question. Voice may be missing but he reads Urdu.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The Urdu is draft; if a word is wrong I may take the wrong minutes.",
+  "request": "Keep the minutes big and the Urdu checked by a native speaker.",
+  "quote": "Forty minutes, start, beep, close. That is easy. I just read it, I did not need the voice."
+ },
+ {
+  "id": "L37",
+  "segment": "operator_ur",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Followed the Urdu text and buttons; would still prefer the owner's voice note.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "yes",
+  "worry": "The owner sends voice notes now. I am afraid he will say the app is not enough.",
+  "request": "Keep a voice option that works on my phone.",
+  "quote": "The countdown is good. But the owner talks to me by voice, so please make it speak."
+ },
+ {
+  "id": "L38",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes"
+  ],
+  "task": "partly",
+  "task_note": "Sent the Arabic message; skipped English parts of the minutes page; could not confirm what happened except by reply.",
+  "q1_understand": 3,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "I read only Arabic. The calculation page seems mostly English and I cannot judge the figures.",
+  "request": "Put the full calculation page in Arabic.",
+  "quote": "If I cannot read how it counted, why should I cut my water?"
+ },
+ {
+  "id": "L39",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Sent plan, read the 600 L less per run, logged runs; sees the savings only if every run goes as planned.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The savings are an example and the pilot is unverified, so diesel savings may be smaller.",
+  "request": "Show diesel hours saved in money, once the log has data.",
+  "quote": "Fewer hours on the pump means less diesel. Show me that in dirhams after a week."
+ },
+ {
+  "id": "L40",
+  "segment": "extension",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Read the method and the study citation; noted that missing salinity or drainage holds the usual time.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "ET0 is typed by hand, and no soil pH or weather feed. Farmers may enter it wrong.",
+  "request": "Add automatic ET0 and a salinity warning in the message.",
+  "quote": "The safeguard for salinity is the right idea. The input is manual, which is where mistakes will come in."
+ },
+ {
+  "id": "L41",
+  "segment": "manager",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Followed the maths; compared to his probes; log is browser-only.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 5,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "It does not use my probe data, and 1.5 allowance is from a study, not my soil.",
+  "request": "Allow soil moisture readings to adjust the plan.",
+  "quote": "I already have probes on one block. This must agree with them before I trust it."
+ },
+ {
+  "id": "L42",
+  "segment": "manager",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Read the calculation, explained 40 minutes, uses the CSV for his monthly report.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Data lives in one browser; the monthly report needs a record I can keep.",
+  "request": "Export a monthly summary I can send to the owner.",
+  "quote": "Clear and traceable. The CSV helps with my report. Make it save somewhere safer."
+ },
+ {
+  "id": "L43",
+  "segment": "operator_ur",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "done",
+  "task_note": "Opened the link on a cheap phone; Urdu worked; Start and countdown clear; kept screen open.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "The screen must stay open and my cheap phone may sleep or run slowly.",
+  "request": "Make the beep work even when the screen turns off.",
+  "quote": "Big buttons, I read the Urdu fine. If my phone sleeps, will it still beep?"
+ },
+ {
+  "id": "L44",
+  "segment": "owner_elder",
+  "screens_used": [
+   "message"
+  ],
+  "task": "partly",
+  "task_note": "His son would send the message; he cannot check the result himself and relies on the son and the reply.",
+  "q1_understand": 2,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 2,
+  "q5_recommend": 2,
+  "would_try": "maybe",
+  "worry": "I cannot use these phone pages. If my son is away nobody checks.",
+  "request": "Let me hear the result by voice or a simple call.",
+  "quote": "My son does the phone. I want to know if the water ran, in a few words."
+ },
+ {
+  "id": "L45",
+  "segment": "owner_elder",
+  "screens_used": [
+   "message"
+  ],
+  "task": "failed",
+  "task_note": "Reads slowly and wants voice notes; the page has no voice note, only draft Arabic text and a Play audio button that may not work.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 2,
+  "q4_effort": 2,
+  "q5_recommend": 2,
+  "would_try": "no",
+  "worry": "Too many steps and too much reading. I trust my own eyes in the field.",
+  "request": "Let me speak to it, or have it send a voice note to the worker.",
+  "quote": "I do not read well on the phone. Tell the worker with your voice, like I do."
+ },
+ {
+  "id": "L46",
+  "segment": "operator_other",
+  "screens_used": [
+   "run"
+  ],
+  "task": "failed",
+  "task_note": "Can read 40 and the countdown but not the buttons or the dry-palm question; unsure what Closed or Undo meant.",
+  "q1_understand": 2,
+  "q2_trust": 2,
+  "q3_language": 1,
+  "q4_effort": 2,
+  "q5_recommend": 2,
+  "would_try": "no",
+  "worry": "I read only numbers. I do not know which button says the water reached the palms.",
+  "request": "Use pictures or colours on the buttons and a Malayalam voice.",
+  "quote": "I see 40 minutes and the clock. The rest is words I do not know."
+ },
+ {
+  "id": "L47",
+  "segment": "student",
+  "screens_used": [
+   "minutes",
+   "3d",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Explained the 40 minutes step by step; liked the 3D dial; checked citations.",
+  "q1_understand": 5,
+  "q2_trust": 4,
+  "q3_language": 5,
+  "q4_effort": 4,
+  "q5_recommend": 5,
+  "would_try": "yes",
+  "worry": "Example values only; the study is from Abu Dhabi, and Liwa soil and salinity may differ.",
+  "request": "Show how it changes with different ET0 and salinity values.",
+  "quote": "The steps are clear and sourced. I would test it, but the values are examples, not a real farm."
+ },
+ {
+  "id": "L48",
+  "segment": "manager",
+  "screens_used": [
+   "minutes",
+   "log"
+  ],
+  "task": "done",
+  "task_note": "Read the plan and the calculation; sees 4,200 L less per week per block; wants it for 2,000 palms.",
+  "q1_understand": 5,
+  "q2_trust": 3,
+  "q3_language": 5,
+  "q4_effort": 3,
+  "q5_recommend": 4,
+  "would_try": "maybe",
+  "worry": "It is one block at a time. With 2,000 palms and 6 workers I need many blocks together.",
+  "request": "Support many blocks and a team summary.",
+  "quote": "It works for one block. I run a hundred, so I need all blocks on one sheet."
+ },
+ {
+  "id": "L49",
+  "segment": "operator_ur",
+  "screens_used": [
+   "message",
+   "run"
+  ],
+  "task": "partly",
+  "task_note": "Read the Urdu text slowly; pressed Start and closed at the beep; got stuck on the dry-palm question and the replying 1 or 2 in WhatsApp.",
+  "q1_understand": 3,
+  "q2_trust": 3,
+  "q3_language": 3,
+  "q4_effort": 3,
+  "q5_recommend": 3,
+  "would_try": "maybe",
+  "worry": "If I press the wrong thing the owner is angry, and the Urdu is draft.",
+  "request": "Fewer steps, and speak each step in Urdu.",
+  "quote": "Start and close I can do. The questions after, I am afraid to get wrong."
+ },
+ {
+  "id": "L50",
+  "segment": "owner",
+  "screens_used": [
+   "message",
+   "minutes"
+  ],
+  "task": "done",
+  "task_note": "Sent the Arabic message and read the minutes page; checks the salinity safeguard.",
+  "q1_understand": 4,
+  "q2_trust": 3,
+  "q3_language": 4,
+  "q4_effort": 4,
+  "q5_recommend": 4,
+  "would_try": "yes",
+  "worry": "Water is getting saltier; cutting minutes may leave salt in the roots. I need the salinity result.",
+  "request": "Show the salinity result and the effect on the plan up front.",
+  "quote": "Less water is good only if the salt is washed out. Show me that first."
+ }
+]
