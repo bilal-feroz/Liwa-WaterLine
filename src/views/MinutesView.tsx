@@ -1,4 +1,5 @@
 import { BlockRecordForm } from '../components/BlockRecordForm';
+import { RunCompare } from '../components/RunCompare';
 import { SOURCES } from '../data/sources';
 import { KC_OFFSET, KC_SLOPE } from '../model/cropCoefficient';
 import { formatDate, formatDateRange, formatLitres, formatNumber } from '../model/format';
@@ -133,6 +134,8 @@ export function MinutesView() {
                 {formatLitres(slabLitres)}.
               </p>
             )}
+
+            <RunCompare block={block} plan={plan} review={review} />
 
             {review.advisory.length > 0 && (
               <ul className="minutes__advisory">
