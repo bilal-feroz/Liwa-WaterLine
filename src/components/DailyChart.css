@@ -1,0 +1,175 @@
+/* Daily pumping. Two series told apart by colour, the legend and a gap between periods. */
+.daily-chart {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.daily-chart__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-on-paper);
+  font-weight: 600;
+}
+
+.daily-chart__legend {
+  display: flex;
+  gap: var(--space-4);
+  font-weight: 400;
+  color: var(--muted-on-paper);
+}
+
+.daily-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.daily-chart__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.daily-chart__swatch--baseline,
+.daily-chart__day--baseline .daily-chart__bar {
+  background: var(--slab-deep);
+}
+
+.daily-chart__swatch--trial,
+.daily-chart__day--trial .daily-chart__bar {
+  background: var(--water);
+}
+
+.daily-chart__plot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+}
+
+.daily-chart__axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  color: var(--muted-on-paper);
+  font-size: 0.78rem;
+  text-align: end;
+}
+
+.daily-chart__days {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 100px;
+  background-position: 0 0;
+}
+
+.daily-chart__day {
+  position: relative;
+  display: grid;
+  grid-template-rows: 200px auto auto;
+  justify-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  outline: none;
+}
+
+.daily-chart__day.is-new-period {
+  margin-inline-start: var(--space-4);
+}
+
+.daily-chart__column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 200px;
+  border-bottom: 1px solid var(--muted-on-paper);
+}
+
+.daily-chart__bar {
+  width: min(70%, 28px);
+  border-radius: 4px 4px 0 0;
+}
+
+.daily-chart__missing {
+  width: min(70%, 28px);
+  height: 40%;
+  border: 1px dashed var(--muted-on-paper);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+
+.daily-chart__date {
+  margin-top: var(--space-1);
+  color: var(--muted-on-paper);
+  font-size: 0.78rem;
+}
+
+.daily-chart__flag {
+  color: var(--amber-on-paper);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.daily-chart__tip {
+  position: absolute;
+  bottom: calc(100% - 40px);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  width: max-content;
+  max-width: 220px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--text-on-ink);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 120ms ease;
+}
+
+.daily-chart__day:hover .daily-chart__tip,
+.daily-chart__day:focus-visible .daily-chart__tip {
+  display: block;
+  opacity: 1;
+}
+
+/* Near the edges the tip hangs inwards, so it never leaves the page. */
+.daily-chart__day:nth-child(-n + 2) .daily-chart__tip {
+  left: 0;
+  transform: none;
+}
+
+.daily-chart__day:nth-last-child(-n + 2) .daily-chart__tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.daily-chart__day:focus-visible .daily-chart__column {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.daily-chart__note,
+.daily-chart__empty {
+  color: var(--muted-on-paper);
+  font-size: 0.88rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-chart__tip {
+    transition: none;
+  }
+}

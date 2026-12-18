@@ -1,3 +1,4 @@
+import { DailyChart } from '../components/DailyChart';
 import { EvidenceExport } from '../components/EvidenceExport';
 import { LogEntryForm } from '../components/LogEntryForm';
 import { LogTable } from '../components/LogTable';
@@ -59,6 +60,11 @@ export function LogView() {
         </header>
 
         <PeriodComparison />
+
+        <section className="log-view__section" aria-labelledby="daily-title">
+          <h2 id="daily-title">Day by day</h2>
+          <DailyChart />
+        </section>
 
         <section className="log-view__section" aria-labelledby="add-title">
           <h2 id="add-title">Log a run for {blockName}</h2>
