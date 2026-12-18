@@ -196,6 +196,11 @@ export function buildWeeklyMessage({ block, plan, review, lang }: WeeklyMessageI
   };
 }
 
+/** The message as sent, ending with the link to the operator's run page. */
+export function withRunLink(text: string, runUrl: string): string {
+  return `${text}\n\n▶ ${runUrl}`;
+}
+
 /** A wa.me link that opens WhatsApp with the message ready to send. */
 export function whatsAppLink(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;

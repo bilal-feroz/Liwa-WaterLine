@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { MessagePreview } from '../components/MessagePreview';
 import { RunReply } from '../components/RunReply';
 import { LANGS, langInfo } from '../i18n/lang';
-import { buildWeeklyMessage, whatsAppLink } from '../model/message';
+import { buildWeeklyMessage, whatsAppLink, withRunLink } from '../model/message';
 import type { PumpRun } from '../model/pumpLog';
 import { logRun, setLang } from '../state/actions';
 import { useAppState } from '../state/appState';
@@ -20,10 +20,21 @@ const STEPS = [
     text: 'Explain the first weekly message in person. It gives the block, days, minutes per run and litres per palm. Offer Arabic and the operator’s preferred language, with a short audio version.',
   },
   {
-    title: 'After the pump stops',
-    text: 'One tap confirms the run. If the timing changed, the worker can enter the actual minutes and a note, or send a voice note on WhatsApp. The owner sees the week’s logged pumping.',
+    title: 'At the valve',
+    text: 'The message links to a run page that speaks first. The operator presses Start when the water opens, and the phone calls out when to close it.',
+  },
+  {
+    title: 'After the water stops',
+    text: 'The phone asks whether the water reached every palm. One tap logs the run. If some palms stayed dry, any cut waits for a check. The owner sees the week’s logged pumping.',
   },
 ];
+
+/** The run page on the same site, for the link at the end of the message. */
+function runPageUrl(): string {
+  if (typeof window === 'undefined') return hrefFor('run');
+  const { origin, pathname } = window.location;
+  return `${origin}${pathname}${hrefFor('run')}`;
+}
 
 export function MessageView() {
   const { block, plan, review } = useFarmRecord();
@@ -38,6 +49,7 @@ export function MessageView() {
   const [changing, setChanging] = useState(false);
   const [logged, setLogged] = useState<PumpRun | null>(null);
   const [copied, setCopied] = useState(false);
+  const shared = withRunLink(message.text, runPageUrl());
 
   const confirm = () => {
     setChanging(false);
@@ -52,7 +64,7 @@ export function MessageView() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(message.text);
+      await navigator.clipboard.writeText(shared);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -111,12 +123,12 @@ export function MessageView() {
             <section className="message-view__handoff" aria-label="WhatsApp handoff">
               <p className="label">Manual WhatsApp handoff</p>
               <pre className="message-view__text" dir={message.dir} lang={message.lang}>
-                {message.text}
+                {shared}
               </pre>
               <div className="message-view__buttons">
                 <a
                   className="button"
-                  href={whatsAppLink(message.text)}
+                  href={whatsAppLink(shared)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -146,6 +158,9 @@ export function MessageView() {
                 setChanging(true);
               }}
             />
+            <a className="button button--primary button--block message-view__run" href={hrefFor('run')}>
+              Open the operator’s run page <span aria-hidden="true">›</span>
+            </a>
             <RunReply
               key={`${review.minutes}-${changing}`}
               plannedMinutes={review.minutes}

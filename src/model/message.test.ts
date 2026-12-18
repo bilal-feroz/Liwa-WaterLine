@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BLOCK_A } from '../data/blockA';
 import { TRIAL_WEEK_WEATHER } from '../data/weekWeather';
-import { buildWeeklyMessage, whatsAppLink } from './message';
+import { buildWeeklyMessage, withRunLink, whatsAppLink } from './message';
 import { reviewPlan } from './review';
 import { buildWeeklyPlan } from './weeklyPlan';
 
@@ -108,5 +108,13 @@ describe('whatsAppLink', () => {
   it('encodes the message into a wa.me link with no recipient', () => {
     const link = whatsAppLink('Daily run: *40 minutes*\n1 = Ran as planned');
     expect(link).toBe('https://wa.me/?text=Daily%20run%3A%20*40%20minutes*%0A1%20%3D%20Ran%20as%20planned');
+  });
+});
+
+describe('withRunLink', () => {
+  it('ends the message with the run page link on its own line', () => {
+    expect(withRunLink('Daily run: *40 minutes*', 'https://liwa-waterline.vercel.app/#/run')).toBe(
+      'Daily run: *40 minutes*\n\n▶ https://liwa-waterline.vercel.app/#/run',
+    );
   });
 });
