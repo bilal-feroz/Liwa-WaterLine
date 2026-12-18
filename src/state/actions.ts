@@ -141,6 +141,8 @@ export interface NewRun {
   status: RunStatus;
   meterLitres?: number | null;
   note?: string;
+  /** "Did the water reach every palm?", when the operator was asked. */
+  reachedAll?: boolean;
 }
 
 function newId(prefix = 'run'): string {
@@ -163,6 +165,7 @@ export function logRun(entry: NewRun): PumpRun {
     loggedAt: now.toISOString(),
     synthetic: false,
   };
+  if (entry.reachedAll !== undefined) run.reachedAll = entry.reachedAll;
   appStore.set((state) => ({ runs: [...state.runs, run] }));
   return run;
 }

@@ -146,10 +146,11 @@ export function readRun(value: unknown): PumpRun | null {
     nullable(v.meterLitres, (x): x is number => inRange(x, RUN_LITRES)) &&
     isText(v.note, 500) &&
     isText(v.loggedAt, 40) &&
-    typeof v.synthetic === 'boolean';
+    typeof v.synthetic === 'boolean' &&
+    (v.reachedAll === undefined || typeof v.reachedAll === 'boolean');
   if (!ok) return null;
 
-  return {
+  const run: PumpRun = {
     id: v.id as string,
     blockId: v.blockId as string,
     date: v.date as string,
@@ -161,6 +162,8 @@ export function readRun(value: unknown): PumpRun | null {
     loggedAt: v.loggedAt as string,
     synthetic: v.synthetic as boolean,
   };
+  if (typeof v.reachedAll === 'boolean') run.reachedAll = v.reachedAll;
+  return run;
 }
 
 /** Every entry that still reads as a run. A damaged entry is dropped, not guessed at. */

@@ -31,6 +31,11 @@ export interface PumpRun {
   loggedAt: string;
   /** True for example entries that were not logged at a real pump. */
   synthetic: boolean;
+  /**
+   * The operator's answer to "Did the water reach every palm?", asked after
+   * the run. Absent when nobody asked.
+   */
+  reachedAll?: boolean;
 }
 
 export interface RunVolume {

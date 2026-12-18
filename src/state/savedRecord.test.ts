@@ -93,6 +93,13 @@ describe('readRun and readRuns', () => {
     expect(readRun(roundTrip({ ...runs[0], actualMinutes: -5 }))).toBeNull();
   });
 
+  it('keeps the answer about every palm, and reads older runs without it', () => {
+    const asked = { ...runs[0], reachedAll: false };
+    expect(readRun(roundTrip(asked))).toEqual(asked);
+    expect(readRun(roundTrip(runs[0]))).not.toHaveProperty('reachedAll');
+    expect(readRun(roundTrip({ ...runs[0], reachedAll: 'no' }))).toBeNull();
+  });
+
   it('rejects a run with an unknown status', () => {
     expect(readRun(roundTrip({ ...runs[0], status: 'done' }))).toBeNull();
   });

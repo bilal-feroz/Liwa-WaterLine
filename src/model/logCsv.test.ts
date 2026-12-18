@@ -50,9 +50,9 @@ describe('logToCsv', () => {
     );
     const lines = csv.trimEnd().split('\r\n');
     expect(lines[0]).toBe(
-      'date,block,status,planned_minutes,actual_minutes,litres,volume_source,note,logged_at,synthetic',
+      'date,block,status,planned_minutes,actual_minutes,litres,volume_source,note,reached_every_palm,logged_at,synthetic',
     );
-    expect(lines[1]).toBe('2026-12-14,Block A,as-planned,40,40,2400,runtime-x-flow,,2026-12-14T03:30:00.000Z,false');
+    expect(lines[1]).toBe('2026-12-14,Block A,as-planned,40,40,2400,runtime-x-flow,,,2026-12-14T03:30:00.000Z,false');
     expect(lines[2]?.startsWith('2026-12-15')).toBe(true);
   });
 
@@ -65,6 +65,16 @@ describe('logToCsv', () => {
     const lines = logToCsv(exampleLog('block-a'), block).trimEnd().split('\r\n');
     expect(lines).toHaveLength(11);
     expect(lines.slice(1).every((line) => line.endsWith(',true'))).toBe(true);
+  });
+
+  it('says whether the water reached every palm, when the operator was asked', () => {
+    const csv = logToCsv(
+      [run({ id: 'a', reachedAll: true }), run({ id: 'b', date: '2026-12-15', reachedAll: false })],
+      block,
+    );
+    const lines = csv.trimEnd().split('\r\n');
+    expect(lines[1]).toContain(',runtime-x-flow,,yes,');
+    expect(lines[2]).toContain(',runtime-x-flow,,no,');
   });
 
   it('leaves out other blocks', () => {

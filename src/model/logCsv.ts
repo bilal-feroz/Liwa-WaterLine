@@ -4,7 +4,8 @@ import { runVolume, type PumpRun } from './pumpLog';
 /**
  * The pump log as CSV, for the dated evidence that goes into the submission.
  * Each row says whether its volume came from a meter or from runtime × flow,
- * and whether it is a synthetic example.
+ * whether the operator saw water reach every palm, and whether it is a
+ * synthetic example.
  */
 const COLUMNS = [
   'date',
@@ -15,6 +16,7 @@ const COLUMNS = [
   'litres',
   'volume_source',
   'note',
+  'reached_every_palm',
   'logged_at',
   'synthetic',
 ] as const;
@@ -42,6 +44,7 @@ export function logToCsv(runs: readonly PumpRun[], block: Pick<Block, 'id' | 'na
         litres,
         source,
         run.note,
+        run.reachedAll === undefined ? null : run.reachedAll ? 'yes' : 'no',
         run.loggedAt,
         run.synthetic,
       ]
