@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react';
 
-/** The four parts of the exhibit, plus the page a phone opens to join the room. */
-export type View = 'waterline' | 'message' | 'minutes' | 'log' | 'join';
+/**
+ * The four parts of the exhibit, plus two phone pages: one to join the room,
+ * and the operator's run page that the weekly message links to.
+ */
+export type View = 'waterline' | 'message' | 'minutes' | 'log' | 'join' | 'run';
 
-/** The sections listed in the header. The join page is reached by link only. */
+/** The sections listed in the header. The phone pages are reached by link only. */
 export const VIEWS: readonly { id: View; label: string }[] = [
   { id: 'waterline', label: 'Waterline' },
   { id: 'message', label: 'Message' },
@@ -13,7 +16,9 @@ export const VIEWS: readonly { id: View; label: string }[] = [
 
 export function viewFromHash(hash: string): View {
   const id = hash.replace(/^#\/?/, '');
-  return id === 'join' || VIEWS.some((view) => view.id === id) ? (id as View) : 'waterline';
+  return id === 'join' || id === 'run' || VIEWS.some((view) => view.id === id)
+    ? (id as View)
+    : 'waterline';
 }
 
 export function hrefFor(view: View): string {

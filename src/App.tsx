@@ -5,6 +5,7 @@ import { JoinView } from './views/JoinView';
 import { LogView } from './views/LogView';
 import { MessageView } from './views/MessageView';
 import { MinutesView } from './views/MinutesView';
+import { RunView } from './views/RunView';
 import { WaterlineView } from './views/WaterlineView';
 
 export function App() {
@@ -15,8 +16,9 @@ export function App() {
     window.scrollTo(0, 0);
   }, [view]);
 
-  // A phone in the room gets its own page, without the exhibit's navigation.
+  // The phone pages stand alone, without the exhibit's navigation.
   if (view === 'join') return <JoinView />;
+  if (view === 'run') return <RunView />;
 
   return (
     <>

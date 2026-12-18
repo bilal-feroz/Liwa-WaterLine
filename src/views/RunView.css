@@ -1,0 +1,330 @@
+/*
+ * The operator's page. Built for a phone held at arm's length outdoors:
+ * one column, few words, buttons a thumb cannot miss.
+ */
+.run {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-5);
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  text-align: center;
+}
+
+.run__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.run__brand {
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.run__langs {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.run__lang {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-on-ink);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.run__lang:lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+.run__lang:lang(ur) {
+  font-family: var(--font-urdu);
+}
+
+.run__lang[aria-pressed='true'] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.run__lang:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.run:lang(ar) .run__panel {
+  font-family: var(--font-arabic);
+}
+
+.run:lang(ur) .run__panel {
+  font-family: var(--font-urdu);
+  line-height: 2;
+}
+
+.run__panel {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.run__block {
+  color: var(--muted-on-ink);
+  font-size: 1.1rem;
+}
+
+.run__listen {
+  display: grid;
+  place-items: center;
+  gap: var(--space-1);
+  width: 132px;
+  height: 132px;
+  border: 3px solid var(--mint);
+  border-radius: 50%;
+  background: rgba(116, 229, 207, 0.12);
+  color: var(--mint);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.run__listen[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.run__listen:disabled {
+  border-color: var(--ink-line);
+  background: transparent;
+  color: var(--muted-on-ink);
+  cursor: default;
+}
+
+.run__listen-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.run__plan {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.run__kicker {
+  color: var(--mint);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.run__plan.is-hold .run__kicker {
+  color: var(--amber);
+}
+
+.run__minutes {
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+.run__minutes .tabular {
+  font-size: clamp(5rem, 30vw, 7.5rem);
+  font-weight: 600;
+}
+
+.run__unit {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--muted-on-ink);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+}
+
+.run:lang(ar) .run__unit {
+  font-family: var(--font-arabic);
+}
+
+.run:lang(ur) .run__unit {
+  font-family: var(--font-urdu);
+}
+
+.run__go,
+.run__stop,
+.run__answer {
+  width: 100%;
+  min-height: 68px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.run__go {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.run__go:hover {
+  background: #8cecd9;
+}
+
+.run__stop {
+  border: 1px solid var(--ink-line);
+  background: var(--ink-control);
+  color: var(--text-on-ink);
+}
+
+.run__stop:hover {
+  background: var(--ink-control-hover);
+}
+
+.run__hint,
+.run__note {
+  color: var(--muted-on-ink);
+  font-size: 0.98rem;
+}
+
+.run__details {
+  width: 100%;
+  color: var(--muted-on-ink);
+  text-align: start;
+}
+
+.run__details summary {
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.run__details p {
+  margin-top: var(--space-2);
+  color: var(--text-on-ink);
+}
+
+/* The countdown ring empties as the run goes on. */
+.run__ring {
+  position: relative;
+  width: min(72vw, 280px);
+  aspect-ratio: 1;
+}
+
+.run__ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.run[dir='rtl'] .run__ring svg {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.run__ring circle {
+  fill: none;
+  stroke-width: 14;
+}
+
+.run__ring-track {
+  stroke: var(--ink-raised);
+}
+
+.run__ring-left {
+  stroke: var(--water-light);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 250ms linear;
+}
+
+.run__clock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+.run__clock .tabular {
+  font-size: clamp(3rem, 15vw, 4.2rem);
+  font-weight: 600;
+}
+
+/* Time is up: the whole panel turns the hold colour and pulses. */
+.run__alarm {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--amber);
+  color: var(--ink);
+  animation: run-pulse 1.2s ease-in-out infinite;
+}
+
+.run__alarm-title {
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.run__alarm .run__go {
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+
+@keyframes run-pulse {
+  50% {
+    box-shadow: 0 0 0 14px rgba(244, 165, 111, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run__alarm {
+    animation: none;
+  }
+
+  .run__ring-left {
+    transition: none;
+  }
+}
+
+.run__question {
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.run__answers {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.run__answer--yes {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.run__answer--no {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.run__foot {
+  color: var(--muted-on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
