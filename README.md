@@ -39,6 +39,8 @@ The Waterline screen is there to be handled, and none of this needs the room or 
 
 Two people outside the team tried Liwa Waterline for Milestone 3. An electrical engineer asked for graphs, so the Minutes and Pump log screens now have them. An imam in Al Ain Oasis told us the operator there had to open the water, walk off to check every tree and come back to close it, and that he wants the app to speak in his own language with little text. That became the run page. What each one said, what we changed and what we did not are in [docs/USER_TESTS.md](docs/USER_TESTS.md).
 
+Before a farm test we also ran a simulated survey: 50 personas written by an AI model, not real people, answering from the text of the live screens. It is a rehearsal that ranks likely problems, not evidence of use. The results and where the simulation got it wrong are in [docs/SIMULATED_SURVEY.md](docs/SIMULATED_SURVEY.md).
+
 ## The room
 
 The stage can take guesses from the audience and be driven from the presenter's phone. Press **Invite the room** on the Waterline screen, then **Open the room**.
