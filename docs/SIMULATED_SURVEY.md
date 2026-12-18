@@ -127,7 +127,7 @@ Some of what they said:
 
 ## What we take from it
 
-1. **Send the result back to the owner.** After the operator answers, the run page could open WhatsApp with “Block A: the water ran 40 minutes. Every palm: yes”, in the owner's language. That answers the most common worry without a server.
+1. **Send the result back to the owner.** Done: after the operator answers, the run page's “Tell the owner” button opens WhatsApp with the block, the day, the 1 or 2 reply, the minutes against the plan and whether every palm got water, in Arabic and then the operator's language. No server needed. It has not been tried by a real operator yet.
 2. **Do not depend on reading.** Pictures on the run page buttons (open, close, every palm, some dry), and recorded voice clips so the page speaks even on a phone with no Urdu voice.
 3. **Get the Arabic and Urdu checked** by native speakers before a farm test.
 4. **Show the salt check in the message** when a cut is held, so the owner sees why.
