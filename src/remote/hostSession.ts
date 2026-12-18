@@ -24,7 +24,7 @@ import {
 
 /** What the phones are told about the stage. The plan stays out until the reveal. */
 export function stageSnapshot(state: AppState): StageSnapshot {
-  const { review } = deriveRecord(state.block, state.weather, state.scenario);
+  const { review } = deriveRecord(state.block, state.weather, state.scenario, state.runs);
   return {
     blockName: state.block.name,
     usualMinutes: state.block.usualMinutes,
@@ -146,7 +146,7 @@ export function createHostSession({
         break;
       case 'reveal': {
         const state = appStore.get();
-        revealPlan(deriveRecord(state.block, state.weather, state.scenario).review.minutes);
+        revealPlan(deriveRecord(state.block, state.weather, state.scenario, state.runs).review.minutes);
         break;
       }
       case 'again':

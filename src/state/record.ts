@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { Block } from '../model/block';
+import { dryPalmsReported, type PumpRun } from '../model/pumpLog';
 import { reviewPlan, type Review } from '../model/review';
 import { waterline, type Waterline } from '../model/volume';
 import { buildWeeklyPlan, type DailyWeather, type WeeklyPlan } from '../model/weeklyPlan';
@@ -20,21 +21,31 @@ export function effectiveBlock(block: Block, scenario: Scenario): Block {
   return scenario === 'well-reading-missing' ? { ...block, wellEcDsM: null } : block;
 }
 
+/**
+ * The plan for the block, reviewed against what is known about it and what the
+ * operator last reported from the field.
+ */
 export function deriveRecord(
   block: Block,
   weather: readonly DailyWeather[],
   scenario: Scenario,
+  runs: readonly PumpRun[] = [],
 ): FarmRecord {
   const seen = effectiveBlock(block, scenario);
   const plan = buildWeeklyPlan(seen, weather);
-  return { block: seen, plan, review: reviewPlan(seen, plan) };
+  const review = reviewPlan(seen, plan, { dryPalms: dryPalmsReported(runs, seen.id) });
+  return { block: seen, plan, review };
 }
 
 export function useFarmRecord(): FarmRecord {
   const block = useAppState((state) => state.block);
   const weather = useAppState((state) => state.weather);
   const scenario = useAppState((state) => state.scenario);
-  return useMemo(() => deriveRecord(block, weather, scenario), [block, weather, scenario]);
+  const runs = useAppState((state) => state.runs);
+  return useMemo(
+    () => deriveRecord(block, weather, scenario, runs),
+    [block, weather, scenario, runs],
+  );
 }
 
 /** The usual run against whatever the dial is set to. */

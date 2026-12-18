@@ -18,7 +18,7 @@ export function EvidenceExport() {
 
   // The block as recorded, not the stage's "missing well reading" scenario.
   const input = useMemo(() => {
-    const { plan, review } = deriveRecord(block, weather, 'measured');
+    const { plan, review } = deriveRecord(block, weather, 'measured', runs);
     return { block, plan, review, runs, periods, voices };
   }, [block, weather, runs, periods, voices]);
 
