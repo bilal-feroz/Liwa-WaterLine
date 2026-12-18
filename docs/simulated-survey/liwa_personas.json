@@ -1,0 +1,502 @@
+[
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 28,
+  "first_language": "Pashto",
+  "reads": "Pashto, some spoken Urdu",
+  "phone_skill": "medium",
+  "situation": "has worked on three farms in Liwa",
+  "id": "L01"
+ },
+ {
+  "segment": "manager",
+  "who": "Farm manager or agronomist on a larger Liwa farm",
+  "age": 29,
+  "first_language": "Arabic (Egyptian)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "reports water use to the owner monthly",
+  "id": "L02"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 41,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "inherited the farm, trusts the old routine",
+  "id": "L03"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 18,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "sends the workers their instructions for his father",
+  "id": "L04"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 40,
+  "first_language": "Urdu",
+  "reads": "Urdu, a little English",
+  "phone_skill": "low",
+  "situation": "has a cheap Android phone with WhatsApp",
+  "id": "L05"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 25,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "set up the farm's WhatsApp group",
+  "id": "L06"
+ },
+ {
+  "segment": "owner_elder",
+  "who": "Older Liwa farm owner, 60+, little phone use",
+  "age": 78,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "has watered by habit for 40 years",
+  "id": "L07"
+ },
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 49,
+  "first_language": "Pashto",
+  "reads": "Pashto, some spoken Urdu",
+  "phone_skill": "low",
+  "situation": "new on the farm, the owner speaks to him in broken Arabic",
+  "id": "L08"
+ },
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 48,
+  "first_language": "Bengali",
+  "reads": "Bengali",
+  "phone_skill": "medium",
+  "situation": "has worked on three farms in Liwa",
+  "id": "L09"
+ },
+ {
+  "segment": "student",
+  "who": "University student in agriculture, environment or engineering",
+  "age": 22,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "family has a small farm in Liwa",
+  "id": "L10"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 43,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "inherited the farm, trusts the old routine",
+  "id": "L11"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 40,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "gets orders from the owner by voice note",
+  "id": "L12"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 63,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "pays for diesel and pump repairs, wants fewer hours",
+  "id": "L13"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 30,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "has a cheap Android phone with WhatsApp",
+  "id": "L14"
+ },
+ {
+  "segment": "oasis",
+  "who": "Caretaker or regular user of a falaj-fed oasis in Al Ain, not a Liwa pump farm",
+  "age": 59,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "low",
+  "situation": "sees the falaj opened and closed by an operator",
+  "id": "L15"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 44,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "worried the well water is getting saltier",
+  "id": "L16"
+ },
+ {
+  "segment": "student",
+  "who": "University student in agriculture, environment or engineering",
+  "age": 24,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "did a course project on groundwater",
+  "id": "L17"
+ },
+ {
+  "segment": "oasis",
+  "who": "Caretaker or regular user of a falaj-fed oasis in Al Ain, not a Liwa pump farm",
+  "age": 58,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "high",
+  "situation": "sees the falaj opened and closed by an operator",
+  "id": "L18"
+ },
+ {
+  "segment": "owner_elder",
+  "who": "Older Liwa farm owner, 60+, little phone use",
+  "age": 66,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "has watered by habit for 40 years",
+  "id": "L19"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 64,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "inherited the farm, trusts the old routine",
+  "id": "L20"
+ },
+ {
+  "segment": "extension",
+  "who": "Agriculture extension or municipality staff in Al Dhafra",
+  "age": 37,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "needs evidence before recommending a tool",
+  "id": "L21"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 27,
+  "first_language": "Punjabi",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "gets orders from the owner by voice note",
+  "id": "L22"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 19,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "set up the farm's WhatsApp group",
+  "id": "L23"
+ },
+ {
+  "segment": "student",
+  "who": "University student in agriculture, environment or engineering",
+  "age": 21,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "interested in AI and sustainability",
+  "id": "L24"
+ },
+ {
+  "segment": "extension",
+  "who": "Agriculture extension or municipality staff in Al Dhafra",
+  "age": 49,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "needs evidence before recommending a tool",
+  "id": "L25"
+ },
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 34,
+  "first_language": "Malayalam",
+  "reads": "Malayalam, some English",
+  "phone_skill": "medium",
+  "situation": "new on the farm, the owner speaks to him in broken Arabic",
+  "id": "L26"
+ },
+ {
+  "segment": "manager",
+  "who": "Farm manager or agronomist on a larger Liwa farm",
+  "age": 40,
+  "first_language": "Arabic (Egyptian)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "already uses soil moisture probes on one block",
+  "id": "L27"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 65,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "worried the well water is getting saltier",
+  "id": "L28"
+ },
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 47,
+  "first_language": "Malayalam",
+  "reads": "Malayalam, some English",
+  "phone_skill": "low",
+  "situation": "has worked on three farms in Liwa",
+  "id": "L29"
+ },
+ {
+  "segment": "extension",
+  "who": "Agriculture extension or municipality staff in Al Dhafra",
+  "age": 53,
+  "first_language": "Arabic (Jordanian)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "visits farms about water use and salinity",
+  "id": "L30"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 21,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "set up the farm's WhatsApp group",
+  "id": "L31"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 49,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "lives in Abu Dhabi, the farm is run by two workers",
+  "id": "L32"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 24,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "studies in Abu Dhabi, helps on weekends",
+  "id": "L33"
+ },
+ {
+  "segment": "family",
+  "who": "Young family member who handles the farm's phone and WhatsApp",
+  "age": 27,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "set up the farm's WhatsApp group",
+  "id": "L34"
+ },
+ {
+  "segment": "oasis",
+  "who": "Caretaker or regular user of a falaj-fed oasis in Al Ain, not a Liwa pump farm",
+  "age": 68,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "low",
+  "situation": "helps at the mosque next to the oasis",
+  "id": "L35"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 39,
+  "first_language": "Punjabi",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "opens and closes the valves alone every morning",
+  "id": "L36"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 45,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "gets orders from the owner by voice note",
+  "id": "L37"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 61,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "lives in Abu Dhabi, the farm is run by two workers",
+  "id": "L38"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 36,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "high",
+  "situation": "pays for diesel and pump repairs, wants fewer hours",
+  "id": "L39"
+ },
+ {
+  "segment": "extension",
+  "who": "Agriculture extension or municipality staff in Al Dhafra",
+  "age": 42,
+  "first_language": "Arabic (Jordanian)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "visits farms about water use and salinity",
+  "id": "L40"
+ },
+ {
+  "segment": "manager",
+  "who": "Farm manager or agronomist on a larger Liwa farm",
+  "age": 34,
+  "first_language": "Arabic (Egyptian)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "already uses soil moisture probes on one block",
+  "id": "L41"
+ },
+ {
+  "segment": "manager",
+  "who": "Farm manager or agronomist on a larger Liwa farm",
+  "age": 41,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "reports water use to the owner monthly",
+  "id": "L42"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 46,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "has a cheap Android phone with WhatsApp",
+  "id": "L43"
+ },
+ {
+  "segment": "owner_elder",
+  "who": "Older Liwa farm owner, 60+, little phone use",
+  "age": 78,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "his son handles WhatsApp for him",
+  "id": "L44"
+ },
+ {
+  "segment": "owner_elder",
+  "who": "Older Liwa farm owner, 60+, little phone use",
+  "age": 71,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "reads Arabic slowly, prefers voice notes",
+  "id": "L45"
+ },
+ {
+  "segment": "operator_other",
+  "who": "Pump operator on a Liwa farm, not an Urdu or Arabic reader",
+  "age": 42,
+  "first_language": "Malayalam",
+  "reads": "Malayalam, some English",
+  "phone_skill": "medium",
+  "situation": "can read numbers and the clock, little else",
+  "id": "L46"
+ },
+ {
+  "segment": "student",
+  "who": "University student in agriculture, environment or engineering",
+  "age": 22,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "did a course project on groundwater",
+  "id": "L47"
+ },
+ {
+  "segment": "manager",
+  "who": "Farm manager or agronomist on a larger Liwa farm",
+  "age": 47,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "manages 2,000 palms and 6 workers",
+  "id": "L48"
+ },
+ {
+  "segment": "operator_ur",
+  "who": "Pump operator on a Liwa farm, from Pakistan, speaks Urdu",
+  "age": 31,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "low",
+  "situation": "opens and closes the valves alone every morning",
+  "id": "L49"
+ },
+ {
+  "segment": "owner",
+  "who": "Liwa date-farm owner, Emirati, decides on watering",
+  "age": 35,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "high",
+  "situation": "worried the well water is getting saltier",
+  "id": "L50"
+ }
+]
