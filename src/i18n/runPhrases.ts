@@ -27,6 +27,8 @@ export interface RunPhrases {
   again: string;
   noVoice: string;
   readMessage: string;
+  tellOwner: string;
+  tellOwnerHint: string;
 }
 
 const en: RunPhrases = {
@@ -50,6 +52,8 @@ const en: RunPhrases = {
   again: 'Back to the start',
   noVoice: 'This phone has no voice for this language.',
   readMessage: 'Read the message',
+  tellOwner: 'Tell the owner',
+  tellOwnerHint: 'WhatsApp opens with the result ready. Choose the owner and press send.',
 };
 
 const ar: RunPhrases = {
@@ -73,6 +77,8 @@ const ar: RunPhrases = {
   again: 'العودة إلى البداية',
   noVoice: 'لا يوجد صوت لهذه اللغة على هذا الهاتف.',
   readMessage: 'اقرأ الرسالة',
+  tellOwner: 'أخبر صاحب المزرعة',
+  tellOwnerHint: 'يفتح واتساب والنتيجة جاهزة. اختر صاحب المزرعة واضغط إرسال.',
 };
 
 const ur: RunPhrases = {
@@ -96,6 +102,8 @@ const ur: RunPhrases = {
   again: 'شروع پر واپس',
   noVoice: 'اس فون پر اس زبان کی آواز نہیں ہے۔',
   readMessage: 'پیغام پڑھیں',
+  tellOwner: 'مالک کو بتائیں',
+  tellOwnerHint: 'واٹس ایپ نتیجے کے ساتھ کھلے گا۔ مالک کو چنیں اور بھیجیں دبائیں۔',
 };
 
 export const RUN_PHRASES: Record<Lang, RunPhrases> = { en, ar, ur };

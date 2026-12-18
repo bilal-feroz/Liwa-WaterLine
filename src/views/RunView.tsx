@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LANGS, langInfo } from '../i18n/lang';
+import { LANGS, langInfo, type Lang } from '../i18n/lang';
 import { RUN_PHRASES } from '../i18n/runPhrases';
 import { holdScreenAwake, primeAlarm, soundAlarm } from '../lib/alarm';
 import { pickVoice, speak, stopSpeaking, useVoices } from '../lib/speech';
-import { buildWeeklyMessage } from '../model/message';
+import { buildWeeklyMessage, whatsAppLink } from '../model/message';
 import type { PumpRun } from '../model/pumpLog';
+import { runReportText } from '../model/runReport';
 import {
   clock,
   minutesRan,
@@ -69,6 +70,13 @@ export function RunView() {
   const [closedAt, setClosedAt] = useState<number | null>(null);
   const [logged, setLogged] = useState<PumpRun | null>(null);
   const [now, setNow] = useState(() => Date.now());
+
+  // The result, ready to send to the owner, so a reply of 1 or 2 is not the only proof.
+  const reportLink = useMemo(() => {
+    if (!logged) return null;
+    const messageFor = (code: Lang) => buildWeeklyMessage({ block, plan, review, lang: code });
+    return whatsAppLink(runReportText(logged, messageFor, lang));
+  }, [logged, block, plan, review, lang]);
 
   const left = timer ? remainingMs(timer, now) : 0;
   const phase: Phase = logged
@@ -308,8 +316,14 @@ export function RunView() {
         <section className="run__panel" role="status">
           <p className="run__question">{words.saved}</p>
           <p className="run__block">{words.ran(logged.actualMinutes)}</p>
+          {reportLink && (
+            <a className="run__go run__tell" href={reportLink} target="_blank" rel="noreferrer">
+              {words.tellOwner}
+            </a>
+          )}
+          <p className="run__hint">{words.tellOwnerHint}</p>
           <div className="run__answers">
-            <button type="button" className="run__go" onClick={() => setLogged(null)}>
+            <button type="button" className="run__stop" onClick={() => setLogged(null)}>
               {words.again}
             </button>
             <button type="button" className="run__stop" onClick={undo}>
