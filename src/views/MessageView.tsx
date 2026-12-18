@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     title: 'After the water stops',
-    text: 'The phone asks whether the water reached every palm. One tap logs the run. If some palms stayed dry, any cut waits for a check. The owner sees the week’s logged pumping.',
+    text: 'The phone asks whether the water reached every palm. One tap logs the run, and one more sends the result to the owner on WhatsApp. If some palms stayed dry, any cut waits for a check.',
   },
 ];
 
