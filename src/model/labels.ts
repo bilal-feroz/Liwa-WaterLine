@@ -42,6 +42,10 @@ export const CHECK_LABEL: Record<CheckId, { title: string; detail: string }> = {
     title: 'Drainage not checked',
     detail: 'Check how the block drains. Salt needs somewhere to go before water is reduced.',
   },
+  coverage: {
+    title: 'Dry palms reported',
+    detail: 'On the last run the operator said the water did not reach every palm. Check the basins and the valve before any cut.',
+  },
   'soil-reading': {
     title: 'No soil reading',
     detail: 'A well reading is not a soil reading. Take a soil salinity sample (ECe) when possible.',

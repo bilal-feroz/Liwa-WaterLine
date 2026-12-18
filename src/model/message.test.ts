@@ -53,6 +53,17 @@ describe('buildWeeklyMessage', () => {
     expect(message.body).not.toContain('per palm');
   });
 
+  it('tells the operator the time stays while dry palms are checked', () => {
+    const held = reviewPlan(BLOCK_A, plan, { dryPalms: true });
+    const english = buildWeeklyMessage({ block: BLOCK_A, plan, review: held, lang: 'en' });
+    expect(english.headline).toBe('50 minutes');
+    expect(english.body).toContain('We are checking that the water reaches every palm');
+    const arabic = buildWeeklyMessage({ block: BLOCK_A, plan, review: held, lang: 'ar' });
+    expect(arabic.body).toContain('وصول الماء إلى كل نخلة');
+    const urdu = buildWeeklyMessage({ block: BLOCK_A, plan, review: held, lang: 'ur' });
+    expect(urdu.body).toContain('ہر درخت تک پانی پہنچنے کی جانچ');
+  });
+
   it('names both unknowns when well reading and drainage are missing', () => {
     const block = { ...noWell, drainage: 'unknown' as const };
     const message = buildWeeklyMessage({ block, plan, review: reviewPlan(block, plan), lang: 'en' });

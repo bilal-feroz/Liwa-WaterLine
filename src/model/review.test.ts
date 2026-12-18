@@ -28,6 +28,17 @@ describe('reviewPlan', () => {
     expect(review.blocking).toEqual(['drainage']);
   });
 
+  it('holds the reduction when the operator reported dry palms', () => {
+    const review = reviewPlan(BLOCK_A, plan, { dryPalms: true });
+    expect(review.decision).toBe('hold');
+    expect(review.minutes).toBe(50);
+    expect(review.blocking).toEqual(['coverage']);
+  });
+
+  it('issues the reduction once the operator says every palm got water', () => {
+    expect(reviewPlan(BLOCK_A, plan, { dryPalms: false }).decision).toBe('issue');
+  });
+
   it('does not treat a well reading as a soil reading', () => {
     const review = reviewPlan({ ...BLOCK_A, soilEceDsM: null }, plan);
     expect(review.decision).toBe('issue');

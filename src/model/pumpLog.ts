@@ -148,6 +148,17 @@ export function comparePeriods(baseline: PeriodSummary, trial: PeriodSummary): P
   };
 }
 
+/**
+ * True when the newest run that asked "Did the water reach every palm?" was
+ * answered no. A later yes clears it.
+ */
+export function dryPalmsReported(runs: readonly PumpRun[], blockId: string): boolean {
+  const latest = sortRunsNewestFirst(runs).find(
+    (run) => run.blockId === blockId && run.reachedAll !== undefined,
+  );
+  return latest?.reachedAll === false;
+}
+
 /** Newest first: by run date, then by when the entry was logged. */
 export function sortRunsNewestFirst(runs: readonly PumpRun[]): PumpRun[] {
   return [...runs].sort(

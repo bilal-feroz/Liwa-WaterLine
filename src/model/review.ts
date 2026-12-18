@@ -8,8 +8,11 @@ import type { WeeklyPlan } from './weeklyPlan';
  * too little water can leave salt around the roots. So a plan that cuts the
  * usual run is only issued when the conditions that make a cut safe are known.
  * Unknown conditions trigger a check before a cut.
+ *
+ * The operator's own report counts too: if the last run left palms dry, a
+ * shorter run waits until someone has looked at the basins and the valve.
  */
-export type CheckId = 'well-reading' | 'drainage' | 'soil-reading' | 'flow';
+export type CheckId = 'well-reading' | 'drainage' | 'coverage' | 'soil-reading' | 'flow';
 
 export type ReviewDecision = 'issue' | 'hold';
 
@@ -28,12 +31,23 @@ export interface Review {
   advisory: CheckId[];
 }
 
-export function reviewPlan(block: Block, plan: Pick<WeeklyPlan, 'minutes'>): Review {
+/** What the operator reported from the field. */
+export interface FieldReports {
+  /** True when the last run that asked said the water did not reach every palm. */
+  dryPalms?: boolean;
+}
+
+export function reviewPlan(
+  block: Block,
+  plan: Pick<WeeklyPlan, 'minutes'>,
+  reports: FieldReports = {},
+): Review {
   const blocking: CheckId[] = [];
   const advisory: CheckId[] = [];
 
   if (block.wellEcDsM === null) blocking.push('well-reading');
   if (block.drainage === 'unknown') blocking.push('drainage');
+  if (reports.dryPalms) blocking.push('coverage');
   if (block.soilEceDsM === null) advisory.push('soil-reading');
   if (block.flowSource === 'estimate') advisory.push('flow');
 

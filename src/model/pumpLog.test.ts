@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   comparePeriods,
+  dryPalmsReported,
   runVolume,
   sortRunsNewestFirst,
   summarisePeriod,
@@ -128,5 +129,26 @@ describe('sortRunsNewestFirst', () => {
     const late = run('2026-12-14', 10, { id: 'b', loggedAt: '2026-12-14T15:00:00.000Z' });
     const older = run('2026-12-13', 50, { id: 'c' });
     expect(sortRunsNewestFirst([older, early, late]).map((r) => r.id)).toEqual(['b', 'a', 'c']);
+  });
+});
+
+describe('dryPalmsReported', () => {
+  it('is false when nobody was asked', () => {
+    expect(dryPalmsReported([run('2026-12-14', 40)], 'block-a')).toBe(false);
+  });
+
+  it('follows the newest answer', () => {
+    const dry = run('2026-12-14', 40, { reachedAll: false });
+    const wet = run('2026-12-15', 40, { reachedAll: true });
+    expect(dryPalmsReported([dry], 'block-a')).toBe(true);
+    expect(dryPalmsReported([dry, wet], 'block-a')).toBe(false);
+    expect(dryPalmsReported([wet, { ...dry, date: '2026-12-16' }], 'block-a')).toBe(true);
+  });
+
+  it('skips later runs where nobody asked, and other blocks', () => {
+    const dry = run('2026-12-14', 40, { reachedAll: false });
+    const later = run('2026-12-15', 40);
+    const elsewhere = run('2026-12-16', 40, { blockId: 'block-b', reachedAll: true });
+    expect(dryPalmsReported([dry, later, elsewhere], 'block-a')).toBe(true);
   });
 });

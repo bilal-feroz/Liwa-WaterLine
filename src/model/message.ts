@@ -70,7 +70,11 @@ const en: Phrases = {
   issueBody: (runsPerDay, days, litres) =>
     `${enFrequency(runsPerDay)} for ${englishCount(days, 'day')}. About ${litres} L per palm per run. If the flow changes, ask for a check.`,
   holdBody: (runsPerDay, days, blocking) => {
-    const checks = namedChecks(blocking, { 'well-reading': 'the well water', drainage: 'the drainage' });
+    const checks = namedChecks(blocking, {
+      'well-reading': 'the well water',
+      drainage: 'the drainage',
+      coverage: 'that the water reaches every palm',
+    });
     return `${enFrequency(runsPerDay)} for ${englishCount(days, 'day')}, as usual. We are checking ${checks.join(' and ')} before changing the time. If the flow changes, ask for a check.`;
   },
   actions: { confirm: 'Ran as planned', change: 'Changed / ask', audio: 'Play audio' },
@@ -96,7 +100,11 @@ const ar: Phrases = {
   issueBody: (runsPerDay, days, litres) =>
     `${arFrequency(runsPerDay)} لمدة ${arabicCount(days, AR_DAY)}. حوالي ${arabicCount(litres, AR_LITRE)} لكل نخلة في كل تشغيل. إذا تغيّر تدفق الماء، اطلب فحصًا.`,
   holdBody: (runsPerDay, days, blocking) => {
-    const checks = namedChecks(blocking, { 'well-reading': 'ماء البئر', drainage: 'الصرف' });
+    const checks = namedChecks(blocking, {
+      'well-reading': 'ماء البئر',
+      drainage: 'الصرف',
+      coverage: 'وصول الماء إلى كل نخلة',
+    });
     return `${arFrequency(runsPerDay)} لمدة ${arabicCount(days, AR_DAY)} كالمعتاد. نفحص ${checks.join(' و')} قبل تغيير المدة. إذا تغيّر تدفق الماء، اطلب فحصًا.`;
   },
   actions: { confirm: 'تم حسب الخطة', change: 'تغيّر / اسأل', audio: 'تشغيل الصوت' },
@@ -124,7 +132,11 @@ const ur: Phrases = {
   issueBody: (runsPerDay, days, litres) =>
     `${days} دن تک ${urFrequency(runsPerDay)} پمپ چلائیں۔ ہر بار فی درخت تقریباً ${litres} لیٹر۔ اگر پانی کا بہاؤ بدل جائے تو جانچ کے لیے بتائیں۔`,
   holdBody: (runsPerDay, days, blocking) => {
-    const checks = namedChecks(blocking, { 'well-reading': 'کنویں کے پانی', drainage: 'نکاسی' });
+    const checks = namedChecks(blocking, {
+      'well-reading': 'کنویں کے پانی',
+      drainage: 'نکاسی',
+      coverage: 'ہر درخت تک پانی پہنچنے',
+    });
     return `${days} دن تک ${urFrequency(runsPerDay)} معمول کے مطابق پمپ چلائیں۔ وقت بدلنے سے پہلے ${checks.join(' اور ')} کی جانچ ہو رہی ہے۔ اگر پانی کا بہاؤ بدل جائے تو جانچ کے لیے بتائیں۔`;
   },
   actions: { confirm: 'منصوبے کے مطابق چلایا', change: 'تبدیلی / سوال', audio: 'آواز سنیں' },
