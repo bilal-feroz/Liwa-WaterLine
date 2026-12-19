@@ -168,6 +168,16 @@
   font-size: 0.88rem;
 }
 
+.daily-chart__empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.daily-chart__empty p {
+  margin: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .daily-chart__tip {
     transition: none;

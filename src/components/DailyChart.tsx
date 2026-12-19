@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { loggedDays, type LoggedDay } from '../model/dailyLog';
 import { formatDate, formatLitres, formatNumber } from '../model/format';
+import { loadExampleLog } from '../state/actions';
 import { useAppState } from '../state/appState';
 import './DailyChart.css';
 
@@ -43,10 +44,15 @@ export function DailyChart() {
 
   if (logged === 0) {
     return (
-      <p className="daily-chart__empty">
-        Nothing logged for these dates yet. Log a run, or load the synthetic rehearsal log below, to see each
-        day’s pumping.
-      </p>
+      <div className="daily-chart__empty">
+        <p>
+          Nothing logged for these dates yet. Log a run below, or load the synthetic rehearsal log to see
+          how each day’s pumping reads.
+        </p>
+        <button type="button" className="button button--quiet" onClick={loadExampleLog}>
+          Load the synthetic rehearsal log
+        </button>
+      </div>
     );
   }
 
