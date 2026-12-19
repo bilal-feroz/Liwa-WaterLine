@@ -215,7 +215,11 @@ export function MinutesView() {
           <ol className="minutes__sources">
             {SOURCES.map((source) => (
               <li key={source.number} value={source.number}>
-                <strong>{source.title}</strong>
+                <strong>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.title}
+                  </a>
+                </strong>
                 <span className="prose">{source.note}</span>
               </li>
             ))}

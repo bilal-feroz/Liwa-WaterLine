@@ -92,6 +92,16 @@
   display: block;
 }
 
+.minutes__sources a {
+  color: var(--teal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.minutes__sources a:hover {
+  text-decoration-thickness: 2px;
+}
+
 @media (max-width: 900px) {
   .minutes {
     grid-template-columns: minmax(0, 1fr);
