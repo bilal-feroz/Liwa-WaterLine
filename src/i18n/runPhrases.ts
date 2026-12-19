@@ -3,8 +3,8 @@ import type { Lang } from './lang';
 /**
  * Words on the operator's phone page. Few of them, because the page speaks
  * first: an older operator told us he wants to hear the plan in his own
- * language, not read it. The Arabic and Urdu are drafts for a native speaker
- * to check, like the weekly message.
+ * language, not read it. The Arabic and Urdu were read through on
+ * 19 December and found clear; no Liwa operator has used them yet.
  */
 export interface RunPhrases {
   listen: string;

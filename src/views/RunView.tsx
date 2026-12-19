@@ -335,7 +335,6 @@ export function RunView() {
 
       <p className="run__foot" dir="ltr" lang="en">
         {block.synthetic ? 'Example block, not a farm measurement' : 'Pilot block'}
-        {lang !== 'en' ? ` · Draft ${info.label} wording, to be checked by a native speaker` : ''}
       </p>
     </main>
   );
