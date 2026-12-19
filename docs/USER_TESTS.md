@@ -49,5 +49,5 @@ We used bars rather than pie charts. Each chart compares amounts with each other
 ## Still to test
 
 - An owner and an operator on one real Liwa block, following the field protocol in the README.
-- Native speakers checking the Arabic and Urdu wording.
+- A Liwa operator using the Arabic or Urdu at a real valve. We read through both on 19 December and found them clear, but no operator has used them yet.
 - The run page on an ordinary Android phone outdoors: whether the alarm is loud enough, and what happens when the screen locks.

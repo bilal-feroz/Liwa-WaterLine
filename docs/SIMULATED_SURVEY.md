@@ -129,7 +129,7 @@ Some of what they said:
 
 1. **Send the result back to the owner.** Done: after the operator answers, the run page's “Tell the owner” button opens WhatsApp with the block, the day, the 1 or 2 reply, the minutes against the plan and whether every palm got water, in Arabic and then the operator's language. No server needed. It has not been tried by a real operator yet.
 2. **Do not depend on reading.** Pictures on the run page buttons (open, close, every palm, some dry), and recorded voice clips so the page speaks even on a phone with no Urdu voice.
-3. **Get the Arabic and Urdu checked** by native speakers before a farm test.
+3. **Get the Arabic and Urdu checked.** Done once: on 19 December we read through both, in the weekly message and on the run page, and found them clear. A Liwa operator has not used them yet.
 4. **Show the salt check in the message** when a cut is held, so the owner sees why.
 5. **Later:** weather pulled in automatically, probe readings and many blocks at once. Useful for managers, but the pilot first needs one real block.
 6. **Not for this pilot:** falaj oases. The method is for pumped wells.
