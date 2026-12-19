@@ -36,9 +36,9 @@
   margin-bottom: var(--space-2);
 }
 
-.message-view__draft {
+.message-view__lang-note {
   font-size: 0.88rem;
-  color: var(--amber-on-paper);
+  color: var(--muted-on-paper);
 }
 
 .segmented {

@@ -113,9 +113,9 @@ export function MessageView() {
                 ))}
               </div>
               {lang !== 'en' && (
-                <p className="message-view__draft">
-                  Draft {info.label} wording. Have a native speaker check it before the first real
-                  message.
+                <p className="message-view__lang-note">
+                  {info.label} wording read through on 19 December and found clear. Read it with the
+                  operator before the first real message.
                 </p>
               )}
             </fieldset>
