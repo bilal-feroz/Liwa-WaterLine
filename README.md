@@ -178,8 +178,8 @@ Open an issue at https://github.com/bilal-feroz/Liwa-WaterLine/issues and say wh
 
 Numbered as in the concept brief and on the Minutes screen.
 
-1. Tatweer Hackathon, Edition 2. The environment challenge, official dates and two-person test.
-2. Al-Muaini et al. (2019), *Agricultural Water Management*. Commercial date farms in Abu Dhabi, canopy light interception and the 1.5 irrigation allowance.
-3. Al-Muaini et al. (2019), *Chronica Horticulturae* 59(4), p. 33. The relationship between fractional ground cover and the crop coefficient.
-4. Copernicus Sentinel-2 Products Specification, issue 15.1. Spatial resolution of the visible and near-infrared bands.
-5. FAO, *Date Palm Cultivation*, chapter VII. Irrigation scheduling and the distinction between well-water and soil salinity.
+1. [Tatweer Hackathon, Edition 2](https://tatweerhackathon.com/hackathon). The environment challenge, official dates and two-person test.
+2. [Al-Muaini et al. (2019), *Agricultural Water Management*](https://www.sciencedirect.com/science/article/pii/S0378377419305438). Commercial date farms in Abu Dhabi, canopy light interception and the 1.5 irrigation allowance.
+3. [Al-Muaini et al. (2019), *Chronica Horticulturae* 59(4), p. 33](https://www.biosaline.org/sites/default/files/publicationsfile/ch5904.pdf#page=4). The relationship between fractional ground cover and the crop coefficient.
+4. [Copernicus Sentinel-2 Products Specification, issue 15.1](https://sentinels.copernicus.eu/documents/d/sentinel/sentinel-2-products-specification-document-15_1). Spatial resolution of the visible and near-infrared bands.
+5. [FAO, *Date Palm Cultivation*, chapter VII](https://www.fao.org/4/Y4360E/y4360e0b.htm). Irrigation scheduling and the distinction between well-water and soil salinity.
